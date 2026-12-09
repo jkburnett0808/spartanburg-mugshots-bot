@@ -1,0 +1,34 @@
+name: Daily Instagram analytics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mugbot
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m mugbot.analytics
+      - name: Save snapshot
+        run: |
+          git config user.name "mugbot"
+          git config user.email "mugbot@users.noreply.github.com"
+          git add state/analytics
+          git commit -m "Analytics $(date -u +%F)" && (git pull --rebase -q && git push) || echo "no change"
