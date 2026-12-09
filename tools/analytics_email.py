@@ -37,12 +37,23 @@ kpi_html = "".join(f"<td style='padding:10px 14px;background:#111;color:#fff;bor
                    f"<div style='font-size:26px;font-weight:bold;color:#ffd200'>{b}</div><div style='font-size:12px;color:#ccc'>{c}</div></td><td width=8></td>" for a, b, c in kpis)
 note = "" if insights_ok else ("<p style='background:#fff4cc;padding:10px;border-radius:6px'><b>Reach, views and watch time are missing.</b> "
         "The Instagram token doesn't have the insights permission yet. Once it's added, this email fills in automatically.</p>")
+views = [val(x["insights"].get("views")) for x in posts if isinstance(val(x["insights"].get("views")), (int, float))]
+if views:
+    avg = sum(views) / len(views)
+    if avg >= 1000:
+        goal_html = (f"<p style='background:#d9fbe0;padding:10px;border-radius:6px'><b>🚀 Outreach time:</b> posts are averaging "
+                     f"{avg:,.0f} views (goal: 1,000). Start DMing Upstate pages about collabs.</p>")
+    else:
+        goal_html = (f"<p><b>🎯 Collab goal:</b> {avg:,.0f} avg views per post this week, "
+                     f"{1000 - avg:,.0f} to go before we start reaching out to Upstate pages.</p>")
+else:
+    goal_html = "<p><b>🎯 Collab goal:</b> 1,000 avg views per post (tracking starts once insights are enabled).</p>"
 top_html = "" if not top else (f"<p><b>🏆 Top post this week:</b> <a href='{top['permalink']}'>{html.escape(top['first_line'][:70])}</a> "
                                f"({top['likes'] or 0} likes, {top['comments'] or 0} comments)</p>")
 print(f"""<div style='font-family:Arial,sans-serif;max-width:640px'>
 <h2 style='margin:0'>📊 @{p['username']} · {day}</h2>
 <table cellspacing=0 style='margin:14px 0'><tr>{kpi_html}</tr></table>
-{note}{top_html}
+{note}{goal_html}{top_html}
 <h3 style='margin-bottom:6px'>Last 7 days of posts</h3>
 <table cellpadding=6 cellspacing=0 style='border-collapse:collapse;font-size:13px;width:100%'>
 <tr style='background:#eee'><th align=left>Date</th><th align=left>Type</th><th align=left>Post</th><th>❤️</th><th>💬</th><th>Reach</th><th>Views</th></tr>
