@@ -223,6 +223,7 @@ COVER_THEMES = [
     {"name": "ink", "bg": (240, 236, 226), "accent": RED, "band": (20, 20, 20), "pattern": "lines", "headline": ("TODAY'S", "BOOKINGS")},
     {"name": "gold", "bg": (16, 14, 6), "accent": (255, 200, 40), "band": RED, "pattern": "dots", "headline": ("NEW DAY", "NEW FACES")},
 ]
+AFTERNOON_HEADLINES = [("AFTERNOON", "UPDATE"), ("3 O'CLOCK", "DROP"), ("SINCE THIS", "MORNING"), ("PM", "BOOKINGS"), ("ROUND", "TWO")]
 PATTERNS = ["lines", "diag", "burst", "grid", "dots"]
 WEEKDAY_HEADLINES = {0: ("MUGSHOT", "MONDAY"), 4: ("FRIDAY", "FILES"), 5: ("SATURDAY", "SHIFT"), 6: ("SUNDAY", "ROUNDUP")}
 
@@ -235,6 +236,10 @@ def cover_theme(day: datetime | None = None) -> dict:
     t["pattern"] = PATTERNS[(i + i // len(COVER_THEMES)) % len(PATTERNS)]
     if day.weekday() in WEEKDAY_HEADLINES:
         t["headline"] = WEEKDAY_HEADLINES[day.weekday()]
+    if day.hour >= 12:  # afternoon post: own headline + swapped colors so it never matches the morning cover
+        t["headline"] = AFTERNOON_HEADLINES[day.toordinal() % len(AFTERNOON_HEADLINES)]
+        t["accent"], t["band"] = t["band"], t["accent"]
+        t["pattern"] = PATTERNS[(PATTERNS.index(t["pattern"]) + 2) % len(PATTERNS)]
     return t
 
 
