@@ -1,0 +1,232 @@
+"""Daily pipeline.
+
+  python -m mugbot.main prepare   # scrape new bookings, render cards, write queue
+  python -m mugbot.main publish   # post queued cards to Instagram, mark as seen
+  python -m mugbot.main run       # prepare + publish (when IMAGE_SOURCE=original
+                                  #   or cards are hosted where they're written)
+  python -m mugbot.main mark-existing   # mark everything listed now as posted
+  python -m mugbot.main dry-run   # scrape + render into ./out, post nothing
+
+Settings come from environment variables (see README).
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+from . import scraper
+from .caption import build_caption, build_carousel_caption, DEFAULT_HASHTAGS
+from .instagram import Instagram
+from .render import render_card
+from .state import SeenStore
+
+ROOT = Path(os.environ.get("MUGBOT_ROOT", Path(__file__).resolve().parent.parent))
+STATE = ROOT / "state" / "seen.json"
+QUEUE = ROOT / "state" / "queue.json"
+CARDS = ROOT / "cards"
+TZ = ZoneInfo("America/New_York")
+
+
+def env(name: str, default: str = "") -> str:
+    return os.environ.get(name, default).strip()
+
+
+def log(*a):
+    print(datetime.now(TZ).strftime("%H:%M:%S"), *a, flush=True)
+
+
+def arrested_dt(b) -> datetime | None:
+    try:
+        return datetime.strptime(b.arrested, "%m/%d/%Y %H:%M").replace(tzinfo=TZ)
+    except ValueError:
+        return None
+
+
+def select_new(seen: SeenStore, session: requests.Session) -> list[scraper.Booking]:
+    max_age = float(env("MAX_AGE_HOURS", "48"))
+    repeat_hours = float(env("SKIP_SAME_PERSON_HOURS", "24"))
+    cutoff = datetime.now(TZ) - timedelta(hours=max_age)
+    listed = scraper.fetch_bookings(session)
+    log(f"{len(listed)} bookings listed on the site")
+    picked: list[scraper.Booking] = []
+    inmates_this_run: set[str] = set()
+    for b in listed:
+        if seen.is_seen(b.booking_number):
+            continue
+        scraper.fetch_detail(b, session)
+        time.sleep(0.5)  # be polite
+        when = arrested_dt(b)
+        if when and when < cutoff:
+            seen.mark(b.booking_number, b.inmate_number, skipped="too_old")
+            continue
+        if b.inmate_number and (b.inmate_number in inmates_this_run
+                                or seen.inmate_posted_since(b.inmate_number, repeat_hours)):
+            seen.mark(b.booking_number, b.inmate_number, skipped="same_person")
+            continue
+        if b.inmate_number:
+            inmates_this_run.add(b.inmate_number)
+        picked.append(b)
+    picked.sort(key=lambda b: arrested_dt(b) or datetime.max.replace(tzinfo=TZ))
+    log(f"{len(picked)} new bookings to post")
+    return picked
+
+
+def prepare() -> list[dict]:
+    seen = SeenStore(STATE)
+    session = requests.Session()
+    queue = json.loads(QUEUE.read_text()) if QUEUE.exists() else []
+    queued = {q["booking_number"] for q in queue}
+    CARDS.mkdir(exist_ok=True)
+    for b in select_new(seen, session):
+        if b.booking_number in queued:
+            continue
+        item = b.to_dict()
+        if env("IMAGE_SOURCE", "card") == "card":
+            photo = scraper.fetch_photo(b.photo_url, session) if b.photo_url else None
+            (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "SPARTANBURG COUNTY BOOKING", env("IG_HANDLE", "@spartanburg_mugshots")))
+            item["card"] = f"cards/{b.booking_number}.jpg"
+        queue.append(item)
+    QUEUE.parent.mkdir(parents=True, exist_ok=True)
+    QUEUE.write_text(json.dumps(queue, indent=1))
+    seen.save()
+    log(f"queue now has {len(queue)} item(s)")
+    return queue
+
+
+def _image_url(item: dict) -> str:
+    if env("IMAGE_SOURCE", "card") == "original":
+        return item["photo_url"]
+    base = env("PUBLIC_BASE_URL").rstrip("/")
+    if not base:
+        sys.exit("PUBLIC_BASE_URL must be set when IMAGE_SOURCE=card")
+    return f"{base}/{item['card']}"
+
+
+DISCLAIMER = "Arrested, not convicted. All persons are presumed innocent until proven guilty."
+
+
+def with_disclaimer(caption: str | None, b) -> str | None:
+    """Approved custom captions always keep the facts and the disclaimer."""
+    if not caption:
+        return None
+    if DISCLAIMER not in caption:
+        caption = f"{caption.rstrip()}\n\nBooking #{b.booking_number} via Spartanburg County Sheriff's Office public records.\n{DISCLAIMER}"
+    return caption[:2200]
+
+
+def _booking(item: dict) -> scraper.Booking:
+    charges = [scraper.Charge(**c) for c in item.get("charges", [])]
+    fields = {k: v for k, v in item.items() if k in scraper.Booking.__dataclass_fields__ and k != "charges"}
+    return scraper.Booking(**fields, charges=charges)
+
+
+def publish():
+    queue = json.loads(QUEUE.read_text()) if QUEUE.exists() else []
+    held: list[dict] = []
+    if env("REQUIRE_APPROVAL", "true").lower() == "true":
+        held = [q for q in queue if not q.get("approved")]
+        queue = [q for q in queue if q.get("approved")]
+        log(f"{len(queue)} approved, {len(held)} waiting for approval")
+    if not queue:
+        log("nothing approved to post")
+        return
+    ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
+    ig.resolve_user_id()
+    seen = SeenStore(STATE)
+    mode = env("POST_MODE", "single")
+    hashtags = env("HASHTAGS") or DEFAULT_HASHTAGS
+    max_posts = int(env("MAX_POSTS_PER_RUN", "25"))
+    quota = ig.quota_remaining()
+    if quota is not None:
+        log(f"Instagram publishing quota remaining: {quota}")
+        max_posts = min(max_posts, quota)
+    gap = float(env("SECONDS_BETWEEN_POSTS", "20"))
+
+    posted = 0
+    remaining = list(queue)
+    try:
+        while remaining and posted < max_posts:
+            if mode == "carousel":
+                batch = remaining[: int(env("CAROUSEL_SIZE", "10"))]
+                bookings = [_booking(i) for i in batch]
+                media_id = ig.post_carousel([_image_url(i) for i in batch],
+                                            batch[0].get("caption") or build_carousel_caption(bookings, hashtags))
+            else:
+                batch = remaining[:1]
+                b = _booking(batch[0])
+                media_id = ig.post_image(_image_url(batch[0]), with_disclaimer(batch[0].get("caption"), b)
+                                         or build_caption(b, hashtags=hashtags))
+            for i in batch:
+                seen.mark(i["booking_number"], i.get("inmate_number", ""), media_id=media_id)
+            remaining = remaining[len(batch):]
+            posted += 1
+            log(f"posted {media_id} ({', '.join(i['name'] for i in batch)})")
+            seen.save()
+            QUEUE.write_text(json.dumps(remaining + held, indent=1))
+            if remaining and posted < max_posts:
+                time.sleep(gap)
+    finally:
+        seen.save()
+        QUEUE.write_text(json.dumps(remaining + held, indent=1))
+    prune_cards(seen)
+    log(f"done: {posted} post(s), {len(remaining)} left in queue")
+
+
+def prune_cards(seen: SeenStore, keep_days: int = 3):
+    """Delete card images of posted bookings after a few days (Instagram has its own copy)."""
+    cutoff = datetime.now().astimezone() - timedelta(days=keep_days)
+    for bn, meta in seen.data["bookings"].items():
+        p = CARDS / f"{bn}.jpg"
+        if p.exists() and datetime.fromisoformat(meta["at"]) < cutoff:
+            p.unlink()
+
+
+def mark_existing():
+    seen = SeenStore(STATE)
+    n = 0
+    for b in scraper.fetch_bookings():
+        if not seen.is_seen(b.booking_number):
+            seen.mark(b.booking_number, skipped="baseline")
+            n += 1
+    seen.save()
+    log(f"marked {n} currently listed booking(s) as already posted")
+
+
+def dry_run():
+    out = ROOT / "out"
+    out.mkdir(exist_ok=True)
+    session = requests.Session()
+    seen = SeenStore(out / "dry-seen.json")
+    for b in select_new(seen, session)[: int(env("DRY_RUN_LIMIT", "5"))]:
+        photo = scraper.fetch_photo(b.photo_url, session) if b.photo_url else None
+        (out / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo))
+        (out / f"{b.booking_number}.txt").write_text(build_caption(b))
+        log("rendered", b.booking_number, b.name)
+
+
+def main(argv=None):
+    cmd = (argv or sys.argv[1:] or ["run"])[0]
+    if cmd == "prepare":
+        prepare()
+    elif cmd == "publish":
+        publish()
+    elif cmd == "run":
+        prepare()
+        publish()
+    elif cmd == "mark-existing":
+        mark_existing()
+    elif cmd == "dry-run":
+        dry_run()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

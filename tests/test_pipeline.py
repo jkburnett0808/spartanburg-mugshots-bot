@@ -1,0 +1,78 @@
+import io
+from pathlib import Path
+
+from PIL import Image
+
+from mugbot import scraper
+from mugbot.caption import build_caption, build_carousel_caption
+from mugbot.render import render_card
+from mugbot.state import SeenStore
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def _booking():
+    b = scraper.parse_list((FIX / "list.html").read_text())[0]
+    return scraper.parse_detail((FIX / "detail.html").read_text(), b)
+
+
+def test_parse_list():
+    items = scraper.parse_list((FIX / "list.html").read_text())
+    assert [i.booking_number for i in items] == ["26-10521", "26-10531"]
+    assert items[1].name == "Jacob Shane Addington"
+    assert items[0].detail_url.endswith("/bookings/26-10521.html")
+    assert items[0].photo_url.endswith(".jpeg")
+
+
+def test_parse_detail():
+    b = _booking()
+    assert b.inmate_number == "314210"
+    assert b.arrested == "12/06/2026 04:53"
+    assert b.agency == "Spartanburg County S.O."
+    assert len(b.charges) == 3
+    assert b.charges[0].offense == "POSS METH/COCAINE BASE<1GM 1ST"
+
+
+def test_caption_dedupes_charges():
+    cap = build_caption(_booking())
+    assert cap.count("Sptbg Mag Ct B/W") == 1
+    assert "presumed innocent" in cap
+    assert len(cap) <= 2200
+    assert "1. Sammie Adamson" in build_carousel_caption([_booking()])
+
+
+def test_render_card_is_4x5_jpeg():
+    buf = io.BytesIO()
+    Image.new("RGB", (200, 250), (120, 120, 120)).save(buf, "JPEG")
+    out = render_card(_booking(), buf.getvalue())
+    img = Image.open(io.BytesIO(out))
+    assert img.format == "JPEG" and img.size == (1080, 1350)
+    assert render_card(_booking(), None)
+
+
+def test_seen_store(tmp_path):
+    s = SeenStore(tmp_path / "seen.json")
+    assert not s.is_seen("26-1")
+    s.mark("26-1", "999", media_id="m1")
+    s.save()
+    s2 = SeenStore(tmp_path / "seen.json")
+    assert s2.is_seen("26-1")
+    assert s2.inmate_posted_since("999", 24)
+    assert not s2.inmate_posted_since("123", 24)
+
+
+def test_custom_caption_keeps_disclaimer():
+    from mugbot.main import with_disclaimer, DISCLAIMER
+    out = with_disclaimer("Monday came in hot, Spartanburg. #MugshotMonday", _booking())
+    assert DISCLAIMER in out and "26-10521" in out
+    assert with_disclaimer(None, _booking()) is None
+
+
+def test_publish_skips_unapproved(tmp_path, monkeypatch):
+    import json
+    from mugbot import main
+    monkeypatch.setattr(main, "QUEUE", tmp_path / "queue.json")
+    monkeypatch.setattr(main, "STATE", tmp_path / "seen.json")
+    (tmp_path / "queue.json").write_text(json.dumps([{"booking_number": "26-1", "name": "X"}]))
+    main.publish()  # must not touch Instagram
+    assert json.loads((tmp_path / "queue.json").read_text())[0]["booking_number"] == "26-1"

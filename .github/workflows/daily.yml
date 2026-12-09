@@ -1,0 +1,78 @@
+name: Daily mugshot posts
+
+on:
+  schedule:
+    # 13:00 UTC = 8:00 AM Eastern (standard time): fetch + render only.
+    # Claude then drafts captions at 8:30, asks Joey to approve, and starts
+    # the "publish" step at 9:00 for approved posts.
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "What to run"
+        type: choice
+        options: [run, prepare, publish, mark-existing]
+        default: run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mugbot
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+      POST_MODE: ${{ vars.POST_MODE || 'single' }}
+      IMAGE_SOURCE: ${{ vars.IMAGE_SOURCE || 'card' }}
+      MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '25' }}
+      MAX_AGE_HOURS: ${{ vars.MAX_AGE_HOURS || '48' }}
+      HASHTAGS: ${{ vars.HASHTAGS }}
+      CARD_HEADER: ${{ vars.CARD_HEADER }}
+      REQUIRE_APPROVAL: ${{ vars.REQUIRE_APPROVAL || 'true' }}
+      PUBLIC_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Configure git
+        run: |
+          git config user.name "mugbot"
+          git config user.email "mugbot@users.noreply.github.com"
+
+      - name: Mark existing (one-time baseline)
+        if: github.event.inputs.step == 'mark-existing'
+        run: |
+          python -m mugbot.main mark-existing
+          git add state && git commit -m "Baseline: mark current bookings as posted" && git push || true
+
+      - name: Fetch new bookings and render cards
+        if: github.event_name == 'schedule' || github.event.inputs.step == 'run' || github.event.inputs.step == 'prepare'
+        run: |
+          python -m mugbot.main prepare
+          git add cards state
+          git commit -m "Queue bookings $(date -u +%F)" && git push || echo "nothing new"
+
+      - name: Give the image CDN a moment
+        if: github.event.inputs.step == 'run'
+        run: sleep 30
+
+      - name: Publish to Instagram
+        if: github.event.inputs.step == 'run' || github.event.inputs.step == 'publish'
+        run: python -m mugbot.main publish
+
+      - name: Save state
+        if: always() && github.event.inputs.step != 'mark-existing'
+        run: |
+          git add -A cards state
+          git commit -m "Posted bookings $(date -u +%F)" && git push || echo "no state change"

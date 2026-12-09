@@ -1,0 +1,101 @@
+"""Publish to Instagram with the official Instagram Graph API.
+
+Works with an Instagram Business or Creator account. Two login flavours:
+  - Instagram Login  -> host graph.instagram.com (no Facebook Page needed)
+  - Facebook Login   -> host graph.facebook.com  (account linked to a Page)
+Set IG_GRAPH_HOST accordingly. Images must be public JPEG URLs.
+"""
+from __future__ import annotations
+
+import sys
+import time
+
+import requests
+
+API_VERSION = "v26.0"
+
+
+class InstagramError(RuntimeError):
+    pass
+
+
+class Instagram:
+    def __init__(self, user_id: str, token: str, host: str = "", version: str = API_VERSION):
+        self.user_id = user_id
+        self.token = token
+        # Instagram Login tokens start with "IG"; Facebook/Unified Login tokens with "EA".
+        host = host or ("graph.instagram.com" if token.startswith("IG") else "graph.facebook.com")
+        self.base = f"https://{host}/{version}"
+
+    def resolve_user_id(self) -> str:
+        """Look up the account's user ID from the token if it wasn't given."""
+        if not self.user_id:
+            if "graph.instagram.com" in self.base:
+                self.user_id = str(self._get("me", fields="user_id,username")["user_id"])
+            else:
+                sys.exit("Set the IG_USER_ID secret (the Instagram account ID shown in the Meta app).")
+        return self.user_id
+
+    def _post(self, path: str, **data) -> dict:
+        data["access_token"] = self.token
+        r = requests.post(f"{self.base}/{path}", data=data, timeout=60)
+        j = r.json() if r.content else {}
+        if r.status_code >= 400 or "error" in j:
+            raise InstagramError(f"POST {path} failed: {j.get('error', r.text)}")
+        return j
+
+    def _get(self, path: str, **params) -> dict:
+        params["access_token"] = self.token
+        r = requests.get(f"{self.base}/{path}", params=params, timeout=60)
+        j = r.json() if r.content else {}
+        if r.status_code >= 400 or "error" in j:
+            raise InstagramError(f"GET {path} failed: {j.get('error', r.text)}")
+        return j
+
+    def _wait_ready(self, container_id: str, timeout: int = 120):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            status = self._get(container_id, fields="status_code").get("status_code")
+            if status == "FINISHED":
+                return
+            if status in ("ERROR", "EXPIRED"):
+                raise InstagramError(f"container {container_id} status {status}")
+            time.sleep(3)
+        raise InstagramError(f"container {container_id} not ready after {timeout}s")
+
+    def quota_remaining(self) -> int | None:
+        try:
+            j = self._get(f"{self.user_id}/content_publishing_limit", fields="quota_usage,config")
+            row = (j.get("data") or [{}])[0]
+            total = row.get("config", {}).get("quota_total")
+            used = row.get("quota_usage", 0)
+            return None if total is None else total - used
+        except InstagramError:
+            return None
+
+    def post_image(self, image_url: str, caption: str) -> str:
+        c = self._post(f"{self.user_id}/media", image_url=image_url, caption=caption)
+        self._wait_ready(c["id"])
+        return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
+
+    def post_carousel(self, image_urls: list[str], caption: str) -> str:
+        if len(image_urls) == 1:
+            return self.post_image(image_urls[0], caption)
+        children = []
+        for url in image_urls:
+            c = self._post(f"{self.user_id}/media", image_url=url, is_carousel_item="true")
+            children.append(c["id"])
+        for cid in children:
+            self._wait_ready(cid)
+        parent = self._post(f"{self.user_id}/media", media_type="CAROUSEL",
+                            children=",".join(children), caption=caption)
+        self._wait_ready(parent["id"])
+        return self._post(f"{self.user_id}/media_publish", creation_id=parent["id"])["id"]
+
+
+def refresh_long_lived_token(token: str) -> dict:
+    """Instagram Login tokens last 60 days; refresh before they expire."""
+    r = requests.get("https://graph.instagram.com/refresh_access_token",
+                     params={"grant_type": "ig_refresh_token", "access_token": token}, timeout=60)
+    r.raise_for_status()
+    return r.json()
