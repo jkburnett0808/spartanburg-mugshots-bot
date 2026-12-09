@@ -112,6 +112,15 @@ def _beat(cuts: list[float], total: float, sr: int = 44100) -> bytes:
     return buf.getvalue()
 
 
+def _ffmpeg() -> str:
+    import shutil
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    import imageio_ffmpeg  # bundled static ffmpeg binary
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
                 day_text: str | None = None) -> Path:
     day = day or datetime.now()
@@ -139,7 +148,7 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
         (tmp / "beat.wav").write_bytes(_beat(cuts, total))
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
+            _ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
             "-i", str(tmp / "beat.wav"), "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264",
             "-profile:v", "high", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
             "-ar", "44100", "-movflags", "+faststart", "-t", f"{total:.2f}", str(out),
