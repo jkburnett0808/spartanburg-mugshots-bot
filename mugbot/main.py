@@ -95,22 +95,24 @@ def prepare() -> list[dict]:
     queue = json.loads(QUEUE.read_text()) if QUEUE.exists() else []
     queued = {q["booking_number"] for q in queue}
     CARDS.mkdir(exist_ok=True)
-    for b in select_new(seen, session):
-        if b.booking_number in queued:
-            continue
-        photo = get_photo(b, session)
-        if photo is None:
-            # No mugshot yet; try again on a later run (not marked as seen).
-            log(f"no photo yet for {b.booking_number}, will retry later")
-            continue
-        item = b.to_dict()
-        if env("IMAGE_SOURCE", "card") == "card":
-            (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "SPARTANBURG COUNTY BOOKING", env("IG_HANDLE", "@spartanburg_mugshots")))
-            item["card"] = f"cards/{b.booking_number}.jpg"
-        queue.append(item)
-    QUEUE.parent.mkdir(parents=True, exist_ok=True)
-    QUEUE.write_text(json.dumps(queue, indent=1))
-    seen.save()
+    try:
+        for b in select_new(seen, session):
+            if b.booking_number in queued:
+                continue
+            photo = get_photo(b, session)
+            if photo is None:
+                # No mugshot yet; try again on a later run (not marked as seen).
+                log(f"no photo yet for {b.booking_number}, will retry later")
+                continue
+            item = b.to_dict()
+            if env("IMAGE_SOURCE", "card") == "card":
+                (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "SPARTANBURG COUNTY BOOKING", env("IG_HANDLE", "@spartanburg_mugshots")))
+                item["card"] = f"cards/{b.booking_number}.jpg"
+            queue.append(item)
+    finally:
+        QUEUE.parent.mkdir(parents=True, exist_ok=True)
+        QUEUE.write_text(json.dumps(queue, indent=1))
+        seen.save()
     log(f"queue now has {len(queue)} item(s)")
     return queue
 
