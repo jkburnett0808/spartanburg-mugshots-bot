@@ -2,10 +2,10 @@ name: Daily mugshot posts
 
 on:
   schedule:
-    # 13:00 UTC = 8:00 AM Eastern (standard time): fetch + render only.
+    # 12:00 UTC = 7:00 AM EST / 8:00 AM EDT: fetch + render only.
     # Claude then drafts captions at 8:30, asks Joey to approve, and starts
     # the "publish" step at 9:00 for approved posts.
-    - cron: "0 13 * * *"
+    - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
       step:
