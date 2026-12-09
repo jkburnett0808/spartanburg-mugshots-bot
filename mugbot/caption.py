@@ -14,13 +14,13 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 
 {hashtags}"""
 
-DEFAULT_HASHTAGS = "#Spartanburg #SpartanburgSC #UpstateSC #Mugshots #864"
+DEFAULT_HASHTAGS = "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC"
 # Instagram allows only 5 hashtags per post, so each carousel of the day gets a
 # different set to reach more hashtag pages.
-HASHTAG_SETS = [
-    "#Spartanburg #SpartanburgSC #UpstateSC #Mugshots #864",
-    "#SpartanburgCounty #HubCity #GreenvilleSC #SouthCarolina #Mugshots",
-    "#Spartanburg #UpstateSouthCarolina #SCNews #BoilingSprings #Mugshots",
+HASHTAG_SETS = [  # 2 big-reach tags + 3 local tags each
+    "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC",
+    "#mugshot #southcarolina #GreenvilleSC #HubCity #864",
+    "#arrested #crimenews #SpartanburgCounty #UpstateSouthCarolina #SCNews",
 ]
 # Instagram search now indexes caption keywords, so add a plain-words search line.
 SEARCH_LINE = "Spartanburg SC arrests & daily bookings · Upstate South Carolina · Spartanburg County Sheriff"
