@@ -139,11 +139,11 @@ def with_disclaimer(caption: str | None, b) -> str | None:
     return cap_hashtags(caption)[:2200]
 
 
-def with_carousel_extras(caption: str | None, bookings) -> str | None:
+def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | None:
     """Approved carousel caption + who is in it + disclaimer."""
     if not caption:
         return None
-    from .caption import cap_hashtags
+    from .caption import cap_hashtags, HASHTAG_SETS, SEARCH_LINE
     names = "\n".join(f"{n}. {b.name}" for n, b in enumerate(bookings, 1))
     body, tags = caption.rstrip(), ""
     lines = body.split("\n")
@@ -151,7 +151,8 @@ def with_carousel_extras(caption: str | None, bookings) -> str | None:
         tags = lines.pop()
         body = "\n".join(lines).rstrip()
     text = (f"{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
-            f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n{tags}")
+            f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
+            f"{SEARCH_LINE}\n{tags or HASHTAG_SETS[(part - 1) % len(HASHTAG_SETS)]}")
     return cap_hashtags(text)[:2200]
 
 
@@ -198,7 +199,7 @@ def publish():
                 urls = [_image_url(i) for i in batch]
                 if covers:
                     urls.insert(0, _image_url({"card": covers[part - 1], "photo_url": urls[0]}))
-                caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings) \
+                caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings, part) \
                     or build_carousel_caption(bookings, hashtags)
                 media_id = ig.post_carousel(urls, caption)
             else:
