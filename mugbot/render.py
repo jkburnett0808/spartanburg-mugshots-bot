@@ -209,29 +209,98 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
     return buf.getvalue()
 
 
+# Cover themes: a different look every day (picked by date, cycles every 10 days;
+# weekday-specific headlines on Mon/Fri/Sat/Sun).
+COVER_THEMES = [
+    {"name": "classic", "bg": (14, 14, 16), "accent": RED, "band": YELLOW, "pattern": "lines", "headline": ("DAILY", "BOOKINGS")},
+    {"name": "blueline", "bg": (8, 18, 44), "accent": (60, 140, 255), "band": FG, "pattern": "diag", "headline": ("HUB CITY", "ROLL CALL")},
+    {"name": "siren", "bg": (30, 6, 8), "accent": (255, 60, 60), "band": (60, 140, 255), "pattern": "burst", "headline": ("FRESH", "BATCH")},
+    {"name": "lineup", "bg": (24, 24, 28), "accent": YELLOW, "band": RED, "pattern": "grid", "headline": ("LINE-UP", "TIME")},
+    {"name": "neon", "bg": (10, 10, 10), "accent": (0, 230, 140), "band": (255, 0, 140), "pattern": "dots", "headline": ("WHO GOT", "BOOKED?")},
+    {"name": "orange", "bg": (20, 16, 12), "accent": (255, 120, 0), "band": FG, "pattern": "diag", "headline": ("THE DAILY", "LINE-UP")},
+    {"name": "purple", "bg": (22, 10, 36), "accent": (190, 90, 255), "band": YELLOW, "pattern": "burst", "headline": ("SPARTANBURG", "BOOKINGS")},
+    {"name": "teal", "bg": (6, 26, 28), "accent": (0, 210, 210), "band": (255, 120, 0), "pattern": "grid", "headline": ("BOOKED &", "LOADED")},
+    {"name": "ink", "bg": (240, 236, 226), "accent": RED, "band": (20, 20, 20), "pattern": "lines", "headline": ("TODAY'S", "BOOKINGS")},
+    {"name": "gold", "bg": (16, 14, 6), "accent": (255, 200, 40), "band": RED, "pattern": "dots", "headline": ("NEW DAY", "NEW FACES")},
+]
+WEEKDAY_HEADLINES = {0: ("MUGSHOT", "MONDAY"), 4: ("FRIDAY", "FILES"), 5: ("SATURDAY", "SHIFT"), 6: ("SUNDAY", "ROUNDUP")}
+
+
+def cover_theme(day: datetime | None = None) -> dict:
+    day = day or datetime.now()
+    t = dict(COVER_THEMES[day.toordinal() % len(COVER_THEMES)])
+    if day.weekday() in WEEKDAY_HEADLINES:
+        t["headline"] = WEEKDAY_HEADLINES[day.weekday()]
+    return t
+
+
+def _shade(c, amt):
+    return tuple(max(0, min(255, v + amt)) for v in c)
+
+
+def _pattern(d: ImageDraw.ImageDraw, kind: str, bg):
+    light = sum(bg) > 380
+    c = _shade(bg, -22 if light else 26)
+    if kind == "lines":
+        for i, yy in enumerate(range(200, 1150, 40)):
+            d.line([0, yy, W, yy], fill=c, width=3 if i % 3 == 0 else 1)
+    elif kind == "diag":
+        for x in range(-H, W, 70):
+            d.line([x, H, x + H, 0], fill=c, width=18)
+    elif kind == "grid":
+        for x in range(0, W, 90):
+            d.line([x, 0, x, H], fill=c, width=2)
+        for y in range(0, H, 90):
+            d.line([0, y, W, y], fill=c, width=2)
+    elif kind == "dots":
+        for y in range(160, H - 160, 50):
+            for x in range(25 if (y // 50) % 2 else 50, W, 50):
+                d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=c)
+    elif kind == "burst":
+        import math
+        cx, cy = W // 2, 560
+        for k in range(24):
+            a0, a1 = math.tau * k / 24, math.tau * (k + 0.5) / 24
+            d.polygon([(cx, cy), (cx + 1600 * math.cos(a0), cy + 1600 * math.sin(a0)),
+                       (cx + 1600 * math.cos(a1), cy + 1600 * math.sin(a1))], fill=c)
+
+
+def _fit_font(d, text, max_w, size):
+    while size > 40 and d.textlength(text, font=_font(size, True)) > max_w:
+        size -= 6
+    return _font(size, True)
+
+
 def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
-                 part: int | None = None, parts: int | None = None) -> bytes:
-    """First slide of a carousel: tells people to swipe."""
-    img = Image.new("RGB", (W, H), BG)
+                 part: int | None = None, parts: int | None = None, day: datetime | None = None,
+                 theme: dict | None = None) -> bytes:
+    """First slide of a carousel: tells people to swipe. Look changes daily."""
+    t = theme or cover_theme(day)
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    light = sum(bg) > 380
+    fg = (20, 20, 20) if light else FG
+    muted = (90, 90, 90) if light else MUTED
+    img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
     _caution_tape(d, 0, 70, "SPARTANBURG COUNTY")
-    # faint height-chart lines in the background
-    for i, yy in enumerate(range(200, 1150, 40)):
-        d.line([0, yy, W, yy], fill=(40, 40, 46), width=3 if i % 3 == 0 else 1)
-    d.text((W // 2, 300), "DAILY", font=_font(70, True), fill=FG, anchor="mm")
-    d.text((W // 2, 440), "BOOKINGS", font=_font(150, True), fill=RED, anchor="mm")
-    d.rectangle([140, 540, W - 140, 620], fill=YELLOW)
-    d.text((W // 2, 580), day_text.upper(), font=_font(46, True), fill=(20, 20, 20), anchor="mm")
+    top, big = t["headline"]
+    d.text((W // 2, 290), top, font=_fit_font(d, top, W - 160, 84), fill=fg, anchor="mm")
+    d.text((W // 2, 430), big, font=_fit_font(d, big, W - 100, 150), fill=accent, anchor="mm")
+    band_txt = (20, 20, 20) if sum(band) > 380 else FG
+    d.rectangle([140, 540, W - 140, 620], fill=band)
+    d.text((W // 2, 580), day_text.upper(), font=_font(46, True), fill=band_txt, anchor="mm")
     if parts and parts > 1:
-        d.text((W // 2, 700), f"{part} OF {parts}", font=_font(88, True), fill=FG, anchor="mm")
+        d.text((W // 2, 700), f"{part} OF {parts}", font=_font(88, True), fill=fg, anchor="mm")
     if count:
-        d.text((W // 2, 790), f"{count} BOOKED", font=_font(40, True), fill=MUTED, anchor="mm")
-    d.text((W // 2, 900), "SWIPE", font=_font(96, True), fill=YELLOW, anchor="mm")
+        d.text((W // 2, 790), f"{count} BOOKED", font=_font(40, True), fill=muted, anchor="mm")
+    d.text((W // 2, 900), "SWIPE", font=_font(96, True), fill=accent, anchor="mm")
     ax = W // 2
-    d.polygon([(ax - 60, 980), (ax + 60, 980), (ax + 60, 960), (ax + 130, 1010), (ax + 60, 1060), (ax + 60, 1040), (ax - 60, 1040)], fill=YELLOW)
+    d.polygon([(ax - 60, 980), (ax + 60, 980), (ax + 60, 960), (ax + 130, 1010), (ax + 60, 1060), (ax + 60, 1040), (ax - 60, 1040)], fill=accent)
     _caution_tape(d, H - 150, 50)
-    d.text((W // 2, H - 80), handle, font=_font(36, True), fill=FG, anchor="mm")
-    d.text((W // 2, H - 35), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(20), fill=MUTED, anchor="mm")
+    d.rectangle([0, H - 100, W, H], fill=bg)
+    d.text((W // 2, H - 70), handle, font=_font(36, True), fill=fg, anchor="mm")
+    d.text((W // 2, H - 28), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(20), fill=muted, anchor="mm")
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=92)
     return buf.getvalue()

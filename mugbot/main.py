@@ -245,7 +245,7 @@ def make_covers(n_items: int, per_post: int) -> list[str]:
         count = min(per_post, n_items - (i - 1) * per_post)
         rel = f"cards/cover-{today:%Y%m%d-%H%M}-{i}of{parts}.jpg"
         (ROOT / rel).write_bytes(render_cover(today.strftime("%A · %b %-d"), count,
-                                              env("IG_HANDLE", "@spartanburg_mugshots"), i, parts))
+                                              env("IG_HANDLE", "@spartanburg_mugshots"), i, parts, day=today))
         paths.append(rel)
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
