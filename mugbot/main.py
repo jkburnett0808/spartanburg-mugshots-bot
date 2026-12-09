@@ -78,6 +78,17 @@ def select_new(seen: SeenStore, session: requests.Session) -> list[scraper.Booki
     return picked
 
 
+def get_photo(b, session) -> bytes | None:
+    url = b.photo_url or ""
+    if not url.lower().endswith((".jpg", ".jpeg")):
+        return None
+    try:
+        data = scraper.fetch_photo(url, session)
+    except requests.RequestException:
+        return None
+    return data if data[:2] == b"\xff\xd8" else None
+
+
 def prepare() -> list[dict]:
     seen = SeenStore(STATE)
     session = requests.Session()
@@ -87,9 +98,13 @@ def prepare() -> list[dict]:
     for b in select_new(seen, session):
         if b.booking_number in queued:
             continue
+        photo = get_photo(b, session)
+        if photo is None:
+            # No mugshot yet; try again on a later run (not marked as seen).
+            log(f"no photo yet for {b.booking_number}, will retry later")
+            continue
         item = b.to_dict()
         if env("IMAGE_SOURCE", "card") == "card":
-            photo = scraper.fetch_photo(b.photo_url, session) if b.photo_url else None
             (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "SPARTANBURG COUNTY BOOKING", env("IG_HANDLE", "@spartanburg_mugshots")))
             item["card"] = f"cards/{b.booking_number}.jpg"
         queue.append(item)
@@ -205,7 +220,7 @@ def dry_run():
     session = requests.Session()
     seen = SeenStore(out / "dry-seen.json")
     for b in select_new(seen, session)[: int(env("DRY_RUN_LIMIT", "5"))]:
-        photo = scraper.fetch_photo(b.photo_url, session) if b.photo_url else None
+        photo = get_photo(b, session)
         (out / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo))
         (out / f"{b.booking_number}.txt").write_text(build_caption(b))
         log("rendered", b.booking_number, b.name)
