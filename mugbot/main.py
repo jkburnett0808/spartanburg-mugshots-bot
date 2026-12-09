@@ -24,12 +24,13 @@ import requests
 from . import scraper
 from .caption import build_caption, build_carousel_caption, DEFAULT_HASHTAGS
 from .instagram import Instagram
-from .render import render_card
+from .render import render_card, render_cover
 from .state import SeenStore
 
 ROOT = Path(os.environ.get("MUGBOT_ROOT", Path(__file__).resolve().parent.parent))
 STATE = ROOT / "state" / "seen.json"
 QUEUE = ROOT / "state" / "queue.json"
+COVER = ROOT / "state" / "cover.txt"
 CARDS = ROOT / "cards"
 TZ = ZoneInfo("America/New_York")
 
@@ -113,6 +114,11 @@ def prepare() -> list[dict]:
         QUEUE.parent.mkdir(parents=True, exist_ok=True)
         QUEUE.write_text(json.dumps(queue, indent=1))
         seen.save()
+    if queue and env("POST_MODE", "single") == "carousel":
+        today = datetime.now(TZ)
+        name = f"cover-{today:%Y%m%d}.jpg"
+        (CARDS / name).write_bytes(render_cover(today.strftime("%A · %b %-d")))
+        COVER.write_text(f"cards/{name}")
     log(f"queue now has {len(queue)} item(s)")
     return queue
 
@@ -137,6 +143,22 @@ def with_disclaimer(caption: str | None, b) -> str | None:
         caption = f"{caption.rstrip()}\n\nBooking #{b.booking_number} via Spartanburg County Sheriff's Office public records.\n{DISCLAIMER}"
     from .caption import cap_hashtags
     return cap_hashtags(caption)[:2200]
+
+
+def with_carousel_extras(caption: str | None, bookings) -> str | None:
+    """Approved carousel caption + who is in it + disclaimer."""
+    if not caption:
+        return None
+    from .caption import cap_hashtags
+    names = "\n".join(f"{n}. {b.name}" for n, b in enumerate(bookings, 1))
+    body, tags = caption.rstrip(), ""
+    lines = body.split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        tags = lines.pop()
+        body = "\n".join(lines).rstrip()
+    text = (f"{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
+            f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n{tags}")
+    return cap_hashtags(text)[:2200]
 
 
 def _booking(item: dict) -> scraper.Booking:
@@ -172,10 +194,18 @@ def publish():
     try:
         while remaining and posted < max_posts:
             if mode == "carousel":
-                batch = remaining[: int(env("CAROUSEL_SIZE", "10"))]
+                size = min(20, int(env("CAROUSEL_SIZE", "20")))
+                cover = COVER.read_text().strip() if COVER.exists() else ""
+                if cover and not (ROOT / cover).exists():
+                    cover = ""
+                batch = remaining[: size - (1 if cover else 0)]
                 bookings = [_booking(i) for i in batch]
-                media_id = ig.post_carousel([_image_url(i) for i in batch],
-                                            batch[0].get("caption") or build_carousel_caption(bookings, hashtags))
+                urls = [_image_url(i) for i in batch]
+                if cover:
+                    urls.insert(0, _image_url({"card": cover, "photo_url": urls[0]}))
+                caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings) \
+                    or build_carousel_caption(bookings, hashtags)
+                media_id = ig.post_carousel(urls, caption)
             else:
                 batch = remaining[:1]
                 b = _booking(batch[0])

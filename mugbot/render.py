@@ -207,3 +207,28 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=92)
     return buf.getvalue()
+
+
+def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots") -> bytes:
+    """First slide of a carousel: tells people to swipe."""
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    _caution_tape(d, 0, 70, "SPARTANBURG COUNTY")
+    # faint height-chart lines in the background
+    for i, yy in enumerate(range(200, 1150, 40)):
+        d.line([0, yy, W, yy], fill=(40, 40, 46), width=3 if i % 3 == 0 else 1)
+    d.text((W // 2, 300), "DAILY", font=_font(70, True), fill=FG, anchor="mm")
+    d.text((W // 2, 440), "BOOKINGS", font=_font(150, True), fill=RED, anchor="mm")
+    d.rectangle([140, 540, W - 140, 620], fill=YELLOW)
+    d.text((W // 2, 580), day_text.upper(), font=_font(46, True), fill=(20, 20, 20), anchor="mm")
+    if count:
+        d.text((W // 2, 720), f"{count} BOOKED", font=_font(64, True), fill=FG, anchor="mm")
+    d.text((W // 2, 900), "SWIPE", font=_font(96, True), fill=YELLOW, anchor="mm")
+    ax = W // 2
+    d.polygon([(ax - 60, 980), (ax + 60, 980), (ax + 60, 960), (ax + 130, 1010), (ax + 60, 1060), (ax + 60, 1040), (ax - 60, 1040)], fill=YELLOW)
+    _caution_tape(d, H - 150, 50)
+    d.text((W // 2, H - 80), handle, font=_font(36, True), fill=FG, anchor="mm")
+    d.text((W // 2, H - 35), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(20), fill=MUTED, anchor="mm")
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=92)
+    return buf.getvalue()
