@@ -76,3 +76,9 @@ def test_publish_skips_unapproved(tmp_path, monkeypatch):
     (tmp_path / "queue.json").write_text(json.dumps([{"booking_number": "26-1", "name": "X"}]))
     main.publish()  # must not touch Instagram
     assert json.loads((tmp_path / "queue.json").read_text())[0]["booking_number"] == "26-1"
+
+
+def test_hashtags_capped_at_five():
+    from mugbot.caption import cap_hashtags
+    out = cap_hashtags("hi #a #b #c #d #e #f #g")
+    assert out.count("#") == 5 and "#f" not in out

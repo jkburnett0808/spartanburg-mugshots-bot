@@ -106,7 +106,7 @@ def prepare() -> list[dict]:
                 continue
             item = b.to_dict()
             if env("IMAGE_SOURCE", "card") == "card":
-                (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "SPARTANBURG COUNTY BOOKING", env("IG_HANDLE", "@spartanburg_mugshots")))
+                (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "BOOKED", env("IG_HANDLE", "@spartanburg_mugshots")))
                 item["card"] = f"cards/{b.booking_number}.jpg"
             queue.append(item)
     finally:
@@ -135,7 +135,8 @@ def with_disclaimer(caption: str | None, b) -> str | None:
         return None
     if DISCLAIMER not in caption:
         caption = f"{caption.rstrip()}\n\nBooking #{b.booking_number} via Spartanburg County Sheriff's Office public records.\n{DISCLAIMER}"
-    return caption[:2200]
+    from .caption import cap_hashtags
+    return cap_hashtags(caption)[:2200]
 
 
 def _booking(item: dict) -> scraper.Booking:

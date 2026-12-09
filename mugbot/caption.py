@@ -14,7 +14,7 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 
 {hashtags}"""
 
-DEFAULT_HASHTAGS = "@spartanburg_mugshots #Spartanburg #SpartanburgCounty #SC #Mugshots"
+DEFAULT_HASHTAGS = "#Spartanburg #SpartanburgSC #UpstateSC #Mugshots #SpartanburgCounty"
 
 
 def build_caption(booking, template: str = DEFAULT_TEMPLATE, hashtags: str = DEFAULT_HASHTAGS) -> str:
@@ -27,7 +27,7 @@ def build_caption(booking, template: str = DEFAULT_TEMPLATE, hashtags: str = DEF
         booking_number=booking.booking_number,
         hashtags=hashtags,
     )
-    return text[:2200]  # Instagram caption limit
+    return cap_hashtags(text)[:2200]  # Instagram caption limit
 
 
 def build_carousel_caption(bookings, hashtags: str = DEFAULT_HASHTAGS) -> str:
@@ -42,4 +42,17 @@ def build_carousel_caption(bookings, hashtags: str = DEFAULT_HASHTAGS) -> str:
         "\n\nSource: Spartanburg County Sheriff's Office public booking records. "
         "Arrested, not convicted. All persons are presumed innocent.\n\n" + hashtags
     )
-    return text[:2200]
+    return cap_hashtags(text)[:2200]
+
+
+def cap_hashtags(text: str, limit: int = 5) -> str:
+    """Instagram allows at most 5 hashtags per post (since Dec 2025); drop extras."""
+    import re
+    count = 0
+
+    def keep(m):
+        nonlocal count
+        count += 1
+        return m.group(0) if count <= limit else ""
+    out = re.sub(r"(?<!\w)#\w+", keep, text)
+    return re.sub(r"[ \t]{2,}", " ", out).strip()
