@@ -30,7 +30,6 @@ from .state import SeenStore
 ROOT = Path(os.environ.get("MUGBOT_ROOT", Path(__file__).resolve().parent.parent))
 STATE = ROOT / "state" / "seen.json"
 QUEUE = ROOT / "state" / "queue.json"
-COVER = ROOT / "state" / "cover.txt"
 CARDS = ROOT / "cards"
 TZ = ZoneInfo("America/New_York")
 
@@ -114,11 +113,6 @@ def prepare() -> list[dict]:
         QUEUE.parent.mkdir(parents=True, exist_ok=True)
         QUEUE.write_text(json.dumps(queue, indent=1))
         seen.save()
-    if queue and env("POST_MODE", "single") == "carousel":
-        today = datetime.now(TZ)
-        name = f"cover-{today:%Y%m%d}.jpg"
-        (CARDS / name).write_bytes(render_cover(today.strftime("%A · %b %-d")))
-        COVER.write_text(f"cards/{name}")
     log(f"queue now has {len(queue)} item(s)")
     return queue
 
@@ -191,18 +185,19 @@ def publish():
 
     posted = 0
     remaining = list(queue)
+    per_post = min(20, int(env("CAROUSEL_SIZE", "20"))) - 1  # one slide for the cover
+    part, covers = 0, []
+    if mode == "carousel" and env("IMAGE_SOURCE", "card") == "card":
+        covers = make_covers(len(remaining), per_post)
     try:
         while remaining and posted < max_posts:
             if mode == "carousel":
-                size = min(20, int(env("CAROUSEL_SIZE", "20")))
-                cover = COVER.read_text().strip() if COVER.exists() else ""
-                if cover and not (ROOT / cover).exists():
-                    cover = ""
-                batch = remaining[: size - (1 if cover else 0)]
+                batch = remaining[:per_post]
+                part += 1
                 bookings = [_booking(i) for i in batch]
                 urls = [_image_url(i) for i in batch]
-                if cover:
-                    urls.insert(0, _image_url({"card": cover, "photo_url": urls[0]}))
+                if covers:
+                    urls.insert(0, _image_url({"card": covers[part - 1], "photo_url": urls[0]}))
                 caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings) \
                     or build_carousel_caption(bookings, hashtags)
                 media_id = ig.post_carousel(urls, caption)
@@ -230,10 +225,34 @@ def publish():
 def prune_cards(seen: SeenStore, keep_days: int = 3):
     """Delete card images of posted bookings after a few days (Instagram has its own copy)."""
     cutoff = datetime.now().astimezone() - timedelta(days=keep_days)
+    for p in CARDS.glob("cover-*.jpg"):
+        if datetime.fromtimestamp(p.stat().st_mtime).astimezone() < cutoff:
+            p.unlink()
     for bn, meta in seen.data["bookings"].items():
         p = CARDS / f"{bn}.jpg"
         if p.exists() and datetime.fromisoformat(meta["at"]) < cutoff:
             p.unlink()
+
+
+def make_covers(n_items: int, per_post: int) -> list[str]:
+    """Render 'PART i OF n' covers and push them so Instagram can fetch them."""
+    import math
+    import subprocess
+    parts = max(1, math.ceil(n_items / per_post))
+    today = datetime.now(TZ)
+    paths = []
+    for i in range(1, parts + 1):
+        count = min(per_post, n_items - (i - 1) * per_post)
+        rel = f"cards/cover-{today:%Y%m%d-%H%M}-{i}of{parts}.jpg"
+        (ROOT / rel).write_bytes(render_cover(today.strftime("%A · %b %-d"), count,
+                                              env("IG_HANDLE", "@spartanburg_mugshots"), i, parts))
+        paths.append(rel)
+    if env("GITHUB_ACTIONS") == "true":
+        subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
+        subprocess.run(["git", "commit", "-m", "Carousel covers"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        time.sleep(30)  # let raw.githubusercontent.com pick them up
+    return paths
 
 
 def mark_existing():

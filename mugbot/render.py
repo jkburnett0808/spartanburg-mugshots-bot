@@ -209,7 +209,8 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
     return buf.getvalue()
 
 
-def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots") -> bytes:
+def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
+                 part: int | None = None, parts: int | None = None) -> bytes:
     """First slide of a carousel: tells people to swipe."""
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
@@ -221,8 +222,10 @@ def render_cover(day_text: str, count: int | None = None, handle: str = "@sparta
     d.text((W // 2, 440), "BOOKINGS", font=_font(150, True), fill=RED, anchor="mm")
     d.rectangle([140, 540, W - 140, 620], fill=YELLOW)
     d.text((W // 2, 580), day_text.upper(), font=_font(46, True), fill=(20, 20, 20), anchor="mm")
+    if parts and parts > 1:
+        d.text((W // 2, 700), f"{part} OF {parts}", font=_font(88, True), fill=FG, anchor="mm")
     if count:
-        d.text((W // 2, 720), f"{count} BOOKED", font=_font(64, True), fill=FG, anchor="mm")
+        d.text((W // 2, 790), f"{count} BOOKED", font=_font(40, True), fill=MUTED, anchor="mm")
     d.text((W // 2, 900), "SWIPE", font=_font(96, True), fill=YELLOW, anchor="mm")
     ax = W // 2
     d.polygon([(ax - 60, 980), (ax + 60, 980), (ax + 60, 960), (ax + 130, 1010), (ax + 60, 1060), (ax + 60, 1040), (ax - 60, 1040)], fill=YELLOW)
