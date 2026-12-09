@@ -223,12 +223,16 @@ COVER_THEMES = [
     {"name": "ink", "bg": (240, 236, 226), "accent": RED, "band": (20, 20, 20), "pattern": "lines", "headline": ("TODAY'S", "BOOKINGS")},
     {"name": "gold", "bg": (16, 14, 6), "accent": (255, 200, 40), "band": RED, "pattern": "dots", "headline": ("NEW DAY", "NEW FACES")},
 ]
+PATTERNS = ["lines", "diag", "burst", "grid", "dots"]
 WEEKDAY_HEADLINES = {0: ("MUGSHOT", "MONDAY"), 4: ("FRIDAY", "FILES"), 5: ("SATURDAY", "SHIFT"), 6: ("SUNDAY", "ROUNDUP")}
 
 
 def cover_theme(day: datetime | None = None) -> dict:
     day = day or datetime.now()
-    t = dict(COVER_THEMES[day.toordinal() % len(COVER_THEMES)])
+    # 10 color schemes x 5 patterns = 50 distinct looks; no repeat for 50 days.
+    i = day.toordinal() % (len(COVER_THEMES) * len(PATTERNS))
+    t = dict(COVER_THEMES[i % len(COVER_THEMES)])
+    t["pattern"] = PATTERNS[(i + i // len(COVER_THEMES)) % len(PATTERNS)]
     if day.weekday() in WEEKDAY_HEADLINES:
         t["headline"] = WEEKDAY_HEADLINES[day.weekday()]
     return t

@@ -82,3 +82,11 @@ def test_hashtags_capped_at_five():
     from mugbot.caption import cap_hashtags
     out = cap_hashtags("hi #a #b #c #d #e #f #g")
     assert out.count("#") == 5 and "#f" not in out
+
+
+def test_cover_look_does_not_repeat_within_a_month():
+    from datetime import datetime, timedelta
+    from mugbot.render import cover_theme
+    start = datetime(2026, 12, 10)
+    looks = [(cover_theme(start + timedelta(k))["name"], cover_theme(start + timedelta(k))["pattern"]) for k in range(45)]
+    assert len(set(looks)) == len(looks)
