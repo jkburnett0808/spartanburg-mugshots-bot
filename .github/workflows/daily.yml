@@ -69,6 +69,8 @@ jobs:
 
       - name: Publish to Instagram
         if: github.event.inputs.step == 'run' || github.event.inputs.step == 'publish'
+        env:
+          REEL: "false"  # the daily Reel posts separately at noon (step=reel)
         run: python -m mugbot.main publish
 
       - name: Post one-off reel
