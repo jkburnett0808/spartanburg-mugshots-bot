@@ -219,14 +219,56 @@ def publish():
     finally:
         seen.save()
         QUEUE.write_text(json.dumps(remaining + held, indent=1))
+    if mode == "carousel" and env("REEL", "true").lower() == "true":
+        reel_items = [i for i in queue if i not in remaining]
+        reel_caption = next((i.get("reel_caption") for i in queue if i.get("reel_caption")), None)
+        if reel_items and reel_caption:
+            try:
+                make_and_post_reel(ig, reel_items, reel_caption)
+            except Exception as e:  # never lose the carousel run over the reel
+                log(f"reel failed: {e}")
+        elif reel_items:
+            log("no approved reel_caption; skipping reel")
     prune_cards(seen)
     log(f"done: {posted} post(s), {len(remaining)} left in queue")
+
+
+def reel_caption_full(caption: str) -> str:
+    from .caption import cap_hashtags, HASHTAG_SETS, SEARCH_LINE
+    body, tags = caption.rstrip(), ""
+    lines = body.split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        tags = lines.pop()
+        body = "\n".join(lines).rstrip()
+    text = (f"{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
+            f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
+            f"{SEARCH_LINE}\n{tags or HASHTAG_SETS[0]}")
+    return cap_hashtags(text)[:2200]
+
+
+def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
+    """Render the daily reel from today's cards, push it, and post it as a Reel."""
+    import subprocess
+    from .reel import render_reel
+    today = datetime.now(TZ)
+    cards = [ROOT / i["card"] for i in items if i.get("card") and (ROOT / i["card"]).exists()]
+    rel = f"cards/reel-{today:%Y%m%d}.mp4"
+    render_reel(cards, ROOT / rel, day=today)
+    if env("GITHUB_ACTIONS") == "true":
+        subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
+        subprocess.run(["git", "commit", "-m", "Daily reel"], cwd=ROOT, check=True)
+        subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True)
+        time.sleep(30)
+    media_id = ig.post_reel(_image_url({"card": rel, "photo_url": ""}), reel_caption_full(caption))
+    log(f"posted reel {media_id}")
+    return media_id
 
 
 def prune_cards(seen: SeenStore, keep_days: int = 3):
     """Delete card images of posted bookings after a few days (Instagram has its own copy)."""
     cutoff = datetime.now().astimezone() - timedelta(days=keep_days)
-    for p in CARDS.glob("cover-*.jpg"):
+    for p in [*CARDS.glob("cover-*.jpg"), *CARDS.glob("reel-*.mp4")]:
         if datetime.fromtimestamp(p.stat().st_mtime).astimezone() < cutoff:
             p.unlink()
     for bn, meta in seen.data["bookings"].items():
@@ -279,6 +321,16 @@ def dry_run():
         log("rendered", b.booking_number, b.name)
 
 
+def reel_only():
+    """Post a one-off reel from state/reel_request.json: {"caption": ..., "cards": [paths]}."""
+    req_path = ROOT / "state" / "reel_request.json"
+    req = json.loads(req_path.read_text())
+    ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
+    ig.resolve_user_id()
+    make_and_post_reel(ig, [{"card": c} for c in req["cards"]], req["caption"])
+    req_path.unlink()
+
+
 def main(argv=None):
     cmd = (argv or sys.argv[1:] or ["run"])[0]
     if cmd == "prepare":
@@ -288,6 +340,8 @@ def main(argv=None):
     elif cmd == "run":
         prepare()
         publish()
+    elif cmd == "reel":
+        reel_only()
     elif cmd == "mark-existing":
         mark_existing()
     elif cmd == "dry-run":

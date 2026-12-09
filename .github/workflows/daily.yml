@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, mark-existing]
+        options: [run, prepare, publish, reel, mark-existing]
         default: run
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt && (which ffmpeg || sudo apt-get install -y ffmpeg)
 
       - name: Configure git
         run: |
@@ -70,6 +70,10 @@ jobs:
       - name: Publish to Instagram
         if: github.event.inputs.step == 'run' || github.event.inputs.step == 'publish'
         run: python -m mugbot.main publish
+
+      - name: Post one-off reel
+        if: github.event.inputs.step == 'reel'
+        run: python -m mugbot.main reel
 
       - name: Save state
         if: always() && github.event.inputs.step != 'mark-existing'

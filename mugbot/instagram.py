@@ -78,6 +78,14 @@ class Instagram:
         self._wait_ready(c["id"])
         return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
 
+    def post_reel(self, video_url: str, caption: str, cover_url: str | None = None) -> str:
+        data = dict(media_type="REELS", video_url=video_url, caption=caption, share_to_feed="true")
+        if cover_url:
+            data["cover_url"] = cover_url
+        c = self._post(f"{self.user_id}/media", **data)
+        self._wait_ready(c["id"], timeout=600)  # video processing takes longer
+        return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
+
     def post_carousel(self, image_urls: list[str], caption: str) -> str:
         if len(image_urls) == 1:
             return self.post_image(image_urls[0], caption)
