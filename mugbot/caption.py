@@ -17,10 +17,19 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 DEFAULT_HASHTAGS = "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC"
 # Instagram allows only 5 hashtags per post, so each carousel of the day gets a
 # different set to reach more hashtag pages.
+def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
+    """Rotate the sets by day too, so every set gets used daily across the posts."""
+    from datetime import datetime
+    o = (day or datetime.now()).toordinal()
+    i = (o + 3) if reel else (o + part - 1)
+    return HASHTAG_SETS[i % len(HASHTAG_SETS)]
+
+
 HASHTAG_SETS = [  # 2 big-reach tags + 3 local tags each
     "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC",
     "#mugshot #southcarolina #GreenvilleSC #HubCity #864",
     "#arrested #crimenews #SpartanburgCounty #UpstateSouthCarolina #SCNews",
+    "#truecrimecommunity #crimejunkie #Spartanburg #SpartanburgSC #UpstateSC",
 ]
 # Instagram search now indexes caption keywords, so add a plain-words search line.
 SEARCH_LINE = "Spartanburg SC arrests & daily bookings · Upstate South Carolina · Spartanburg County Sheriff"
