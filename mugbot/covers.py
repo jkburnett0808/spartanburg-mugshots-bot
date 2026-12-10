@@ -98,7 +98,44 @@ def _save(img):
     return buf.getvalue()
 
 
+def _face_row(img, faces, y, h, n=4, x0=60, x1=W - 60, gap=16, border=FG):
+    """Row of n mugshots with a thin border."""
+    if not faces:
+        return
+    n = min(n, max(1, len(faces)))
+    w = (x1 - x0 - (n - 1) * gap) // n
+    d = ImageDraw.Draw(img)
+    for i in range(n):
+        x = x0 + i * (w + gap)
+        d.rectangle([x - 5, y - 5, x + w + 5, y + h + 5], fill=border)
+        img.paste(_fitface(faces[i % len(faces)], w, h), (x, y))
+
+
 # ---------------------------------------------------------------- layouts
+
+def poster(t, day_text, count, part, parts, faces, handle):
+    """The original poster look, now with a row of today's faces."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
+    _caution_tape(d, 0, 70, "SPARTANBURG COUNTY")
+    fg = INK if sum(bg) > 380 else FG
+    top_l, big = t["headline"]
+    d.text((W // 2, 160), top_l, font=_fit(d, top_l, W - 160, 76), fill=fg, anchor="mm")
+    d.text((W // 2, 275), big, font=_fit(d, big, W - 100, 140), fill=accent, anchor="mm")
+    d.rectangle([140, 365, W - 140, 435], fill=band)
+    d.text((W // 2, 400), day_text.upper(), font=_fit(d, day_text.upper(), W - 320, 42), fill=INK if sum(band) > 380 else FG, anchor="mm")
+    _face_row(img, faces, 480, 300, n=4)
+    d = ImageDraw.Draw(img)
+    pt = _part_text(part, parts)
+    line = " · ".join(x for x in (pt, f"{count} BOOKED" if count else "") if x)
+    d.text((W // 2, 850), line, font=_font(48, True), fill=fg, anchor="mm")
+    d.text((W // 2, 950), "SWIPE", font=_font(92, True), fill=accent, anchor="mm")
+    _arrow(d, W // 2, 1060, accent, 0.8)
+    _footer(img, d, bg, handle)
+    return img
+
 
 def face_grid(t, day_text, count, part, parts, faces, handle):
     """3x3 wall of today's faces with a headline band across the middle."""
@@ -245,7 +282,7 @@ def scoreboard(t, day_text, count, part, parts, faces, handle):
     led = accent if sum(accent) > 200 else YELLOW
     img = Image.new("RGB", (W, H), (8, 8, 10))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([50, 60, W - 50, 1080], radius=30, fill=(28, 28, 32), outline=(90, 90, 96), width=8)
+    d.rounded_rectangle([50, 60, W - 50, 1130], radius=30, fill=(28, 28, 32), outline=(90, 90, 96), width=8)
     d.text((W // 2, 140), "HUB CITY", font=_font(60, True), fill=FG, anchor="mm")
     d.text((W // 2, 205), "BOOKINGS BOARD", font=_font(40, True), fill=MUTED, anchor="mm")
     # dot-matrix number
@@ -261,11 +298,13 @@ def scoreboard(t, day_text, count, part, parts, faces, handle):
             c = led if on else (40, 40, 44)
             d.ellipse([90 + x, 260 + y, 90 + x + step - 4, 260 + y + step - 4], fill=c)
     d.text((W // 2, 730), "BOOKED", font=_font(90, True), fill=led, anchor="mm")
-    d.rectangle([110, 800, W - 110, 880], fill=(14, 14, 16))
-    d.text((W // 2, 840), day_text.upper(), font=_fit(d, day_text.upper(), W - 260, 44), fill=FG, anchor="mm")
     pt = _part_text(part, parts)
-    d.text((W // 2, 950), ("PERIOD " + pt.replace(" OF ", "/")) if pt else "FINAL", font=_font(56, True), fill=RED, anchor="mm")
-    d.text((W // 2, 1030), "SWIPE  ➜", font=_font(44, True), fill=FG, anchor="mm")
+    bar = day_text.upper() + (f" · {pt.replace(' OF ', '/')}" if pt else "")
+    d.rectangle([110, 790, W - 110, 850], fill=(14, 14, 16))
+    d.text((W // 2, 820), bar, font=_fit(d, bar, W - 260, 40), fill=FG, anchor="mm")
+    _face_row(img, faces, 880, 175, n=5, x0=100, x1=W - 100, gap=12, border=led)
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, 1095), "SWIPE  ➜", font=_font(44, True), fill=FG, anchor="mm")
     _footer(img, d, (8, 8, 10), handle)
     return img
 
@@ -312,17 +351,19 @@ def big_number(t, day_text, count, part, parts, faces, handle):
     d.text((W // 2, 60), "SPARTANBURG COUNTY", font=_font(40, True), fill=fg, anchor="mm")
     d.text((W // 2, 115), day_text.upper(), font=_fit(d, day_text.upper(), W - 120, 40), fill=fg, anchor="mm")
     num = str(count or "?")
-    d.text((W // 2, 520), num, font=_fit(d, num, W - 60, 720), fill=bg, anchor="mm")
-    d.rectangle([0, 860, W, 1000], fill=bg)
+    d.text((W // 2, 390), num, font=_fit(d, num, W - 200, 470), fill=bg, anchor="mm")
+    d.rectangle([0, 630, W, 740], fill=bg)
     word = "PEOPLE BOOKED TODAY" if count else "BOOKED TODAY"
-    d.text((W // 2, 930), word, font=_fit(d, word, W - 100, 80), fill=band if band != bg else FG, anchor="mm")
+    d.text((W // 2, 685), word, font=_fit(d, word, W - 100, 80), fill=band if band != bg else FG, anchor="mm")
+    _face_row(img, faces, 790, 230, n=4, border=bg)
+    d = ImageDraw.Draw(img)
     pt = _part_text(part, parts)
     sw = "SWIPE" + (f" · {pt}" if pt else "")
     f = _font(64, True)
     tw = d.textlength(sw, font=f)
     x0 = (W - tw - 130) // 2
-    d.text((x0, 1100), sw, font=f, fill=fg, anchor="lm")
-    _arrow(d, x0 + tw + 70, 1100, fg, 0.5)
+    d.text((x0, 1110), sw, font=f, fill=fg, anchor="lm")
+    _arrow(d, x0 + tw + 70, 1110, fg, 0.5)
     _footer(img, d, bg, handle)
     return img
 
@@ -336,8 +377,7 @@ def tape_x(t, day_text, count, part, parts, faces, handle):
         for i in range(16):
             r, c = divmod(i, 4)
             img.paste(_fitface(faces[i % len(faces)], cw, ch), (c * cw, r * ch))
-        img = img.filter(ImageFilter.GaussianBlur(14))
-        dark = Image.new("RGBA", (W, H), bg + (150,))
+        dark = Image.new("RGBA", (W, H), bg + (90,))
         img.paste(dark, (0, 0), dark)
     d = ImageDraw.Draw(img)
     for ang, yc in ((-18, 420), (14, 860)):
@@ -395,7 +435,7 @@ def split(t, day_text, count, part, parts, faces, handle):
 
 
 LAYOUTS = {
-    "poster": None,  # the original design, drawn by render.render_cover
+    "poster": poster,
     "face_grid": face_grid,
     "spotlight": spotlight,
     "newspaper": newspaper,
