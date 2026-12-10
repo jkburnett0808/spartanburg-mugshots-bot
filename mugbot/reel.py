@@ -112,6 +112,127 @@ def _beat(cuts: list[float], total: float, sr: int = 44100) -> bytes:
     return buf.getvalue()
 
 
+def _wav(out: np.ndarray, sr: int = 44100, normalize: bool = True) -> bytes:
+    out = out.astype(np.float32)
+    peak = np.abs(out).max()
+    if normalize and peak > 0:
+        out *= 0.5 / peak
+    fi, fo = int(0.3 * sr), int(1.2 * sr)
+    out[:fi] *= np.linspace(0, 1, fi)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+    return buf.getvalue()
+
+
+def _lowpass(x: np.ndarray, a: float) -> np.ndarray:
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(len(x)):  # one-pole; fine for ~20 s of audio
+        acc += a * (x[i] - acc)
+        y[i] = acc
+    return y
+
+
+def _echo(x: np.ndarray, sr: int, delay=0.28, fb=0.35, taps=4) -> np.ndarray:
+    out = x.copy()
+    d = int(delay * sr)
+    for k in range(1, taps + 1):
+        out[d * k:] += x[: len(x) - d * k] * (fb ** k)
+    return out
+
+
+def _keys(freq: float, dur: float, sr: int) -> np.ndarray:
+    """Soft electric-piano note."""
+    t = np.arange(int(dur * sr)) / sr
+    env = np.exp(-t * 2.2) * (1 - np.exp(-t * 200))
+    trem = 1 + 0.06 * np.sin(2 * np.pi * 5 * t)
+    return (np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * 2 * freq * t)
+            + 0.08 * np.sin(2 * np.pi * 3 * freq * t)) * env * trem
+
+
+def _hz(midi: int) -> float:
+    return 440.0 * 2 ** ((midi - 69) / 12)
+
+
+def _lofi(total: float, sr: int = 44100) -> bytes:
+    """Mellow lo-fi: jazzy chords, soft kick/snare, quiet hats, vinyl crackle. ~78 BPM."""
+    n = int(total * sr)
+    out = np.zeros(n + sr * 3, dtype=np.float32)
+    beat = 60 / 78
+    chords = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]]  # Am7 Fmaj7 Cmaj7 G7
+    rng = np.random.default_rng(7)
+    k, t0 = 0, 0.0
+    while t0 < total:
+        for m in chords[k % 4]:
+            note = _keys(_hz(m), beat * 4, sr) * 0.22
+            s = int((t0 + rng.uniform(0, 0.02)) * sr)
+            out[s:s + len(note)] += note
+        bass = _keys(_hz(chords[k % 4][0] - 12), beat * 4, sr) * 0.35
+        out[int(t0 * sr):int(t0 * sr) + len(bass)] += bass
+        t0 += beat * 4
+        k += 1
+    tt = np.arange(int(0.3 * sr)) / sr
+    kick = np.sin(2 * np.pi * (45 + 60 * np.exp(-tt * 25)) * tt) * np.exp(-tt * 9) * 0.5
+    nz = rng.standard_normal(int(0.2 * sr))
+    snare = _lowpass(nz, 0.25) * np.exp(-np.arange(len(nz)) / (0.05 * sr)) * 0.25
+    hat = rng.standard_normal(int(0.04 * sr)) * np.exp(-np.arange(int(0.04 * sr)) / (0.006 * sr)) * 0.05
+    b = 0
+    while b * beat < total:
+        s = int(b * beat * sr)
+        if b % 4 in (0, 2) or (b % 8 == 7):
+            out[s:s + len(kick)] += kick
+        if b % 2 == 1:
+            out[s:s + len(snare)] += snare
+        for h in (0, 0.5):
+            hs = int((b + h) * beat * sr)
+            out[hs:hs + len(hat)] += hat
+        b += 1
+    crackle = (rng.random(len(out)) > 0.9993) * rng.standard_normal(len(out)) * 0.08
+    out += _lowpass(rng.standard_normal(len(out)), 0.02) * 0.01 + crackle
+    return _wav(_echo(out, sr, 0.33, 0.25, 2)[:n], sr)
+
+
+def _suspense(total: float, sr: int = 44100) -> bytes:
+    """True-crime suspense: low drone, slow heartbeat, sparse piano pings with echo."""
+    n = int(total * sr)
+    t = np.arange(n) / sr
+    swell = 0.6 + 0.4 * np.sin(2 * np.pi * t / 8 - np.pi / 2)
+    drone = (np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 82.4 * t)
+             + 0.25 * np.sin(2 * np.pi * 110.3 * t)) * swell * 0.25
+    out = drone.astype(np.float32)
+    tt = np.arange(int(0.18 * sr)) / sr
+    thump = np.sin(2 * np.pi * (40 + 30 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 18)
+    b = 0.4
+    while b < total:
+        for off, g in ((0, 0.7), (0.28, 0.45)):
+            s = int((b + off) * sr)
+            e = min(n, s + len(thump))
+            out[s:e] += thump[: e - s] * g
+        b += 1.25
+    pings = [81, 76, 77, 74, 81, 72, 76, 69]
+    for k, start in enumerate(np.arange(1.0, total, 2.5)):
+        note = _keys(_hz(pings[k % len(pings)]), 2.2, sr) * 0.18
+        s = int(start * sr)
+        e = min(n, s + len(note))
+        out[s:e] += note[: e - s]
+    return _wav(_echo(out, sr, 0.42, 0.4, 4), sr)
+
+
+def _silent(total: float, sr: int = 44100) -> bytes:
+    """Near-silent track (Instagram wants an audio stream). Add trending audio in the app instead."""
+    n = int(total * sr)
+    return _wav(np.zeros(n, dtype=np.float32), sr, normalize=False)
+
+
+AUDIO_STYLES = {"beat": None, "lofi": _lofi, "suspense": _suspense, "silent": _silent}
+
+
 def _ffmpeg() -> str:
     import shutil
     exe = shutil.which("ffmpeg")
@@ -122,7 +243,9 @@ def _ffmpeg() -> str:
 
 
 def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
-                day_text: str | None = None) -> Path:
+                day_text: str | None = None, audio: str | None = None) -> Path:
+    import os
+    audio = audio or os.environ.get("REEL_AUDIO") or "beat"
     day = day or datetime.now()
     day_text = day_text or day.strftime("%A · %b %-d")
     t = cover_theme(day)
@@ -145,7 +268,8 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
             lines += [f"file '{f}'", f"duration {dur:.3f}"]
         lines.append(f"file '{tmp / f's{len(slides) - 1:03d}.png'}'")
         (tmp / "list.txt").write_text("\n".join(lines))
-        (tmp / "beat.wav").write_bytes(_beat(cuts, total))
+        fn = AUDIO_STYLES.get(audio)
+        (tmp / "beat.wav").write_bytes(fn(total) if fn else _beat(cuts, total))
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([
             _ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
