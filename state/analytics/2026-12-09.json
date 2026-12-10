@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-09T20:15:26.860381-05:00",
+ "generated": "2026-12-09T20:19:19.719300-05:00",
  "window": [
-  "2026-12-08T20:15:26.860381-05:00",
-  "2026-12-09T20:15:26.860381-05:00"
+  "2026-12-08T20:19:19.719300-05:00",
+  "2026-12-09T20:19:19.719300-05:00"
  ],
  "profile": {
   "id": "17841470988567038",
@@ -11,38 +11,18 @@
   "media_count": 47,
   "username": "spartanburg_mugshots"
  },
- "followers_change": 2,
+ "followers_change": 0,
  "account_24h": {
-  "reach": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Aoy_hNOsLNh3yqhQ7ux8KPj'}"
-  },
-  "views": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AczP6gS5YSdFKbLuOqu-pUq'}"
-  },
-  "accounts_engaged": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'ARGYXeCItLDBTMnpRlaRW2U'}"
-  },
-  "total_interactions": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AbZsouLvJ7W6arh5z7N1Cs2'}"
-  },
-  "likes": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AYR-MraC_xs5Rn2tvfVqXTU'}"
-  },
-  "comments": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AqYaIElqNMPy1hIGThYOykl'}"
-  },
-  "shares": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Al2iDLPGPUfhxLZQqbaY1X8'}"
-  },
-  "saves": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A5HE1_tCwavwI3WVJmej2dw'}"
-  },
-  "profile_links_taps": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A8_AB7h0PzkhvmkvR_aHgny'}"
-  },
-  "follows_and_unfollows": {
-   "error": "GET 17841470988567038/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AJRoaXz6kO5XvcuFCi1CPaX'}"
-  }
+  "reach": 43,
+  "views": 137,
+  "accounts_engaged": 7,
+  "total_interactions": 25,
+  "likes": 20,
+  "comments": 0,
+  "shares": 0,
+  "saves": 0,
+  "profile_links_taps": 0,
+  "follows_and_unfollows": null
  },
  "posts_7d": [
   {
@@ -54,33 +34,15 @@
    "likes": 5,
    "comments": 0,
    "insights": {
-    "reach": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Aw5K6ugH57BTc4JlXj-w_ga'}"
-    },
-    "views": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A7zditKahe4tOQ2YBEjXMta'}"
-    },
-    "likes": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AN79ukivY9Jm5nxU3602bpL'}"
-    },
-    "comments": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Agz25KFTdTpFwu6fl1mZokR'}"
-    },
-    "shares": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AKHppbLCGJQB1ssaok3MGm2'}"
-    },
-    "saved": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Ak8PLmeygrgZ3cXFvUSLuxX'}"
-    },
-    "total_interactions": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AanqmnEYvxGTjneWTw98msi'}"
-    },
-    "ig_reels_avg_watch_time": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AqclJ7eXJ9W7VXDzzsDnfXg'}"
-    },
-    "ig_reels_video_view_total_time": {
-     "error": "GET 18658273879040973/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AnxiGlE4dllofCF7lwZNHA2'}"
-    }
+    "reach": 37,
+    "views": 46,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 6,
+    "ig_reels_avg_watch_time": 5722,
+    "ig_reels_video_view_total_time": 234639
    }
   },
   {
@@ -92,27 +54,13 @@
    "likes": 4,
    "comments": 0,
    "insights": {
-    "reach": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A359_AMP3wMJBod5fXgaYEq'}"
-    },
-    "views": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Ach4zHDUYfsvar6XKwBrZXU'}"
-    },
-    "likes": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A9geCdGYu6RPQlsX7OOQcGH'}"
-    },
-    "comments": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AvzCOQ2tIadXhScVieTZ6Wj'}"
-    },
-    "shares": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A6BhEz0y0BqQ_bxOFBGO0GL'}"
-    },
-    "saved": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A_Z1N2VTBV0k1WT9D41fGNX'}"
-    },
-    "total_interactions": {
-     "error": "GET 18137511962497922/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AA9TBefFdnhx28l2oPWXgfk'}"
-    }
+    "reach": 6,
+    "views": 16,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 5
    }
   },
   {
@@ -124,27 +72,13 @@
    "likes": 6,
    "comments": 0,
    "insights": {
-    "reach": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AGlYd4hNKyabZydc3F50xFz'}"
-    },
-    "views": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AtOLNe9ipk1M_0W1m4QNdwz'}"
-    },
-    "likes": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Ac5yUX3y8bC324JSTMItd-e'}"
-    },
-    "comments": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AoFrJHh_3hd8MgialHIhRjW'}"
-    },
-    "shares": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Agd7Bmb4pBXX4E_mgnD8CW3'}"
-    },
-    "saved": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AwML7OTooEjqC-0HlUrJQgI'}"
-    },
-    "total_interactions": {
-     "error": "GET 18118309592131370/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AMAaTvluTxh4ZCKD9ehdPOh'}"
-    }
+    "reach": 11,
+    "views": 35,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 7
    }
   },
   {
@@ -156,27 +90,13 @@
    "likes": 5,
    "comments": 0,
    "insights": {
-    "reach": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A1FoV6bx2KFVZWXusC3LYDm'}"
-    },
-    "views": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'ADyM_90ye6OqqAEHyf0j-no'}"
-    },
-    "likes": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AYFNxDae3R8_3A-VP4cLFnC'}"
-    },
-    "comments": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'A3L5YkzCQcu-bzbhcKJ_jg0'}"
-    },
-    "shares": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'ADvbB6kafmZIEMybi-O7nEC'}"
-    },
-    "saved": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'AN0yqepQwf5YqadVLfredmh'}"
-    },
-    "total_interactions": {
-     "error": "GET 18139617001708149/insights failed: {'message': '(#10) Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'fbtrace_id': 'Av_XYY0qcQrsrbVIm1YLdEX'}"
-    }
+    "reach": 5,
+    "views": 26,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 6
    }
   }
  ]
