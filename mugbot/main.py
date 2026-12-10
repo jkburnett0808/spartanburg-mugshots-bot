@@ -252,8 +252,11 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     from .reel import render_reel
     today = datetime.now(TZ)
     cards = [ROOT / i["card"] for i in items if i.get("card") and (ROOT / i["card"]).exists()]
-    rel = f"cards/reel-{today:%Y%m%d}.mp4"
-    render_reel(cards, ROOT / rel, day=today.replace(hour=8))  # morning look, even when posted at noon
+    # unique name per reel so the 6 PM reel never reuses the noon reel's cached URL
+    rel = f"cards/reel-{today:%Y%m%d-%H%M}.mp4"
+    # noon reel keeps the morning look; the 6 PM reel (afternoon batch) gets the afternoon look
+    look = today.replace(hour=8) if today.hour < 15 else today.replace(hour=15)
+    render_reel(cards, ROOT / rel, day=look)
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", "Daily reel"], cwd=ROOT, check=True)
