@@ -42,7 +42,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10624.jpg"
+  "card": "cards/26-10624.jpg",
+  "approved": true,
+  "carousel_caption": "Afternoon update \u2615 The Hub City didn't take a lunch break. 12 more booked since this morning. Swipe to see who \ud83d\udc49\n\nHub City, what's the weather doing where you are? \ud83d\udc47"
  },
  {
   "booking_number": "26-10628",
@@ -73,7 +75,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10628.jpg"
+  "card": "cards/26-10628.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10629",
@@ -97,7 +100,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10629.jpg"
+  "card": "cards/26-10629.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10630",
@@ -121,7 +125,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10630.jpg"
+  "card": "cards/26-10630.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10631",
@@ -145,7 +150,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10631.jpg"
+  "card": "cards/26-10631.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10632",
@@ -169,7 +175,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10632.jpg"
+  "card": "cards/26-10632.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10633",
@@ -207,7 +214,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10633.jpg"
+  "card": "cards/26-10633.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10634",
@@ -231,7 +239,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10634.jpg"
+  "card": "cards/26-10634.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10635",
@@ -262,7 +271,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10635.jpg"
+  "card": "cards/26-10635.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10636",
@@ -286,7 +296,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10636.jpg"
+  "card": "cards/26-10636.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10638",
@@ -317,7 +328,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10638.jpg"
+  "card": "cards/26-10638.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10639",
@@ -341,6 +353,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10639.jpg"
+  "card": "cards/26-10639.jpg",
+  "approved": true
  }
 ]
