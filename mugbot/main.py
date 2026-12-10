@@ -143,7 +143,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
     """Approved carousel caption + who is in it + disclaimer."""
     if not caption:
         return None
-    from .caption import cap_hashtags, HASHTAG_SETS, SEARCH_LINE
+    from .caption import cap_hashtags, hashtag_set, SEARCH_LINE
     names = "\n".join(f"{n}. {b.name}" for n, b in enumerate(bookings, 1))
     body, tags = caption.rstrip(), ""
     lines = body.split("\n")
@@ -152,7 +152,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
         body = "\n".join(lines).rstrip()
     text = (f"{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
-            f"{SEARCH_LINE}\n{tags or HASHTAG_SETS[(part - 1) % len(HASHTAG_SETS)]}")
+            f"{SEARCH_LINE}\n{tags or hashtag_set(part, day=datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
 
 
@@ -234,7 +234,7 @@ def publish():
 
 
 def reel_caption_full(caption: str) -> str:
-    from .caption import cap_hashtags, HASHTAG_SETS, SEARCH_LINE
+    from .caption import cap_hashtags, hashtag_set, SEARCH_LINE
     body, tags = caption.rstrip(), ""
     lines = body.split("\n")
     if lines and lines[-1].lstrip().startswith("#"):
@@ -242,7 +242,7 @@ def reel_caption_full(caption: str) -> str:
         body = "\n".join(lines).rstrip()
     text = (f"{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
-            f"{SEARCH_LINE}\n{tags or HASHTAG_SETS[0]}")
+            f"{SEARCH_LINE}\n{tags or hashtag_set(reel=True, day=datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
 
 
