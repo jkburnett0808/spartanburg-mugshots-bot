@@ -249,9 +249,9 @@ def cover_layout(day: datetime | None = None) -> str:
     different design from that morning's."""
     from .covers import LAYOUT_ORDER
     day = day or datetime.now()
-    k = day.toordinal() * 3  # stride 3 so neighbouring days get unlike designs
+    k = day.toordinal() * 5  # stride 5 so neighbouring days get unlike designs
     if day.hour >= 12:
-        k += 5
+        k += 8
     return LAYOUT_ORDER[k % len(LAYOUT_ORDER)]
 
 
