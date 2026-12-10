@@ -1,1 +1,346 @@
-[]
+[
+ {
+  "booking_number": "26-10624",
+  "name": "Leonardo Danille Trevinosalinas",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10624.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/33/571533/26121007431400.jpeg",
+  "inmate_number": "571533",
+  "dob": "01/10/93",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "200",
+  "arrested": "12/10/2026 03:27",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0020 0093",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 2ND OFFENSE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181385",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181386",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-03-1240 2075",
+    "offense": "MISSING OR IMP DISPLAYED TAG",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181387",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181384",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10624.jpg"
+ },
+ {
+  "booking_number": "26-10628",
+  "name": "Donnie Ray Rogers",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10628.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/36/736/26121007371100.jpeg",
+  "inmate_number": "736",
+  "dob": "09/18/78",
+  "race_gender": "Black / Male",
+  "height": "5'04\"",
+  "weight": "200",
+  "arrested": "12/10/2026 07:11",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "16-03-1910 3818",
+    "offense": "DOMESTIC/VIOLATIONOF PERMANENT RESTRAINING ORDER(FELONY UNDERLYING CONVICTION)",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000819",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-25-0020 3812",
+    "offense": "Domestic Violence, 2nd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000820",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10628.jpg"
+ },
+ {
+  "booking_number": "26-10629",
+  "name": "Michael Eugene Pritchard",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10629.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/1306/26121010463000.jpeg",
+  "inmate_number": "1306",
+  "dob": "04/26/71",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "170",
+  "arrested": "12/10/2026 09:16",
+  "released": "In custody",
+  "agency": "Spartanburg County Home Detent",
+  "charges": [
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "HD VIOLATION",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10629.jpg"
+ },
+ {
+  "booking_number": "26-10630",
+  "name": "Sonya Annette Stroble",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10630.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/33/104933/26121010330200.jpeg",
+  "inmate_number": "104933",
+  "dob": "12/02/69",
+  "race_gender": "Black / Female",
+  "height": "5'00\"",
+  "weight": "163",
+  "arrested": "12/10/2026 09:42",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-11-0620 1167",
+    "offense": "TRESPASS AFTER WARNING",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000853",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10630.jpg"
+ },
+ {
+  "booking_number": "26-10631",
+  "name": "Scott Douglas Milligan",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10631.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/40/202640/26121010264300.jpeg",
+  "inmate_number": "202640",
+  "dob": "10/26/63",
+  "race_gender": "White / Male",
+  "height": "6'01\"",
+  "weight": "210",
+  "arrested": "12/10/2026 09:49",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000688",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10631.jpg"
+ },
+ {
+  "booking_number": "26-10632",
+  "name": "Regina Gail Norris",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10632.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/94/151994/26121010183100.jpeg",
+  "inmate_number": "151994",
+  "dob": "12/28/74",
+  "race_gender": "White / Female",
+  "height": "5'10\"",
+  "weight": "200",
+  "arrested": "12/10/2026 10:00",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000687",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10632.jpg"
+ },
+ {
+  "booking_number": "26-10633",
+  "name": "Taurus Lachez Young",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10633.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/13/66113/26121012204100.jpeg",
+  "inmate_number": "66113",
+  "dob": "07/15/80",
+  "race_gender": "Black / Male",
+  "height": "6'03\"",
+  "weight": "280",
+  "arrested": "12/10/2026 10:51",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2023A4210204102",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2023A4210204103",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2023A4210204104",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10633.jpg"
+ },
+ {
+  "booking_number": "26-10634",
+  "name": "Sean Michael Mcenroe",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10634.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/37/188437/26121012563100.jpeg",
+  "inmate_number": "188437",
+  "dob": "06/26/73",
+  "race_gender": "White / Male",
+  "height": "6'02\"",
+  "weight": "185",
+  "arrested": "12/10/2026 11:03",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10634.jpg"
+ },
+ {
+  "booking_number": "26-10635",
+  "name": "Vo Leigh Alexander",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10635.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/30/231130/26121012185200.jpeg",
+  "inmate_number": "231130",
+  "dob": "10/25/81",
+  "race_gender": "White / Female",
+  "height": "5'06\"",
+  "weight": "130",
+  "arrested": "12/10/2026 11:09",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42250736",
+    "bond": "0.00"
+   },
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260916",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10635.jpg"
+ },
+ {
+  "booking_number": "26-10636",
+  "name": "Reginald Jamal Rice",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10636.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/93/264993/26121011523200.jpeg",
+  "inmate_number": "264993",
+  "dob": "02/13/90",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "170",
+  "arrested": "12/10/2026 11:44",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000837",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10636.jpg"
+ },
+ {
+  "booking_number": "26-10638",
+  "name": "Bhargav G Patel",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10638.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/95/570995/26121012375400.jpeg",
+  "inmate_number": "570995",
+  "dob": "12/06/02",
+  "race_gender": "Asian / Male",
+  "height": "5'06\"",
+  "weight": "160",
+  "arrested": "12/10/2026 12:35",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0240 3471",
+    "offense": "OBT PROP BY FALSE PRET >$10000",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102037",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-01-0040 0002",
+    "offense": "ACCESSORY BEFORE FACT FELONY",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102038",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10638.jpg"
+ },
+ {
+  "booking_number": "26-10639",
+  "name": "Andy Lee Dunbar",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10639.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/60/141960/26121013200500.jpeg",
+  "inmate_number": "141960",
+  "dob": "01/31/79",
+  "race_gender": "White / Male",
+  "height": "5'06\"",
+  "weight": "200",
+  "arrested": "12/10/2026 13:17",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "Probation & Parol office",
+    "warrant": "W42260930",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10639.jpg"
+ }
+]
