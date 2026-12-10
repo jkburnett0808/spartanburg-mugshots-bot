@@ -253,7 +253,7 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     today = datetime.now(TZ)
     cards = [ROOT / i["card"] for i in items if i.get("card") and (ROOT / i["card"]).exists()]
     rel = f"cards/reel-{today:%Y%m%d}.mp4"
-    render_reel(cards, ROOT / rel, day=today)
+    render_reel(cards, ROOT / rel, day=today.replace(hour=8))  # morning look, even when posted at noon
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", "Daily reel"], cwd=ROOT, check=True)
@@ -287,7 +287,8 @@ def make_covers(n_items: int, per_post: int) -> list[str]:
     for i in range(1, parts + 1):
         count = min(per_post, n_items - (i - 1) * per_post)
         rel = f"cards/cover-{today:%Y%m%d-%H%M}-{i}of{parts}.jpg"
-        (ROOT / rel).write_bytes(render_cover(today.strftime("%A · %b %-d"), count,
+        label = today.strftime("%A · %b %-d") + (" · 3PM" if today.hour >= 12 else "")
+        (ROOT / rel).write_bytes(render_cover(label, count,
                                               env("IG_HANDLE", "@spartanburg_mugshots"), i, parts, day=today))
         paths.append(rel)
     if env("GITHUB_ACTIONS") == "true":
