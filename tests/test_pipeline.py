@@ -90,3 +90,16 @@ def test_cover_look_does_not_repeat_within_a_month():
     start = datetime(2026, 12, 10)
     looks = [(cover_theme(start + timedelta(k))["name"], cover_theme(start + timedelta(k))["pattern"]) for k in range(45)]
     assert len(set(looks)) == len(looks)
+
+
+def test_cover_design_changes_daily_and_renders():
+    from datetime import datetime, timedelta
+    from mugbot.render import cover_layout, render_cover
+    from mugbot.covers import LAYOUT_ORDER
+    start = datetime(2026, 12, 10, 8)
+    days = [cover_layout(start + timedelta(k)) for k in range(10)]
+    assert len(set(days)) == 10  # all 10 designs in any 10-day window
+    for k in range(10):
+        assert cover_layout(start + timedelta(k)) != cover_layout((start + timedelta(k)).replace(hour=15))
+    for lay in LAYOUT_ORDER:  # every design renders, even with no card images
+        assert render_cover("Thursday · Dec 10", 19, "@x", 1, 3, day=start, layout=lay)[:2] == b"\xff\xd8"

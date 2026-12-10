@@ -240,7 +240,19 @@ def cover_theme(day: datetime | None = None) -> dict:
         t["headline"] = AFTERNOON_HEADLINES[day.toordinal() % len(AFTERNOON_HEADLINES)]
         t["accent"], t["band"] = t["band"], t["accent"]
         t["pattern"] = PATTERNS[(PATTERNS.index(t["pattern"]) + 2) % len(PATTERNS)]
+    t["layout"] = cover_layout(day)
     return t
+
+
+def cover_layout(day: datetime | None = None) -> str:
+    """Which of the 10 cover designs to use. Changes every day; the 3 PM post uses a
+    different design from that morning's."""
+    from .covers import LAYOUT_ORDER
+    day = day or datetime.now()
+    k = day.toordinal() * 3  # stride 3 so neighbouring days get unlike designs
+    if day.hour >= 12:
+        k += 5
+    return LAYOUT_ORDER[k % len(LAYOUT_ORDER)]
 
 
 def _shade(c, amt):
@@ -282,9 +294,17 @@ def _fit_font(d, text, max_w, size):
 
 def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
                  part: int | None = None, parts: int | None = None, day: datetime | None = None,
-                 theme: dict | None = None) -> bytes:
-    """First slide of a carousel: tells people to swipe. Look changes daily."""
-    t = theme or cover_theme(day)
+                 theme: dict | None = None, cards: list | None = None,
+                 layout: str | None = None) -> bytes:
+    """First slide of a carousel: tells people to swipe. Design and colours change daily.
+    `cards` = paths of this carousel's booking cards (faces are cropped from them)."""
+    t = dict(theme or cover_theme(day))
+    layout = layout or t.get("layout") or "poster"
+    from .covers import LAYOUTS, load_faces, _save
+    fn = LAYOUTS.get(layout)
+    if fn is not None:
+        faces = load_faces(cards or [])
+        return _save(fn(t, day_text, count, part, parts, faces, handle))
     bg, accent, band = t["bg"], t["accent"], t["band"]
     light = sum(bg) > 380
     fg = (20, 20, 20) if light else FG

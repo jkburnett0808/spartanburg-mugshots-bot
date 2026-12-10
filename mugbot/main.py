@@ -189,7 +189,7 @@ def publish():
     per_post = min(20, int(env("CAROUSEL_SIZE", "20"))) - 1  # one slide for the cover
     part, covers = 0, []
     if mode == "carousel" and env("IMAGE_SOURCE", "card") == "card":
-        covers = make_covers(len(remaining), per_post)
+        covers = make_covers(remaining, per_post)
     try:
         while remaining and posted < max_posts:
             if mode == "carousel":
@@ -280,10 +280,11 @@ def prune_cards(seen: SeenStore, keep_days: int = 3):
             p.unlink()
 
 
-def make_covers(n_items: int, per_post: int) -> list[str]:
+def make_covers(items: list[dict], per_post: int) -> list[str]:
     """Render 'PART i OF n' covers and push them so Instagram can fetch them."""
     import math
     import subprocess
+    n_items = len(items)
     parts = max(1, math.ceil(n_items / per_post))
     today = datetime.now(TZ)
     paths = []
@@ -292,7 +293,8 @@ def make_covers(n_items: int, per_post: int) -> list[str]:
         rel = f"cards/cover-{today:%Y%m%d-%H%M}-{i}of{parts}.jpg"
         label = today.strftime("%A · %b %-d") + (" · 3PM" if today.hour >= 12 else "")
         (ROOT / rel).write_bytes(render_cover(label, count,
-                                              env("IG_HANDLE", "@spartanburg_mugshots"), i, parts, day=today))
+                                              env("IG_HANDLE", "@spartanburg_mugshots"), i, parts, day=today,
+                                              cards=[ROOT / it["card"] for it in items[(i - 1) * per_post:i * per_post] if it.get("card")]))
         paths.append(rel)
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
