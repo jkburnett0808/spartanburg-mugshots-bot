@@ -1,1 +1,215 @@
-[]
+[
+ {
+  "booking_number": "26-10640",
+  "name": "Charles Brian Hill",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10640.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/65/571565/26121016324600.jpeg",
+  "inmate_number": "571565",
+  "dob": "05/20/78",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "165",
+  "arrested": "12/10/2026 14:05",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10640.jpg"
+ },
+ {
+  "booking_number": "26-10641",
+  "name": "Michael James Polyak",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10641.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/01/107401/26121016403300.jpeg",
+  "inmate_number": "107401",
+  "dob": "01/25/83",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "241",
+  "arrested": "12/10/2026 16:41",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0652 0160",
+    "offense": "CSC 1ST DEG",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102043",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-03-0910 0095",
+    "offense": "KIDNAPPING",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102044",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102045",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10641.jpg"
+ },
+ {
+  "booking_number": "26-10642",
+  "name": "Heidi Wilson West",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10642.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/19/6819/26121018094200.jpeg",
+  "inmate_number": "6819",
+  "dob": "04/02/75",
+  "race_gender": "White / Female",
+  "height": "5'03\"",
+  "weight": "200",
+  "arrested": "12/10/2026 17:00",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "Probation & Parol office",
+    "warrant": "W42260888",
+    "bond": "2000.00"
+   }
+  ],
+  "card": "cards/26-10642.jpg"
+ },
+ {
+  "booking_number": "26-10643",
+  "name": "Michael Whitley Hall",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10643.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/48/28148/26121018132700.jpeg",
+  "inmate_number": "28148",
+  "dob": "01/17/87",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "200",
+  "arrested": "12/10/2026 17:11",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581101720",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10643.jpg"
+ },
+ {
+  "booking_number": "26-10644",
+  "name": "Austin Grant Messman",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10644.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/08/535908/26121018204400.jpeg",
+  "inmate_number": "535908",
+  "dob": "06/14/96",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "160",
+  "arrested": "12/10/2026 17:45",
+  "released": "12/10/2026 21:48",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111018",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10644.jpg"
+ },
+ {
+  "booking_number": "26-10645",
+  "name": "Marcos Islasneri",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10645.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/99/571599/26121019325000.jpeg",
+  "inmate_number": "571599",
+  "dob": "01/24/83",
+  "race_gender": "White / Male",
+  "height": "5'05\"",
+  "weight": "165",
+  "arrested": "12/10/2026 19:23",
+  "released": "In custody",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "WELLFORD MUNICIPAL COURT",
+    "warrant": "20262920041828",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10645.jpg"
+ },
+ {
+  "booking_number": "26-10646",
+  "name": "Alexander Josue Rodriguez-mendoza",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10646.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/95/548695/26121020162500.jpeg",
+  "inmate_number": "548695",
+  "dob": "04/15/04",
+  "race_gender": "White / Male",
+  "height": "5'05\"",
+  "weight": "145",
+  "arrested": "12/10/2026 20:18",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0020 0093",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 2ND OFFENSE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181473",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-1520(A)",
+    "offense": "SPEEDING - TOO FAST FOR COND",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181474",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10646.jpg"
+ },
+ {
+  "booking_number": "26-10647",
+  "name": "John Regan Prince",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10647.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/01/571601/26121021434600.jpeg",
+  "inmate_number": "571601",
+  "dob": "06/06/67",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "160",
+  "arrested": "12/10/2026 21:44",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10647.jpg"
+ }
+]
