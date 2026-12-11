@@ -25,10 +25,10 @@ def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
     return HASHTAG_SETS[i % len(HASHTAG_SETS)]
 
 
-HASHTAG_SETS = [  # 2 big-reach tags + 3 local tags each
-    "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC",
-    "#mugshot #southcarolina #GreenvilleSC #HubCity #864",
-    "#arrested #crimenews #SpartanburgCounty #UpstateSouthCarolina #SCNews",
+HASHTAG_SETS = [  # 2 super-wide tags + 3 local tags each
+    "#truecrime #mugshots #Spartanburg #SpartanburgSC #UpstateSC",
+    "#crime #police #GreenvilleSC #HubCity #864",
+    "#news #arrested #SpartanburgCounty #UpstateSouthCarolina #SCNews",
     "#truecrimecommunity #crimejunkie #Spartanburg #SpartanburgSC #UpstateSC",
 ]
 # Instagram search now indexes caption keywords, so add a plain-words search line.
