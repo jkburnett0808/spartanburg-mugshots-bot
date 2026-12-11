@@ -14,7 +14,7 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 
 {hashtags}"""
 
-DEFAULT_HASHTAGS = "#mugshots #truecrime #Spartanburg #SpartanburgSC #UpstateSC"
+DEFAULT_HASHTAGS = "#crime #mugshots #Spartanburg #SpartanburgSC #UpstateSC"
 # Instagram allows only 5 hashtags per post, so each carousel of the day gets a
 # different set to reach more hashtag pages.
 def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
