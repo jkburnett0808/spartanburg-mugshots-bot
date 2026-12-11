@@ -211,5 +211,218 @@
    }
   ],
   "card": "cards/26-10647.jpg"
+ },
+ {
+  "booking_number": "26-10648",
+  "name": "Amanda Michelle Branyon",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10648.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/50/338150/26121022584700.jpeg",
+  "inmate_number": "338150",
+  "dob": "02/01/91",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "180",
+  "arrested": "12/10/2026 23:01",
+  "released": "12/11/2026 05:50",
+  "agency": "Woodruff Police Department",
+  "charges": [
+   {
+    "statute": "44-53-0375 0450",
+    "offense": "TRAF METH/COC BASE >10G 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203802",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10648.jpg"
+ },
+ {
+  "booking_number": "26-10649",
+  "name": "Jose Rigoberto Sorto-portales",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10649.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/571606/26121023401300.jpeg",
+  "inmate_number": "571606",
+  "dob": "12/02/02",
+  "race_gender": "White / Male",
+  "height": "5'06\"",
+  "weight": "180",
+  "arrested": "12/10/2026 23:22",
+  "released": "In custody",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "WELLFORD MUNICIPAL COURT",
+    "warrant": "20262920041829",
+    "bond": "232.50"
+   }
+  ],
+  "card": "cards/26-10649.jpg"
+ },
+ {
+  "booking_number": "26-10650",
+  "name": "Andrew Paul Directo",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10650.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/38/186338/26121023341000.jpeg",
+  "inmate_number": "186338",
+  "dob": "07/02/85",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "160",
+  "arrested": "12/10/2026 23:38",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10650.jpg"
+ },
+ {
+  "booking_number": "26-10651",
+  "name": "Deadrian Alexander Gladden",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10651.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/18/45818/26121100453500.jpeg",
+  "inmate_number": "45818",
+  "dob": "08/13/92",
+  "race_gender": "Black / Male",
+  "height": "6'02\"",
+  "weight": "240",
+  "arrested": "12/11/2026 00:48",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-0460 3655",
+    "offense": "DUS/COMM NOT DUI 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111023",
+    "bond": "0.00"
+   },
+   {
+    "statute": "44-53-0370 0186",
+    "offense": "MDP OTHER IN SCH I,II,III 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203803",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10651.jpg"
+ },
+ {
+  "booking_number": "26-10652",
+  "name": "Aspen Kamari Kelly",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10652.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/36/559936/26121101120700.jpeg",
+  "inmate_number": "559936",
+  "dob": "06/06/03",
+  "race_gender": "Black / Female",
+  "height": "5'04\"",
+  "weight": "280",
+  "arrested": "12/11/2026 01:14",
+  "released": "12/11/2026 04:59",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181493",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181494",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10652.jpg"
+ },
+ {
+  "booking_number": "26-10654",
+  "name": "Joshua Antwan Miller",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10654.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/17/132217/26121103103400.jpeg",
+  "inmate_number": "132217",
+  "dob": "09/16/92",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "145",
+  "arrested": "12/11/2026 03:27",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "44-53-0370 2919",
+    "offense": "POSS ECSTASY =>15 UNITS 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203804",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10654.jpg"
+ },
+ {
+  "booking_number": "26-10655",
+  "name": "Emma Marie Younger",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10655.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/22/459622/26121104373300.jpeg",
+  "inmate_number": "459622",
+  "dob": "10/06/05",
+  "race_gender": "White / Female",
+  "height": "5'06\"",
+  "weight": "230",
+  "arrested": "12/11/2026 04:27",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181503",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181504",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10655.jpg"
+ },
+ {
+  "booking_number": "26-10656",
+  "name": "Gary Fitzgerald Ray",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10656.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/89/559889/26121105064700.jpeg",
+  "inmate_number": "559889",
+  "dob": "04/18/76",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "155",
+  "arrested": "12/11/2026 04:38",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-11-0620 1167",
+    "offense": "TRESPASS AFTER WARNING",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111025",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10656.jpg"
  }
 ]
