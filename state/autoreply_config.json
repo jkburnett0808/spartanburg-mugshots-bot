@@ -1,0 +1,10 @@
+{
+ "enabled": false,
+ "rules": [
+  {
+   "keywords": ["merch", "shirt", "shirts", "tee", "tees", "shop"],
+   "dm": "Hey! 👕 Thanks for asking. Our official @spartanburg_mugshots tees are here: https://spartanburg-mugshots-shop.fourthwall.com\nNew designs drop regularly. (This is an automatic reply.)",
+   "public": "Check your DMs 📩"
+  }
+ ]
+}
