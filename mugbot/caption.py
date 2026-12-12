@@ -22,6 +22,8 @@ def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
     from datetime import datetime
     o = (day or datetime.now()).toordinal()
     i = (o + 3) if reel else (o + part - 1)
+    if getattr(day, "hour", 0) >= 12:  # the 3 PM post gets different sets from the morning's
+        i += 2
     return HASHTAG_SETS[i % len(HASHTAG_SETS)]
 
 
