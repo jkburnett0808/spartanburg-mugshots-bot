@@ -193,7 +193,12 @@ def spotlight(t, day_text, count, part, parts, faces, handle):
     fg = FG if sum(bg) < 380 else INK
     d.text((W // 2, 985), day_text.upper(), font=_fit(d, day_text.upper(), W - 100, 46), fill=fg, anchor="mm")
     pt = _part_text(part, parts)
-    d.text((W // 2 - 50, 1065), "SWIPE" + (f" · {pt}" if pt else ""), font=_font(64, True), fill=accent, anchor="mm")
+    sw = "SWIPE" + (f" · {pt}" if pt else "")
+    f = _font(64, True)
+    tw = d.textlength(sw, font=f)
+    x0 = W // 2 - (tw + 30 + 95) / 2
+    d.text((x0, 1065), sw, font=f, fill=accent, anchor="lm")
+    _arrow(d, x0 + tw + 30 + 40, 1065, accent, 0.5)
     _footer(img, d, bg, handle)
     return img
 
