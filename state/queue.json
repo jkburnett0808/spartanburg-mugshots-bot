@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10679.jpg"
+  "card": "cards/26-10679.jpg",
+  "approved": true,
+  "carousel_caption": "3 O'Clock Check-In \u23f0 Saturday errands, Saturday chores, Saturday bookings. 6 more since this morning. Swipe to see who \ud83d\udc49\n\nShould mugshots be public record at all? \ud83d\udc47"
  },
  {
   "booking_number": "26-10686",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10686.jpg"
+  "card": "cards/26-10686.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10688",
@@ -69,7 +72,8 @@
     "bond": "5000.00"
    }
   ],
-  "card": "cards/26-10688.jpg"
+  "card": "cards/26-10688.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10690",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10690.jpg"
+  "card": "cards/26-10690.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10691",
@@ -124,7 +129,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10691.jpg"
+  "card": "cards/26-10691.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10692",
@@ -162,6 +168,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10692.jpg"
+  "card": "cards/26-10692.jpg",
+  "approved": true
  }
 ]
