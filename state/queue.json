@@ -1,1 +1,112 @@
-[]
+[
+ {
+  "booking_number": "26-10705",
+  "name": "Mark Stephen Harris",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10705.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/82/87382/26121309540200.jpeg",
+  "inmate_number": "87382",
+  "dob": "05/04/70",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "180",
+  "arrested": "12/13/2026 09:23",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-11-0620 1167",
+    "offense": "TRESPASS AFTER WARNING",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203834",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10705.jpg"
+ },
+ {
+  "booking_number": "26-10706",
+  "name": "Melissa Renee Mack",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10706.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/91/29591/26121310384800.jpeg",
+  "inmate_number": "29591",
+  "dob": "08/18/89",
+  "race_gender": "Black / Female",
+  "height": "5'02\"",
+  "weight": "183",
+  "arrested": "12/13/2026 10:23",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0385 1197",
+    "offense": "UTILITY METER TAMP 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111108",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10706.jpg"
+ },
+ {
+  "booking_number": "26-10707",
+  "name": "Michael Ray Spencer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10707.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/05/81505/26121310480700.jpeg",
+  "inmate_number": "81505",
+  "dob": "10/16/73",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "180",
+  "arrested": "12/13/2026 10:36",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA SE",
+    "offense": "SPTBG MAG CT SENTENCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW2026A4210101906",
+    "bond": "2100.00"
+   },
+   {
+    "statute": "SPMA SE",
+    "offense": "SPTBG MAG CT SENTENCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW2026A4210101907",
+    "bond": "2100.00"
+   }
+  ],
+  "card": "cards/26-10707.jpg"
+ },
+ {
+  "booking_number": "26-10708",
+  "name": "Destiny Jameia Chalmers",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10708.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/38/468538/26121310573200.jpeg",
+  "inmate_number": "468538",
+  "dob": "06/28/02",
+  "race_gender": "Black / Female",
+  "height": "5'08\"",
+  "weight": "112",
+  "arrested": "12/13/2026 10:59",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2026A4210201897",
+    "bond": "0.00"
+   },
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2026A4210201896",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10708.jpg"
+ }
+]
