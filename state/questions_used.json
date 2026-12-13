@@ -28,5 +28,15 @@
   "date": "2026-12-13",
   "slot": "am-reel",
   "q": "Should shoplifting under $500 be a felony?"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "pm-carousel",
+  "q": "Should police be allowed to run DUI checkpoints?"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "pm-reel",
+  "q": "Should first-time drug possession mean rehab instead of jail?"
  }
 ]
