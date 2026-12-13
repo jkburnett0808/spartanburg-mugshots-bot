@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10705.jpg"
+  "card": "cards/26-10705.jpg",
+  "approved": true,
+  "carousel_caption": "Sunday Funday, Part 2 \u2600\ufe0f Quiet morning in the Hub City, but not that quiet. 4 more since this morning. Swipe to see who \ud83d\udc49\n\nShould police be allowed to run DUI checkpoints? \ud83d\udc47"
  },
  {
   "booking_number": "26-10706",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10706.jpg"
+  "card": "cards/26-10706.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10707",
@@ -76,7 +79,8 @@
     "bond": "2100.00"
    }
   ],
-  "card": "cards/26-10707.jpg"
+  "card": "cards/26-10707.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10708",
@@ -107,6 +111,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10708.jpg"
+  "card": "cards/26-10708.jpg",
+  "approved": true
  }
 ]
