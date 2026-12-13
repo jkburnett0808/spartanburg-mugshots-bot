@@ -1,1 +1,257 @@
-[]
+[
+ {
+  "booking_number": "26-10693",
+  "name": "Leslie Dean Lawrence",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10693.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/12/2512/26121215504700.jpeg",
+  "inmate_number": "2512",
+  "dob": "08/06/79",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "180",
+  "arrested": "12/12/2026 15:50",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-17-0530 0622",
+    "offense": "Public Disorderly Conduct- intoxicated, disorderly or boisterous or obsene/profane language",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111104",
+    "bond": "257.50"
+   },
+   {
+    "statute": "44-53-0370(d)(4) 4087",
+    "offense": "DRUGS/ FENTANYL, POSSESSION OF MORE THAN 2 GRAINS - 3rd OR SUB OFFENSE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026a4210203824",
+    "bond": "15000.00"
+   },
+   {
+    "statute": "44-53-0370 0185",
+    "offense": "MDP NAR-SCH IB&C/LSD/SCHII 3D+",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026a4210203825",
+    "bond": "10000.00"
+   },
+   {
+    "statute": "16-23-0500 3434",
+    "offense": "POSS FIREARM/AMMO BY VIOL FEL -- 1ST OFFENSE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026a4210203826",
+    "bond": "5000.00"
+   }
+  ],
+  "card": "cards/26-10693.jpg"
+ },
+ {
+  "booking_number": "26-10694",
+  "name": "Jeremy Dagon Dearing",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10694.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/74/238374/26100918200300.jpeg",
+  "inmate_number": "238374",
+  "dob": "04/15/95",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "160",
+  "arrested": "12/12/2026 19:49",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "44-53-0370 0659",
+    "offense": "Drugs / Poss. of 28g (1 oz) or less of marijuana or 10g or less of hash - 1st offense",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "20260780036216",
+    "bond": "615.00"
+   },
+   {
+    "statute": "SPA ORD 22-171",
+    "offense": "Possession of drug paraphernalia",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "20260780036217",
+    "bond": "500.00"
+   },
+   {
+    "statute": "44-53-0375 3009",
+    "offense": "POSS METH/COCAINE BASE<1GM 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203827",
+    "bond": "3000.00"
+   }
+  ],
+  "card": "cards/26-10694.jpg"
+ },
+ {
+  "booking_number": "26-10695",
+  "name": "Cory Donell Higgins",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10695.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/61/178861/16120406180400.jpeg",
+  "inmate_number": "178861",
+  "dob": "08/14/93",
+  "race_gender": "Black / Male",
+  "height": "5'09\"",
+  "weight": "170",
+  "arrested": "12/12/2026 20:47",
+  "released": "12/13/2026 04:42",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000858",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10695.jpg"
+ },
+ {
+  "booking_number": "26-10697",
+  "name": "Tina Michelle Mattingly Walters",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10697.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/36/2536/26121223113400.jpeg",
+  "inmate_number": "2536",
+  "dob": "01/22/78",
+  "race_gender": "White / Female",
+  "height": "5'09\"",
+  "weight": "200",
+  "arrested": "12/12/2026 23:03",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "HOME DETENTION VIOL",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000860",
+    "bond": "10000.00"
+   }
+  ],
+  "card": "cards/26-10697.jpg"
+ },
+ {
+  "booking_number": "26-10699",
+  "name": "Javier Torres Trejo",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10699.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/68/532468/26121302284100.jpeg",
+  "inmate_number": "532468",
+  "dob": "06/04/08",
+  "race_gender": "White / Male",
+  "height": "5'06\"",
+  "weight": "120",
+  "arrested": "12/13/2026 02:01",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181821",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-0750 0065",
+    "offense": "BLUE LGT VIOL NO INJ 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181822",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10699.jpg"
+ },
+ {
+  "booking_number": "26-10700",
+  "name": "Marlee Cristal Lacunza",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10700.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/79/249079/26121302460800.jpeg",
+  "inmate_number": "249079",
+  "dob": "07/10/88",
+  "race_gender": "White / Female",
+  "height": "5'04\"",
+  "weight": "180",
+  "arrested": "12/13/2026 02:32",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-17-0722 2598",
+    "offense": "FALSE POLICE REPORT-MIS",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203830",
+    "bond": "0.00"
+   },
+   {
+    "statute": "22-05-0150 891",
+    "offense": "Breach / Breach of peace, nonaggravated in nature",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111105",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10700.jpg"
+ },
+ {
+  "booking_number": "26-10701",
+  "name": "George Luis Flores",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10701.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/540706/26121304160900.jpeg",
+  "inmate_number": "540706",
+  "dob": "03/15/76",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "200",
+  "arrested": "12/13/2026 03:58",
+  "released": "In custody",
+  "agency": "Woodruff Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020 0094",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 3RD OR SUB. OFFENSE",
+    "court": "WOODRUFF MUNICIPAL COURT",
+    "warrant": "20263061102107",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10701.jpg"
+ },
+ {
+  "booking_number": "26-10702",
+  "name": "Jacquan Bestin Hinton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10702.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/99/39699/26121304322300.jpeg",
+  "inmate_number": "39699",
+  "dob": "10/31/84",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "145",
+  "arrested": "12/13/2026 04:16",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930(A) 3354",
+    "offense": "DUI .10<.16 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181834",
+    "bond": "0.00"
+   },
+   {
+    "statute": "61-06-4020 0607",
+    "offense": "OPEN CONT LIQUOR IN VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371181835",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10702.jpg"
+ }
+]
