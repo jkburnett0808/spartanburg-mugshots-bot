@@ -42,7 +42,9 @@
     "bond": "5000.00"
    }
   ],
-  "card": "cards/26-10693.jpg"
+  "card": "cards/26-10693.jpg",
+  "approved": true,
+  "carousel_caption": "Sunday Service \ud83d\ude4f Spartanburg County kept the lights on all Saturday night. 8 booked since yesterday afternoon. Swipe to see who \ud83d\udc49\n\nThree strikes laws: fair or too harsh? \ud83d\udc47"
  },
  {
   "booking_number": "26-10694",
@@ -80,7 +82,8 @@
     "bond": "3000.00"
    }
   ],
-  "card": "cards/26-10694.jpg"
+  "card": "cards/26-10694.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10695",
@@ -104,7 +107,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10695.jpg"
+  "card": "cards/26-10695.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10697",
@@ -135,7 +139,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-10697.jpg"
+  "card": "cards/26-10697.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10699",
@@ -166,7 +171,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10699.jpg"
+  "card": "cards/26-10699.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10700",
@@ -197,7 +203,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10700.jpg"
+  "card": "cards/26-10700.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10701",
@@ -221,7 +228,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10701.jpg"
+  "card": "cards/26-10701.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10702",
@@ -252,6 +260,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10702.jpg"
+  "card": "cards/26-10702.jpg",
+  "approved": true
  }
 ]
