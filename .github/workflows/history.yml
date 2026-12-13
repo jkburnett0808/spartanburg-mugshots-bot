@@ -31,4 +31,5 @@ jobs:
           git config user.name "mugbot"
           git config user.email "mugbot@users.noreply.github.com"
           git add state/analytics
+          git add state/profile_picture.jpg || true
           git commit -m "Post history" && (git pull --rebase -q && git push) || echo "no change"

@@ -103,3 +103,28 @@ def test_cover_design_changes_daily_and_renders():
         assert cover_layout(start + timedelta(k)) != cover_layout((start + timedelta(k)).replace(hour=15))
     for lay in LAYOUT_ORDER:  # every design renders, even with no card images
         assert render_cover("Thursday · Dec 10", 19, "@x", 1, 3, day=start, layout=lay)[:2] == b"\xff\xd8"
+
+
+def test_facebook_crosspost_is_noop_without_token(monkeypatch):
+    from mugbot.facebook import crosspost
+    monkeypatch.delenv("FB_PAGE_TOKEN", raising=False)
+    assert crosspost("photos", ["https://example.com/a.jpg"], "hi") is None
+
+
+def test_facebook_carousel_builds_multi_photo_post(monkeypatch):
+    import json as _j
+    from mugbot import facebook
+    calls = []
+
+    class R:
+        def __init__(self, j): self._j, self.status_code, self.text = j, 200, ""
+        def json(self): return self._j
+
+    def fake_post(url, data=None, **kw):
+        calls.append((url, data))
+        return R({"id": f"p{len(calls)}"})
+    monkeypatch.setattr(facebook.requests, "post", fake_post)
+    page = facebook.FacebookPage("tok", "123")
+    fid = page.post_photos(["https://x/a.jpg", "https://x/b.jpg"], "cap")
+    assert fid == "p3" and calls[2][0].endswith("/123/feed")
+    assert _j.loads(calls[2][1]["attached_media[1]"]) == {"media_fbid": "p2"}

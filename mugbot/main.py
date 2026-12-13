@@ -34,6 +34,9 @@ CARDS = ROOT / "cards"
 TZ = ZoneInfo("America/New_York")
 
 
+from .facebook import crosspost
+
+
 def env(name: str, default: str = "") -> str:
     return os.environ.get(name, default).strip()
 
@@ -202,6 +205,7 @@ def publish():
                 caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings, part) \
                     or build_carousel_caption(bookings, hashtags)
                 media_id = ig.post_carousel(urls, caption)
+                crosspost("photos", urls, caption, log)
             else:
                 batch = remaining[:1]
                 b = _booking(batch[0])
@@ -263,8 +267,11 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
         subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT, check=True)
         subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True)
         time.sleep(30)
-    media_id = ig.post_reel(_image_url({"card": rel, "photo_url": ""}), reel_caption_full(caption))
+    video_url = _image_url({"card": rel, "photo_url": ""})
+    full = reel_caption_full(caption)
+    media_id = ig.post_reel(video_url, full)
     log(f"posted reel {media_id}")
+    crosspost("reel", [video_url], full, log)
     return media_id
 
 

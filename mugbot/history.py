@@ -27,6 +27,13 @@ def main():
                                         since=int(start.timestamp()), until=int(end.timestamp())) for m in ("reach", "views", "follows_and_unfollows")}
     demo = {b: _metric(ig, f"{uid}/insights", "follower_demographics", period="lifetime", metric_type="total_value", breakdown=b, timeframe="this_month") for b in ("city", "age")}
     OUT.mkdir(parents=True, exist_ok=True)
+    try:  # keep a copy of the Instagram profile picture (used to match the Facebook Page)
+        import requests
+        pic = ig._get(uid, fields="profile_picture_url").get("profile_picture_url")
+        if pic:
+            (OUT.parent / "profile_picture.jpg").write_bytes(requests.get(pic, timeout=60).content)
+    except Exception as e:
+        print("profile picture fetch failed:", e)
     (OUT / "history.json").write_text(json.dumps({"generated": now.isoformat(), "posts": posts, "daily": daily, "demographics": demo}, indent=1))
 
 if __name__ == "__main__":

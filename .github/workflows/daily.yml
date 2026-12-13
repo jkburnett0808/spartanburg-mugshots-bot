@@ -29,6 +29,8 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
       REEL_AUDIO: ${{ vars.REEL_AUDIO || 'silent' }}
       POST_MODE: ${{ vars.POST_MODE || 'carousel' }}
       IMAGE_SOURCE: ${{ vars.IMAGE_SOURCE || 'card' }}

@@ -1,0 +1,90 @@
+"""Cross-post to the Spartanburg Mugshots Facebook Page with the Graph API.
+
+Instagram's "share to Facebook" setting doesn't fire for posts made through the
+API, so the bot posts to the Page itself right after each Instagram post.
+
+Needs one secret, FB_PAGE_TOKEN: a Page access token for the Page with
+pages_manage_posts + pages_read_engagement + pages_show_list. FB_PAGE_ID is
+optional; the token's own id is used when it's missing. If FB_PAGE_TOKEN is not
+set, everything here is a no-op. A Facebook failure never stops the Instagram run.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+
+import requests
+
+API = "https://graph.facebook.com/v26.0"
+
+
+class FacebookError(RuntimeError):
+    pass
+
+
+def _check(r: requests.Response) -> dict:
+    try:
+        j = r.json()
+    except ValueError:
+        raise FacebookError(f"HTTP {r.status_code}: {r.text[:200]}")
+    if r.status_code >= 400 or "error" in j:
+        err = j.get("error", {})
+        raise FacebookError(f"{err.get('message', r.text[:200])} (code {err.get('code')})")
+    return j
+
+
+class FacebookPage:
+    def __init__(self, token: str, page_id: str = ""):
+        self.token = token
+        self.page_id = page_id or _check(requests.get(f"{API}/me", params={"fields": "id,name", "access_token": token}, timeout=30))["id"]
+
+    @classmethod
+    def from_env(cls) -> "FacebookPage | None":
+        tok = os.environ.get("FB_PAGE_TOKEN", "").strip()
+        if not tok:
+            return None
+        return cls(tok, os.environ.get("FB_PAGE_ID", "").strip())
+
+    def post_photos(self, image_urls: list[str], caption: str) -> str:
+        """One Page post with all the photos (Facebook's version of a carousel)."""
+        ids = []
+        for url in image_urls:
+            j = _check(requests.post(f"{API}/{self.page_id}/photos", data={
+                "url": url, "published": "false", "temporary": "true", "access_token": self.token}, timeout=120))
+            ids.append(j["id"])
+        data = {"message": caption, "access_token": self.token}
+        for n, fbid in enumerate(ids):
+            data[f"attached_media[{n}]"] = json.dumps({"media_fbid": fbid})
+        return _check(requests.post(f"{API}/{self.page_id}/feed", data=data, timeout=120))["id"]
+
+    def post_reel(self, video_url: str, caption: str) -> str:
+        """Publish a Facebook Reel from a public video URL; falls back to a regular Page video."""
+        try:
+            vid = _check(requests.post(f"{API}/{self.page_id}/video_reels", data={
+                "upload_phase": "start", "access_token": self.token}, timeout=60))["video_id"]
+            _check(requests.post(f"https://rupload.facebook.com/video-upload/v26.0/{vid}", headers={
+                "Authorization": f"OAuth {self.token}", "file_url": video_url}, timeout=300))
+            _check(requests.post(f"{API}/{self.page_id}/video_reels", data={
+                "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                "description": caption, "access_token": self.token}, timeout=120))
+            return vid
+        except FacebookError as e:
+            print(f"facebook reel upload failed ({e}); posting as a Page video instead", flush=True)
+            time.sleep(2)
+            return _check(requests.post(f"{API}/{self.page_id}/videos", data={
+                "file_url": video_url, "description": caption, "access_token": self.token}, timeout=300))["id"]
+
+
+def crosspost(kind: str, urls: list[str], caption: str, log=print) -> str | None:
+    """kind = 'photos' or 'reel'. Returns the Facebook id, or None if skipped/failed."""
+    try:
+        page = FacebookPage.from_env()
+        if page is None:
+            return None
+        fid = page.post_photos(urls, caption) if kind == "photos" else page.post_reel(urls[0], caption)
+        log(f"facebook: posted {kind} {fid}")
+        return fid
+    except Exception as e:  # never lose the Instagram run over Facebook
+        log(f"facebook cross-post failed: {e}")
+        return None
