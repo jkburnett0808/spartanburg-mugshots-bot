@@ -344,6 +344,19 @@ def reel_only():
     req_path.unlink()
 
 
+def special_post():
+    """Post one image from state/special_post.json: {"image": "cards/x.jpg", "caption": ...} (e.g. Throwback Thursday)."""
+    req_path = ROOT / "state" / "special_post.json"
+    req = json.loads(req_path.read_text())
+    ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
+    ig.resolve_user_id()
+    url = _image_url({"card": req["image"], "photo_url": ""})
+    media_id = ig.post_image(url, req["caption"])
+    log(f"posted special {media_id}")
+    crosspost("photos", [url], req["caption"], log)
+    req_path.unlink()
+
+
 def main(argv=None):
     cmd = (argv or sys.argv[1:] or ["run"])[0]
     if cmd == "prepare":
@@ -362,6 +375,8 @@ def main(argv=None):
     elif cmd == "fb-copy-today":
         from .facebook import copy_today
         copy_today()
+    elif cmd == "special":
+        special_post()
     elif cmd == "fb-retag":
         from .facebook import retag_recent
         retag_recent()

@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special]
         default: run
 
 permissions:
@@ -91,6 +91,10 @@ jobs:
       - name: Post one-off reel
         if: github.event.inputs.step == 'reel'
         run: python -m mugbot.main reel
+
+      - name: Post a one-off image (state/special_post.json)
+        if: github.event.inputs.step == 'special'
+        run: python -m mugbot.main special
 
       - name: Save state
         if: always() && github.event.inputs.step != 'mark-existing'
