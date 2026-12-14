@@ -28,7 +28,9 @@
     "bond": "647.50"
    }
   ],
-  "card": "cards/26-10722.jpg"
+  "card": "cards/26-10722.jpg",
+  "approved": true,
+  "carousel_caption": "3 O'Clock Report \ud83d\udccb Monday in the Hub City didn't ease anybody in. 10 more since this morning. Swipe to see who \ud83d\udc49\n\nShould community service replace jail for nonviolent offenses? \ud83d\udc47"
  },
  {
   "booking_number": "26-10723",
@@ -52,7 +54,8 @@
     "bond": "3000.00"
    }
   ],
-  "card": "cards/26-10723.jpg"
+  "card": "cards/26-10723.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10724",
@@ -76,7 +79,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10724.jpg"
+  "card": "cards/26-10724.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10725",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10725.jpg"
+  "card": "cards/26-10725.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10726",
@@ -145,7 +150,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10726.jpg"
+  "card": "cards/26-10726.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10727",
@@ -190,7 +196,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10727.jpg"
+  "card": "cards/26-10727.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10728",
@@ -214,7 +221,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10728.jpg"
+  "card": "cards/26-10728.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10729",
@@ -252,7 +260,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10729.jpg"
+  "card": "cards/26-10729.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10730",
@@ -276,7 +285,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10730.jpg"
+  "card": "cards/26-10730.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10731",
@@ -300,6 +310,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10731.jpg"
+  "card": "cards/26-10731.jpg",
+  "approved": true
  }
 ]
