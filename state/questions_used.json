@@ -38,5 +38,15 @@
   "date": "2026-12-13",
   "slot": "pm-reel",
   "q": "Should first-time drug possession mean rehab instead of jail?"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "am-carousel",
+  "q": "Should repeat DUI offenders lose their license for life?"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "am-reel",
+  "q": "Should mugshots come down once charges are dropped?"
  }
 ]
