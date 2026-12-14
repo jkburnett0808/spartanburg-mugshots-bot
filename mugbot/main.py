@@ -362,6 +362,9 @@ def main(argv=None):
     elif cmd == "fb-copy-today":
         from .facebook import copy_today
         copy_today()
+    elif cmd == "fb-retag":
+        from .facebook import retag_recent
+        retag_recent()
     elif cmd == "fb-check":
         from .facebook import check
         check()

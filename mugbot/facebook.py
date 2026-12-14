@@ -79,12 +79,32 @@ class FacebookPage:
                 "file_url": video_url, "description": caption, "access_token": self.token}, timeout=300))["id"]
 
 
+# Facebook has no 5-hashtag cap, so Page posts get the full list from Joey's best manual posts.
+FB_HASHTAGS = ("#crime #mugshots #arrested #arrest #lockedup #jail #police #handcuffed #court #justice "
+               "#bailbonds #getoutofjail #inmate #Spartanburg #SpartanburgSC #SpartanburgCounty #UpstateSC #HubCity")
+
+
+def fb_caption(caption: str) -> str:
+    import re
+    have = {t.lower() for t in re.findall(r"#\w+", caption)}
+    extra = [t for t in FB_HASHTAGS.split() if t.lower() not in have]
+    if not extra:
+        return caption
+    lines = caption.rstrip().split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        lines[-1] = lines[-1].rstrip() + " " + " ".join(extra)
+    else:
+        lines += ["", " ".join(extra)]
+    return "\n".join(lines)
+
+
 def crosspost(kind: str, urls: list[str], caption: str, log=print) -> str | None:
     """kind = 'photos' or 'reel'. Returns the Facebook id, or None if skipped/failed."""
     try:
         page = FacebookPage.from_env()
         if page is None:
             return None
+        caption = fb_caption(caption)
         fid = page.post_photos(urls, caption) if kind == "photos" else page.post_reel(urls[0], caption)
         log(f"facebook: posted {kind} {fid}")
         return fid
@@ -133,3 +153,23 @@ def copy_today():
             fid = page.post_photos([k["media_url"] for k in kids if k.get("media_type", "IMAGE") == "IMAGE"], cap)
         print(f"copied {m['id']} ({m['timestamp']}) -> facebook {fid}", flush=True)
         time.sleep(5)
+
+
+def retag_recent(limit: int = 10):
+    """Add the full Facebook hashtag list to the Page's recent posts and videos."""
+    page = FacebookPage.from_env()
+    t = page.token
+    posts = _check(requests.get(f"{API}/{page.page_id}/posts", params={"fields": "id,message", "limit": limit, "access_token": t}, timeout=30)).get("data", [])
+    for p in posts:
+        msg = p.get("message") or ""
+        new = fb_caption(msg) if msg else msg
+        if msg and new != msg:
+            _check(requests.post(f"{API}/{p['id']}", data={"message": new, "access_token": t}, timeout=60))
+            print("retagged post", p["id"], flush=True)
+    vids = _check(requests.get(f"{API}/{page.page_id}/videos", params={"fields": "id,description", "limit": limit, "access_token": t}, timeout=30)).get("data", [])
+    for v in vids:
+        d = v.get("description") or ""
+        new = fb_caption(d) if d else d
+        if d and new != d:
+            _check(requests.post(f"{API}/{v['id']}", data={"description": new, "access_token": t}, timeout=60))
+            print("retagged video", v["id"], flush=True)

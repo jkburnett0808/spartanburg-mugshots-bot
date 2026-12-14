@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag]
         default: run
 
 permissions:
@@ -66,6 +66,10 @@ jobs:
       - name: Copy today's Instagram posts to the Facebook Page
         if: github.event.inputs.step == 'fb-copy-today'
         run: python -m mugbot.main fb-copy-today
+
+      - name: Add the full hashtag list to recent Facebook posts
+        if: github.event.inputs.step == 'fb-retag'
+        run: python -m mugbot.main fb-retag
 
       - name: Fetch new bookings and render cards
         if: github.event_name == 'schedule' || github.event.inputs.step == 'run' || github.event.inputs.step == 'prepare'
