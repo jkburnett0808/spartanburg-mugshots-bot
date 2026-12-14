@@ -88,3 +88,22 @@ def crosspost(kind: str, urls: list[str], caption: str, log=print) -> str | None
     except Exception as e:  # never lose the Instagram run over Facebook
         log(f"facebook cross-post failed: {e}")
         return None
+
+
+def check():
+    """Print which Page the token posts to and whether it has the needed permissions (no posting)."""
+    tok = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    if not tok:
+        raise SystemExit("FB_PAGE_TOKEN secret is not set")
+    me = _check(requests.get(f"{API}/me", params={"fields": "id,name", "access_token": tok}, timeout=30))
+    print(f"token belongs to: {me.get('name')} ({me.get('id')})")
+    try:
+        perms = _check(requests.get(f"{API}/me/permissions", params={"access_token": tok}, timeout=30))
+        print("permissions:", [p["permission"] for p in perms.get("data", []) if p.get("status") == "granted"])
+    except FacebookError as e:
+        print("permissions check n/a for page tokens:", e)
+    try:
+        info = _check(requests.get(f"{API}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30)).get("data", {})
+        print("type:", info.get("type"), "| expires_at:", info.get("expires_at"), "| scopes:", info.get("scopes"))
+    except FacebookError as e:
+        print("debug_token n/a:", e)

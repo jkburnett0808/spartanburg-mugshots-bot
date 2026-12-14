@@ -359,6 +359,9 @@ def main(argv=None):
         mark_existing()
     elif cmd == "dry-run":
         dry_run()
+    elif cmd == "fb-check":
+        from .facebook import check
+        check()
     else:
         sys.exit(__doc__)
 

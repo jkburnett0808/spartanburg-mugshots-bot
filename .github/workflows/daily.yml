@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing]
+        options: [run, prepare, publish, reel, mark-existing, fb-check]
         default: run
 
 permissions:
@@ -58,6 +58,10 @@ jobs:
         run: |
           python -m mugbot.main mark-existing
           git add state && git commit -m "Baseline: mark current bookings as posted" && git push || true
+
+      - name: Check the Facebook Page token (no posting)
+        if: github.event.inputs.step == 'fb-check'
+        run: python -m mugbot.main fb-check
 
       - name: Fetch new bookings and render cards
         if: github.event_name == 'schedule' || github.event.inputs.step == 'run' || github.event.inputs.step == 'prepare'
