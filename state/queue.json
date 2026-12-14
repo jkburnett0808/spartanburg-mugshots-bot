@@ -21,7 +21,9 @@
     "bond": "257.50"
    }
   ],
-  "card": "cards/26-10709.jpg"
+  "card": "cards/26-10709.jpg",
+  "approved": true,
+  "carousel_caption": "Case of the Mondays \u2615 Spartanburg County's weekend didn't clock out until 3:39 this morning. 13 booked since yesterday afternoon. Swipe to see who \ud83d\udc49\n\nShould repeat DUI offenders lose their license for life? \ud83d\udc47"
  },
  {
   "booking_number": "26-10710",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10710.jpg"
+  "card": "cards/26-10710.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10711",
@@ -69,7 +72,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10711.jpg"
+  "card": "cards/26-10711.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10712",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10712.jpg"
+  "card": "cards/26-10712.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10713",
@@ -124,7 +129,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10713.jpg"
+  "card": "cards/26-10713.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10714",
@@ -169,7 +175,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10714.jpg"
+  "card": "cards/26-10714.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10715",
@@ -193,7 +200,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10715.jpg"
+  "card": "cards/26-10715.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10716",
@@ -224,7 +232,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10716.jpg"
+  "card": "cards/26-10716.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10717",
@@ -248,7 +257,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10717.jpg"
+  "card": "cards/26-10717.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10718",
@@ -272,7 +282,8 @@
     "bond": "2125.00"
    }
   ],
-  "card": "cards/26-10718.jpg"
+  "card": "cards/26-10718.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10719",
@@ -296,7 +307,8 @@
     "bond": "1270.00"
    }
   ],
-  "card": "cards/26-10719.jpg"
+  "card": "cards/26-10719.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10720",
@@ -320,7 +332,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10720.jpg"
+  "card": "cards/26-10720.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10721",
@@ -344,6 +357,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10721.jpg"
+  "card": "cards/26-10721.jpg",
+  "approved": true
  }
 ]
