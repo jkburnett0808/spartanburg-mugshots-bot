@@ -63,8 +63,11 @@ class FacebookPage:
         try:
             vid = _check(requests.post(f"{API}/{self.page_id}/video_reels", data={
                 "upload_phase": "start", "access_token": self.token}, timeout=60))["video_id"]
+            # upload the bytes ourselves: Facebook's fetcher can't always reach the video URL
+            blob = requests.get(video_url, timeout=120).content
             _check(requests.post(f"https://rupload.facebook.com/video-upload/v26.0/{vid}", headers={
-                "Authorization": f"OAuth {self.token}", "file_url": video_url}, timeout=300))
+                "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(blob))},
+                data=blob, timeout=300))
             _check(requests.post(f"{API}/{self.page_id}/video_reels", data={
                 "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
                 "description": caption, "access_token": self.token}, timeout=120))
