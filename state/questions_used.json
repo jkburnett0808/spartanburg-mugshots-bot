@@ -48,5 +48,15 @@
   "date": "2026-12-14",
   "slot": "am-reel",
   "q": "Should mugshots come down once charges are dropped?"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "pm-carousel",
+  "q": "Should community service replace jail for nonviolent offenses?"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "pm-reel",
+  "q": "Should probation violations for missed meetings mean jail time?"
  }
 ]
