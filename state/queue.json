@@ -1,1 +1,305 @@
-[]
+[
+ {
+  "booking_number": "26-10722",
+  "name": "Kendra Bodicia Heatley West",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10722.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/16/1116/26121408493400.jpeg",
+  "inmate_number": "1116",
+  "dob": "07/15/74",
+  "race_gender": "Black / Female",
+  "height": "5'07\"",
+  "weight": "150",
+  "arrested": "12/14/2026 08:20",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "FACT BW",
+    "offense": "FAMILY CT B/W",
+    "court": "FAMILY COURT",
+    "warrant": "FCBW2016DR4201433P002",
+    "bond": "0.00"
+   },
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20242351177885",
+    "bond": "647.50"
+   }
+  ],
+  "card": "cards/26-10722.jpg"
+ },
+ {
+  "booking_number": "26-10723",
+  "name": "Magen Blanton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10723.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/31/558831/26121409265000.jpeg",
+  "inmate_number": "558831",
+  "dob": "09/17/91",
+  "race_gender": "White / Female",
+  "height": "5'04\"",
+  "weight": "143",
+  "arrested": "12/14/2026 09:27",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260396",
+    "bond": "3000.00"
+   }
+  ],
+  "card": "cards/26-10723.jpg"
+ },
+ {
+  "booking_number": "26-10724",
+  "name": "Elizabeth Leeann Gilliam",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10724.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/89/281389/26121409341500.jpeg",
+  "inmate_number": "281389",
+  "dob": "07/03/99",
+  "race_gender": "White / Female",
+  "height": "5'04\"",
+  "weight": "130",
+  "arrested": "12/14/2026 09:33",
+  "released": "12/14/2026 12:11",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101998",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10724.jpg"
+ },
+ {
+  "booking_number": "26-10725",
+  "name": "Dewayne Jamario Wilson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10725.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/00/464300/26121410032700.jpeg",
+  "inmate_number": "464300",
+  "dob": "01/12/08",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "160",
+  "arrested": "12/14/2026 10:06",
+  "released": "12/14/2026 12:16",
+  "agency": "Detention",
+  "charges": [
+   {
+    "statute": "SPMA SE",
+    "offense": "SPTBG MAG CT SENTENCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203502",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10725.jpg"
+ },
+ {
+  "booking_number": "26-10726",
+  "name": "Christopher Allen Garrett",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10726.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/03/107403/26121411323500.jpeg",
+  "inmate_number": "107403",
+  "dob": "08/12/89",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "210",
+  "arrested": "12/14/2026 10:27",
+  "released": "In custody",
+  "agency": "Family Court",
+  "charges": [
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203835",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203836",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203837",
+    "bond": "0.00"
+   },
+   {
+    "statute": "FACT BW",
+    "offense": "FAMILY CT B/W",
+    "court": "FAMILY COURT",
+    "warrant": "FCBW2025DR4201249",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10726.jpg"
+ },
+ {
+  "booking_number": "26-10727",
+  "name": "Brandon James Hull",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10727.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/91/60291/26121411375200.jpeg",
+  "inmate_number": "60291",
+  "dob": "01/21/88",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "170",
+  "arrested": "12/14/2026 11:21",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203840",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203841",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203842",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000850",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10727.jpg"
+ },
+ {
+  "booking_number": "26-10728",
+  "name": "Lasenya Azalei Statzer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10728.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/83/456183/26121412042400.jpeg",
+  "inmate_number": "456183",
+  "dob": "05/20/06",
+  "race_gender": "White / Female",
+  "height": "5'01\"",
+  "weight": "95",
+  "arrested": "12/14/2026 12:01",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "Probation & Parol office",
+    "warrant": "W42260649",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10728.jpg"
+ },
+ {
+  "booking_number": "26-10729",
+  "name": "Shannon Renee Jackson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10729.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/24/20324/26121412290400.jpeg",
+  "inmate_number": "20324",
+  "dob": "07/30/92",
+  "race_gender": "Black / Female",
+  "height": "5'04\"",
+  "weight": "150",
+  "arrested": "12/14/2026 12:11",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-11-0311 0079",
+    "offense": "BURGLARY 1ST DEG",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203831",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 0955",
+    "offense": "AGGRAVATED BREACH OF PEACE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203832",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-11-0510 3415",
+    "offense": "MAL INJ PER PROP =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203833",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10729.jpg"
+ },
+ {
+  "booking_number": "26-10730",
+  "name": "Edgar Lynwood Burton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10730.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/48/188348/26121412264800.jpeg",
+  "inmate_number": "188348",
+  "dob": "05/18/61",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "185",
+  "arrested": "12/14/2026 12:13",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260926",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10730.jpg"
+ },
+ {
+  "booking_number": "26-10731",
+  "name": "John Alfred Vanterpool",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10731.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/64/252764/26121413552800.jpeg",
+  "inmate_number": "252764",
+  "dob": "09/27/77",
+  "race_gender": "Black / Male",
+  "height": "6'01\"",
+  "weight": "170",
+  "arrested": "12/14/2026 13:32",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0032 3329",
+    "offense": "RE-ENTRY SUPERVISION VIOLATION",
+    "court": "Probation & Parol office",
+    "warrant": "W42260864",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10731.jpg"
+ }
+]
