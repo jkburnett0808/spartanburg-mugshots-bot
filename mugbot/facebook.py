@@ -107,3 +107,26 @@ def check():
         print("type:", info.get("type"), "| expires_at:", info.get("expires_at"), "| scopes:", info.get("scopes"))
     except FacebookError as e:
         print("debug_token n/a:", e)
+
+
+def copy_today():
+    """Copy today's Instagram posts (America/New_York date) to the Page, oldest first."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from .instagram import Instagram
+    tz = ZoneInfo("America/New_York")
+    ig = Instagram(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], os.environ.get("IG_GRAPH_HOST", ""))
+    uid = ig.resolve_user_id()
+    media = ig._get(f"{uid}/media", fields="id,caption,media_type,media_product_type,media_url,timestamp,children{media_url,media_type}", limit=25).get("data", [])
+    today = datetime.now(tz).date()
+    todays = [m for m in media if datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(tz).date() == today]
+    page = FacebookPage.from_env()
+    for m in sorted(todays, key=lambda m: m["timestamp"]):
+        cap = m.get("caption") or ""
+        if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO":
+            fid = page.post_reel(m["media_url"], cap)
+        else:
+            kids = (m.get("children") or {}).get("data") or [m]
+            fid = page.post_photos([k["media_url"] for k in kids if k.get("media_type", "IMAGE") == "IMAGE"], cap)
+        print(f"copied {m['id']} ({m['timestamp']}) -> facebook {fid}", flush=True)
+        time.sleep(5)
