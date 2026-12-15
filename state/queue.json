@@ -1,1 +1,343 @@
-[]
+[
+ {
+  "booking_number": "26-10743",
+  "name": "Anthony Stark",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10743.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/81/565281/26121510315600.jpeg",
+  "inmate_number": "565281",
+  "dob": "02/14/83",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "200",
+  "arrested": "12/15/2026 00:03",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203848",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10743.jpg"
+ },
+ {
+  "booking_number": "26-10753",
+  "name": "Alesha Ann Cox",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10753.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/53/64253/26121507165800.jpeg",
+  "inmate_number": "64253",
+  "dob": "04/13/70",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "170",
+  "arrested": "12/15/2026 07:04",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203849",
+    "bond": "1500.00"
+   }
+  ],
+  "card": "cards/26-10753.jpg"
+ },
+ {
+  "booking_number": "26-10754",
+  "name": "Jose Isabel Gonzales-resendiz",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10754.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/571806/26121508404900.jpeg",
+  "inmate_number": "571806",
+  "dob": "09/17/79",
+  "race_gender": "White / Male",
+  "height": "5'00\"",
+  "weight": "150",
+  "arrested": "12/15/2026 08:28",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "Region One Court",
+    "warrant": "20262581111128",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-2920 0657",
+    "offense": "RECKLESS DRIVING",
+    "court": "Region One Court",
+    "warrant": "20262581111127",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10754.jpg"
+ },
+ {
+  "booking_number": "26-10755",
+  "name": "Cedric Demond Smith",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10755.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/83/519983/26121509325700.jpeg",
+  "inmate_number": "519983",
+  "dob": "09/10/87",
+  "race_gender": "Black / Male",
+  "height": "5'07\"",
+  "weight": "165",
+  "arrested": "12/15/2026 09:04",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "00-00-0000 2570",
+    "offense": "ESCAPE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203769",
+    "bond": "15000.00"
+   },
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "",
+    "warrant": "",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10755.jpg"
+ },
+ {
+  "booking_number": "26-10756",
+  "name": "Kora Ann Paige Bollinger",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10756.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/82/109382/26121510214700.jpeg",
+  "inmate_number": "109382",
+  "dob": "05/03/94",
+  "race_gender": "White / Female",
+  "height": "5'03\"",
+  "weight": "160",
+  "arrested": "12/15/2026 10:00",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101999",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-05-0070 2481",
+    "offense": "Unlawful Conduct toward a Child -Risk of physical,mental or safety harm, abuse or willful abandonment",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101999",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10756.jpg"
+ },
+ {
+  "booking_number": "26-10757",
+  "name": "Tony Cortez Little",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10757.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/80/535580/26121510164900.jpeg",
+  "inmate_number": "535580",
+  "dob": "01/02/84",
+  "race_gender": "Black / Male",
+  "height": "6'01\"",
+  "weight": "187",
+  "arrested": "12/15/2026 10:07",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20252581002683",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10757.jpg"
+ },
+ {
+  "booking_number": "26-10758",
+  "name": "Jennifer Starleen Moffitt",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10758.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/16/492016/26121510131800.jpeg",
+  "inmate_number": "492016",
+  "dob": "05/15/84",
+  "race_gender": "White / Female",
+  "height": "4'11\"",
+  "weight": "185",
+  "arrested": "12/15/2026 10:08",
+  "released": "In custody",
+  "agency": "Spartanburg County Home Detent",
+  "charges": [
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "HD VIOLATION",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10758.jpg"
+ },
+ {
+  "booking_number": "26-10759",
+  "name": "Hector Manuel Pickett",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10759.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/45/481245/26121511525500.jpeg",
+  "inmate_number": "481245",
+  "dob": "03/11/05",
+  "race_gender": "White / Male",
+  "height": "5'03\"",
+  "weight": "150",
+  "arrested": "12/15/2026 11:36",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "HD VIO",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10759.jpg"
+ },
+ {
+  "booking_number": "26-10760",
+  "name": "Courtney Lee Clayton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10760.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/71/242271/26121512355800.jpeg",
+  "inmate_number": "242271",
+  "dob": "06/19/96",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "130",
+  "arrested": "12/15/2026 12:33",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102072",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102073",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102075",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102074",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102076",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102077",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102078",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102079",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10760.jpg"
+ },
+ {
+  "booking_number": "26-10761",
+  "name": "Cynthia Dawn Shaffer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10761.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/22/379522/26121512555500.jpeg",
+  "inmate_number": "379522",
+  "dob": "05/16/87",
+  "race_gender": "White / Female",
+  "height": "5'07\"",
+  "weight": "145",
+  "arrested": "12/15/2026 12:54",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2018A2320501496",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10761.jpg"
+ },
+ {
+  "booking_number": "26-10762",
+  "name": "Jordan Earl Grayson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10762.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/95/418695/26121513195100.jpeg",
+  "inmate_number": "418695",
+  "dob": "07/24/01",
+  "race_gender": "Black / Male",
+  "height": "6'01\"",
+  "weight": "300",
+  "arrested": "12/15/2026 13:05",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571107740",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-11-0510 3416",
+    "offense": "MAL INJ PER PROP >$2000<$10000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571107741",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10762.jpg"
+ }
+]
