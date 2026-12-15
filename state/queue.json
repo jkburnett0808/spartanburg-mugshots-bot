@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10743.jpg"
+  "card": "cards/26-10743.jpg",
+  "approved": true,
+  "carousel_caption": "Tuesday afternoon in the Hub City \u2615 and the booking desk never got a lunch break. 11 booked. Swipe to see who \ud83d\udc49\n\nPlea deals: smart justice or a free pass? \ud83d\udc47"
  },
  {
   "booking_number": "26-10753",
@@ -45,7 +47,8 @@
     "bond": "1500.00"
    }
   ],
-  "card": "cards/26-10753.jpg"
+  "card": "cards/26-10753.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10754",
@@ -76,7 +79,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10754.jpg"
+  "card": "cards/26-10754.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10755",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10755.jpg"
+  "card": "cards/26-10755.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10756",
@@ -138,7 +143,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10756.jpg"
+  "card": "cards/26-10756.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10757",
@@ -162,7 +168,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10757.jpg"
+  "card": "cards/26-10757.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10758",
@@ -186,7 +193,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10758.jpg"
+  "card": "cards/26-10758.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10759",
@@ -210,7 +218,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10759.jpg"
+  "card": "cards/26-10759.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10760",
@@ -283,7 +292,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10760.jpg"
+  "card": "cards/26-10760.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10761",
@@ -307,7 +317,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10761.jpg"
+  "card": "cards/26-10761.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10762",
@@ -338,6 +349,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10762.jpg"
+  "card": "cards/26-10762.jpg",
+  "approved": true
  }
 ]
