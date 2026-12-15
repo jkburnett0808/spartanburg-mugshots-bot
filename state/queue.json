@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10732.jpg"
+  "card": "cards/26-10732.jpg",
+  "approved": true,
+  "carousel_caption": "Taco Tuesday in the Hub City \ud83c\udf2e but some folks got the county special instead. 19 booked. Swipe to see who \ud83d\udc49\n\nShould first-time offenders get their records wiped after 5 clean years? \ud83d\udc47"
  },
  {
   "booking_number": "26-10733",
@@ -45,7 +47,8 @@
     "bond": "3000.00"
    }
   ],
-  "card": "cards/26-10733.jpg"
+  "card": "cards/26-10733.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10734",
@@ -69,7 +72,8 @@
     "bond": "3000.00"
    }
   ],
-  "card": "cards/26-10734.jpg"
+  "card": "cards/26-10734.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10735",
@@ -93,7 +97,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-10735.jpg"
+  "card": "cards/26-10735.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10736",
@@ -124,7 +129,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-10736.jpg"
+  "card": "cards/26-10736.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10737",
@@ -148,7 +154,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10737.jpg"
+  "card": "cards/26-10737.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10738",
@@ -172,7 +179,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10738.jpg"
+  "card": "cards/26-10738.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10739",
@@ -196,7 +204,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10739.jpg"
+  "card": "cards/26-10739.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10740",
@@ -220,7 +229,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10740.jpg"
+  "card": "cards/26-10740.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10741",
@@ -244,7 +254,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10741.jpg"
+  "card": "cards/26-10741.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10742",
@@ -268,7 +279,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10742.jpg"
+  "card": "cards/26-10742.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10744",
@@ -299,7 +311,8 @@
     "bond": "470.00"
    }
   ],
-  "card": "cards/26-10744.jpg"
+  "card": "cards/26-10744.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10745",
@@ -323,7 +336,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10745.jpg"
+  "card": "cards/26-10745.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10746",
@@ -354,7 +368,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10746.jpg"
+  "card": "cards/26-10746.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10747",
@@ -378,7 +393,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10747.jpg"
+  "card": "cards/26-10747.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10748",
@@ -402,7 +418,8 @@
     "bond": "500.00"
    }
   ],
-  "card": "cards/26-10748.jpg"
+  "card": "cards/26-10748.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10749",
@@ -426,7 +443,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10749.jpg"
+  "card": "cards/26-10749.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10750",
@@ -450,7 +468,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10750.jpg"
+  "card": "cards/26-10750.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10751",
@@ -481,7 +500,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10751.jpg"
+  "card": "cards/26-10751.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10752",
@@ -505,6 +525,8 @@
     "bond": "647.00"
    }
   ],
-  "card": "cards/26-10752.jpg"
+  "card": "cards/26-10752.jpg",
+  "approved": true,
+  "carousel_caption": "And one more for the road \ud83d\ude97 1 booked. Swipe to see who \ud83d\udc49\n\nShould victims get a say in sentencing? \ud83d\udc47"
  }
 ]
