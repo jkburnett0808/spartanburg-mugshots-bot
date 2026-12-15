@@ -427,5 +427,84 @@
    }
   ],
   "card": "cards/26-10749.jpg"
+ },
+ {
+  "booking_number": "26-10750",
+  "name": "James Fredrick Dalton Greene",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10750.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/72/296172/26121504273300.jpeg",
+  "inmate_number": "296172",
+  "dob": "06/12/77",
+  "race_gender": "White / Male",
+  "height": "6'06\"",
+  "weight": "230",
+  "arrested": "12/15/2026 03:12",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0600 3411",
+    "offense": "ASSAULT & BATTERY - AGGRAVATED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026S4210203828",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10750.jpg"
+ },
+ {
+  "booking_number": "26-10751",
+  "name": "Dana Kay Fleming",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10751.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/69/394569/26121504334000.jpeg",
+  "inmate_number": "394569",
+  "dob": "06/19/96",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "140",
+  "arrested": "12/15/2026 03:17",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "44-53-0370 0183",
+    "offense": "MDP NAR-SCH IB&C/LSD/SCH II 1",
+    "court": "",
+    "warrant": "2026A4210101903",
+    "bond": "0.00"
+   },
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260872",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10751.jpg"
+ },
+ {
+  "booking_number": "26-10752",
+  "name": "Amelia Marie Davis-grayson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10752.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/81/104381/26121504572300.jpeg",
+  "inmate_number": "104381",
+  "dob": "03/08/76",
+  "race_gender": "Black / Female",
+  "height": "5'06\"",
+  "weight": "200",
+  "arrested": "12/15/2026 05:00",
+  "released": "In custody",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "WEMU SE",
+    "offense": "WELLFORD MUN CT SENTENCE",
+    "court": "WELLFORD MUNICIPAL COURT",
+    "warrant": "BW20182920006111",
+    "bond": "647.00"
+   }
+  ],
+  "card": "cards/26-10752.jpg"
  }
 ]
