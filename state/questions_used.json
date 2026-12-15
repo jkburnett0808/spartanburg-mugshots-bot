@@ -58,5 +58,20 @@
   "date": "2026-12-14",
   "slot": "pm-reel",
   "q": "Should probation violations for missed meetings mean jail time?"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "am-carousel",
+  "q": "Should first-time offenders get their records wiped after 5 clean years?"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "am-carousel-2",
+  "q": "Should victims get a say in sentencing?"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "am-reel",
+  "q": "Should jails charge inmates rent for their stay?"
  }
 ]
