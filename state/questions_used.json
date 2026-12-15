@@ -73,5 +73,15 @@
   "date": "2026-12-15",
   "slot": "am-reel",
   "q": "Should jails charge inmates rent for their stay?"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "pm-carousel",
+  "q": "Plea deals: smart justice or a free pass?"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "pm-reel",
+  "q": "Should teenagers ever be tried as adults?"
  }
 ]
