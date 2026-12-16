@@ -1,1 +1,396 @@
-[]
+[
+ {
+  "booking_number": "26-10763",
+  "name": "Joseph Antoniyo Waller",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10763.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/33/557933/26121515192100.jpeg",
+  "inmate_number": "557933",
+  "dob": "06/24/07",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "140",
+  "arrested": "12/15/2026 14:40",
+  "released": "12/15/2026 16:03",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW2026A4210203153",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10763.jpg"
+ },
+ {
+  "booking_number": "26-10764",
+  "name": "Dreshawn Devine Corely",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10764.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/30/571030/26121515261200.jpeg",
+  "inmate_number": "571030",
+  "dob": "11/16/95",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "165",
+  "arrested": "12/15/2026 14:41",
+  "released": "12/15/2026 22:50",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000869",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000870",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000871",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000872",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000873",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000874",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000875",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000876",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000877",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000878",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000879",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000880",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000881",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000882",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000883",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "",
+    "warrant": "2026A4221000884",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0230 3422",
+    "offense": "BREACH OF TRUST =<$2000",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000885",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10764.jpg"
+ },
+ {
+  "booking_number": "26-10765",
+  "name": "Anthony Lloyd Schlemmer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10765.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/35/275435/26121515315500.jpeg",
+  "inmate_number": "275435",
+  "dob": "01/05/65",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "174",
+  "arrested": "12/15/2026 15:17",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "FACT BW",
+    "offense": "FAMILY CT B/W",
+    "court": "FAMILY COURT",
+    "warrant": "FCBW2025DR4200454",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10765.jpg"
+ },
+ {
+  "booking_number": "26-10766",
+  "name": "Terron Jamar Watson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10766.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/20/38420/26121515562900.jpeg",
+  "inmate_number": "38420",
+  "dob": "12/31/81",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "180",
+  "arrested": "12/15/2026 15:22",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-23-0500 3434",
+    "offense": "POSS FIREARM/AMMO BY VIOL FEL -- 1ST OFFENSE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101957",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-23-0490 0549",
+    "offense": "POSS WEAPON DUR VIOLENT CRIME",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101958",
+    "bond": "0.00"
+   },
+   {
+    "statute": "44-53-0370(e)(9) 4084",
+    "offense": "Drugs / Trafficking in Fentanyl, 4 grams or more, but less than 14 grams - 2nd or",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101959",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10766.jpg"
+ },
+ {
+  "booking_number": "26-10767",
+  "name": "Anthony Terrell Anderson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10767.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/85/428985/26121516045700.jpeg",
+  "inmate_number": "428985",
+  "dob": "03/09/98",
+  "race_gender": "Black / Male",
+  "height": "5'07\"",
+  "weight": "140",
+  "arrested": "12/15/2026 15:34",
+  "released": "12/15/2026 22:51",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "47-01-0040(A) 1638",
+    "offense": "Ill Treatment of Animals 1ST OFF",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102086",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000867",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9999",
+    "offense": "MISC ANIMAL WELFARE/ ANIMAL CONTROL ORDINANCE VIOL",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000866",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10767.jpg"
+ },
+ {
+  "booking_number": "26-10768",
+  "name": "Madison Rochelle Rebecca Winn",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10768.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/37/315937/26121516112400.jpeg",
+  "inmate_number": "315937",
+  "dob": "01/22/04",
+  "race_gender": "Black / Female",
+  "height": "5'06\"",
+  "weight": "200",
+  "arrested": "12/15/2026 15:37",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "00-00-0000 9000",
+    "offense": "MISC CITY ORDINANCE VIOL",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000865",
+    "bond": "0.00"
+   },
+   {
+    "statute": "00-00-0000 9000",
+    "offense": "MISC CITY ORDINANCE VIOL",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000868",
+    "bond": "0.00"
+   },
+   {
+    "statute": "47-01-0040(A) 1638",
+    "offense": "Ill Treatment of Animals 1ST OFF",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102085",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10768.jpg"
+ },
+ {
+  "booking_number": "26-10769",
+  "name": "Donald Dupree Blackwell",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10769.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/54/268154/26121516424600.jpeg",
+  "inmate_number": "268154",
+  "dob": "06/27/72",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "200",
+  "arrested": "12/15/2026 16:37",
+  "released": "12/15/2026 22:53",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260895",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10769.jpg"
+ },
+ {
+  "booking_number": "26-10770",
+  "name": "Jacky Ray Doggett",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10770.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/48/254948/26121518191400.jpeg",
+  "inmate_number": "254948",
+  "dob": "11/29/83",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "174",
+  "arrested": "12/15/2026 18:02",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581105997",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10770.jpg"
+ },
+ {
+  "booking_number": "26-10771",
+  "name": "Jordan Wilson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10771.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/87/466187/26121520083400.jpeg",
+  "inmate_number": "466187",
+  "dob": "05/03/06",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "130",
+  "arrested": "12/15/2026 20:08",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-25-0065 (B) 3814",
+    "offense": "Domestic violence/ high and aggravated",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210300045",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10771.jpg"
+ },
+ {
+  "booking_number": "26-10772",
+  "name": "Derrick Lee Gosnell",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10772.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/70/10170/22040217444900.jpeg",
+  "inmate_number": "10170",
+  "dob": "08/15/80",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "235",
+  "arrested": "12/15/2026 22:40",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10772.jpg"
+ }
+]
