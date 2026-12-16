@@ -1,1 +1,500 @@
-[]
+[
+ {
+  "booking_number": "26-10779",
+  "name": "Andrew Popoff",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10779.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/54/415354/26121607524200.jpeg",
+  "inmate_number": "415354",
+  "dob": "07/23/04",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "150",
+  "arrested": "12/16/2026 07:53",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-21-0060 0222",
+    "offense": "USE VEHICLE W/OUT CONSENT-TEMP",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203856",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-17-0722 2597",
+    "offense": "FALSE POLICE REPORT-FELONY",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203857",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10779.jpg"
+ },
+ {
+  "booking_number": "26-10780",
+  "name": "Stephanie Nicole Farmer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10780.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/94/259294/26121608383100.jpeg",
+  "inmate_number": "259294",
+  "dob": "07/06/74",
+  "race_gender": "White / Female",
+  "height": "5'04\"",
+  "weight": "132",
+  "arrested": "12/16/2026 08:36",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW59695",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10780.jpg"
+ },
+ {
+  "booking_number": "26-10781",
+  "name": "Zackier Ray Riddle",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10781.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/67/239367/26121609334100.jpeg",
+  "inmate_number": "239367",
+  "dob": "05/19/01",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "160",
+  "arrested": "12/16/2026 09:34",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10781.jpg"
+ },
+ {
+  "booking_number": "26-10782",
+  "name": "George Ray Mittag",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10782.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/15/47015/26121609391500.jpeg",
+  "inmate_number": "47015",
+  "dob": "06/25/81",
+  "race_gender": "White / Male",
+  "height": "6'01\"",
+  "weight": "150",
+  "arrested": "12/16/2026 09:37",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2025A4210101818",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10782.jpg"
+ },
+ {
+  "booking_number": "26-10783",
+  "name": "Kathy Leanne Belles",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10783.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/83/34783/26121609455300.jpeg",
+  "inmate_number": "34783",
+  "dob": "04/14/88",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "232",
+  "arrested": "12/16/2026 09:48",
+  "released": "In custody",
+  "agency": "",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260931",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10783.jpg"
+ },
+ {
+  "booking_number": "26-10784",
+  "name": "John Robert Romano",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10784.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/74/567174/26121610045100.jpeg",
+  "inmate_number": "567174",
+  "dob": "05/06/61",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "220",
+  "arrested": "12/16/2026 10:12",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111151",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-03-0110 2485",
+    "offense": "FAILURE TO REGISTER VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111152",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0225 2559",
+    "offense": "NO PROOF OF INSURANCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111150",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10784.jpg"
+ },
+ {
+  "booking_number": "26-10785",
+  "name": "James Lee Poole",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10785.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/18/21018/26121610402700.jpeg",
+  "inmate_number": "21018",
+  "dob": "08/04/72",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "125",
+  "arrested": "12/16/2026 10:17",
+  "released": "In custody",
+  "agency": "",
+  "charges": [
+   {
+    "statute": "00-00-0000",
+    "offense": "OTHER JURISDICTION",
+    "court": "",
+    "warrant": "GREENVILLE PROBATION",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10785.jpg"
+ },
+ {
+  "booking_number": "26-10786",
+  "name": "Uchenna Garytain Martin-smith",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10786.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/58/391358/26121610251200.jpeg",
+  "inmate_number": "391358",
+  "dob": "10/22/05",
+  "race_gender": "Black / Male",
+  "height": "5'05\"",
+  "weight": "120",
+  "arrested": "12/16/2026 10:30",
+  "released": "In custody",
+  "agency": "",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10786.jpg"
+ },
+ {
+  "booking_number": "26-10787",
+  "name": "Marques Datwoine Draper",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10787.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/65/145365/26121610342900.jpeg",
+  "inmate_number": "145365",
+  "dob": "03/10/95",
+  "race_gender": "Black / Male",
+  "height": "6'02\"",
+  "weight": "270",
+  "arrested": "12/16/2026 10:43",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203847",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10787.jpg"
+ },
+ {
+  "booking_number": "26-10788",
+  "name": "David Lee Hammitt",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10788.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/80/21980/26121610274700.jpeg",
+  "inmate_number": "21980",
+  "dob": "10/08/88",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "247",
+  "arrested": "12/16/2026 10:44",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0030 3596",
+    "offense": "PETIT LARCENY =<2K ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101816",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10788.jpg"
+ },
+ {
+  "booking_number": "26-10789",
+  "name": "Coty Wayne Short",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10789.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/13/171413/26121611190400.jpeg",
+  "inmate_number": "171413",
+  "dob": "11/06/89",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "210",
+  "arrested": "12/16/2026 11:18",
+  "released": "In custody",
+  "agency": "Detention",
+  "charges": [
+   {
+    "statute": "00-00-0000 HD",
+    "offense": "HOME DETENTION VIOLATION",
+    "court": "",
+    "warrant": "",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10789.jpg"
+ },
+ {
+  "booking_number": "26-10790",
+  "name": "Cody James Eversole",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10790.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/71/232871/26121611431600.jpeg",
+  "inmate_number": "232871",
+  "dob": "07/03/93",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "145",
+  "arrested": "12/16/2026 11:31",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-11-0312 0080",
+    "offense": "BURGLARY 2D DEG NON VIOL",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102087",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-13-0030 3420",
+    "offense": "GRAND LARCENY >$2000<$10000",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102088",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10790.jpg"
+ },
+ {
+  "booking_number": "26-10791",
+  "name": "Ruslan Sherstiuk",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10791.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/18/524018/26121611505700.jpeg",
+  "inmate_number": "524018",
+  "dob": "08/20/91",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "220",
+  "arrested": "12/16/2026 11:44",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210102018",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10791.jpg"
+ },
+ {
+  "booking_number": "26-10792",
+  "name": "Cynthia Angel Sloan",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10792.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/45/227145/26121613123900.jpeg",
+  "inmate_number": "227145",
+  "dob": "11/22/79",
+  "race_gender": "White / Female",
+  "height": "5'07\"",
+  "weight": "145",
+  "arrested": "12/16/2026 12:39",
+  "released": "In custody",
+  "agency": "Detention",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2021A4210202544",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10792.jpg"
+ },
+ {
+  "booking_number": "26-10793",
+  "name": "Dante Austin Duzant",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10793.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/61/450661/26121613184500.jpeg",
+  "inmate_number": "450661",
+  "dob": "11/15/98",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "160",
+  "arrested": "12/16/2026 12:55",
+  "released": "In custody",
+  "agency": "Detention",
+  "charges": [
+   {
+    "statute": "GSCT SE",
+    "offense": "GS CT SENTENCE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "SENTENCED",
+    "bond": "0.00"
+   },
+   {
+    "statute": "GSCT SE",
+    "offense": "GS CT SENTENCE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "SENTENCED",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10793.jpg"
+ },
+ {
+  "booking_number": "26-10794",
+  "name": "Jacob Alexander Perry",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10794.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/52/242252/26121613220000.jpeg",
+  "inmate_number": "242252",
+  "dob": "10/20/01",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "160",
+  "arrested": "12/16/2026 13:09",
+  "released": "In custody",
+  "agency": "Detention",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "",
+    "warrant": "",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10794.jpg"
+ },
+ {
+  "booking_number": "26-10795",
+  "name": "Kevin Andre Davis",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10795.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/89/16889/26121613235400.jpeg",
+  "inmate_number": "16889",
+  "dob": "08/28/74",
+  "race_gender": "Black / Male",
+  "height": "6'02\"",
+  "weight": "235",
+  "arrested": "12/16/2026 13:13",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2021A4210102050",
+    "bond": "0.00"
+   },
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2023A4210300029",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10795.jpg"
+ },
+ {
+  "booking_number": "26-10796",
+  "name": "Janie E Martin",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10796.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/85/306685/26121613375900.jpeg",
+  "inmate_number": "306685",
+  "dob": "07/11/55",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "245",
+  "arrested": "12/16/2026 13:41",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203858",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10796.jpg"
+ },
+ {
+  "booking_number": "26-10797",
+  "name": "Brenda Kaylyn Ama Conn",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10797.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/31/55631/26042807220100.jpeg",
+  "inmate_number": "55631",
+  "dob": "09/24/90",
+  "race_gender": "White / Female",
+  "height": "5'04\"",
+  "weight": "180",
+  "arrested": "12/16/2026 13:53",
+  "released": "In custody",
+  "agency": "",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10797.jpg"
+ }
+]
