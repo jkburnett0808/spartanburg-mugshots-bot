@@ -1,1 +1,78 @@
-[]
+[
+ {
+  "booking_number": "26-10798",
+  "name": "Robert Phillip Henson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10798.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/33/394533/23062713344800.jpeg",
+  "inmate_number": "394533",
+  "dob": "03/23/74",
+  "race_gender": "White / Male",
+  "height": "6'01\"",
+  "weight": "180",
+  "arrested": "12/16/2026 14:07",
+  "released": "In custody",
+  "agency": "Chesnee Police Department",
+  "charges": [
+   {
+    "statute": "44-53-0370 0659",
+    "offense": "Drugs / Poss. of 28g (1 oz) or less of marijuana or 10g or less of hash - 1st offense",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "7102P0629357",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "7102P0629358",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-03-1360 2486",
+    "offense": "USE OF TAG ON WRONG VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "7102P0629359",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "7102P0629360",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-03-0110 2485",
+    "offense": "FAILURE TO REGISTER VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "7102P0629361",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10798.jpg"
+ },
+ {
+  "booking_number": "26-10799",
+  "name": "Nickcos Lamont Smith",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10799.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/02/497802/26111810161700.jpeg",
+  "inmate_number": "497802",
+  "dob": "11/03/80",
+  "race_gender": "Black / Male",
+  "height": "5'08\"",
+  "weight": "150",
+  "arrested": "12/16/2026 14:12",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-11-0110 3435",
+    "offense": "ARSON 3RD DEGREE",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571107765",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10799.jpg"
+ }
+]
