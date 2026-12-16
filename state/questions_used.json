@@ -83,5 +83,15 @@
   "date": "2026-12-15",
   "slot": "pm-reel",
   "q": "Should teenagers ever be tried as adults?"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "am-carousel",
+  "q": "Should every police officer have to wear a body camera?"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "am-reel",
+  "q": "Should inmates be able to earn early release by working?"
  }
 ]
