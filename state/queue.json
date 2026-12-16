@@ -392,5 +392,212 @@
    }
   ],
   "card": "cards/26-10772.jpg"
+ },
+ {
+  "booking_number": "26-10773",
+  "name": "Tyrin Stephon Craig",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10773.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/75/570275/26111803431500.jpeg",
+  "inmate_number": "570275",
+  "dob": "07/02/88",
+  "race_gender": "Black / Male",
+  "height": "5'01\"",
+  "weight": "190",
+  "arrested": "12/15/2026 23:30",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-17-0530 0622",
+    "offense": "Public Disorderly Conduct- intoxicated, disorderly or boisterous or obsene/profane language",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111139",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10773.jpg"
+ },
+ {
+  "booking_number": "26-10774",
+  "name": "Pavel Petrovich Stepanov",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10774.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/16/191816/25040801145000.jpeg",
+  "inmate_number": "191816",
+  "dob": "12/09/92",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "150",
+  "arrested": "12/16/2026 01:43",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "16-11-0520 3685",
+    "offense": "MALICIOUS/ MALICIOUS INJURT TO TREE, HOUSE; TRESPASS UPON REAL PROP <$2,000",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203852",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-03-0910 0095",
+    "offense": "KIDNAPPING",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203853",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-11-0311 0079",
+    "offense": "BURGLARY 1ST DEG",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203854",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-03-0029 3410",
+    "offense": "ATTEMPTED MURDER",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203855",
+    "bond": "0.00"
+   },
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260131",
+    "bond": "0.00"
+   },
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260132",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10774.jpg"
+ },
+ {
+  "booking_number": "26-10775",
+  "name": "Jamila Kanika Ward",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10775.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/66/571866/26121602112900.jpeg",
+  "inmate_number": "571866",
+  "dob": "12/24/92",
+  "race_gender": "Black / Female",
+  "height": "5'04\"",
+  "weight": "178",
+  "arrested": "12/16/2026 02:04",
+  "released": "In custody",
+  "agency": "Greer Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3812",
+    "offense": "Domestic Violence, 2nd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A2320500915",
+    "bond": "10000.00"
+   },
+   {
+    "statute": "16-15-0130 0091",
+    "offense": "INDECENT EXPOSURE",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A2320500916",
+    "bond": "3000.00"
+   },
+   {
+    "statute": "16-09-0320 0256",
+    "offense": "RESISTING ARREST W/ASSAULT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A2320500917",
+    "bond": "5000.00"
+   },
+   {
+    "statute": "16-09-0320 0256",
+    "offense": "RESISTING ARREST W/ASSAULT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A2320500918",
+    "bond": "5000.00"
+   }
+  ],
+  "card": "cards/26-10775.jpg"
+ },
+ {
+  "booking_number": "26-10776",
+  "name": "Timothy Shannon Summey",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10776.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/525906/26121602190400.jpeg",
+  "inmate_number": "525906",
+  "dob": "12/24/81",
+  "race_gender": "White / Male",
+  "height": "6'02\"",
+  "weight": "200",
+  "arrested": "12/16/2026 02:50",
+  "released": "In custody",
+  "agency": "Greer Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0240 3591",
+    "offense": "OBT BY FAL PRE>2K<10K ENHANCED",
+    "court": "GREER MUNICIPAL COURT",
+    "warrant": "2026A2320500886",
+    "bond": "10000.00"
+   }
+  ],
+  "card": "cards/26-10776.jpg"
+ },
+ {
+  "booking_number": "26-10777",
+  "name": "Kenneth Patrick Vaughn",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10777.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/64/359364/26121602170600.jpeg",
+  "inmate_number": "359364",
+  "dob": "12/14/84",
+  "race_gender": "Black / Male",
+  "height": "5'07\"",
+  "weight": "135",
+  "arrested": "12/16/2026 03:05",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20252351271338",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10777.jpg"
+ },
+ {
+  "booking_number": "26-10778",
+  "name": "Sherry Ann Sims",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10778.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/72/34372/26121605032700.jpeg",
+  "inmate_number": "34372",
+  "dob": "12/29/83",
+  "race_gender": "Black / Female",
+  "height": "5'07\"",
+  "weight": "120",
+  "arrested": "12/16/2026 03:19",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20252581111143",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111144",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10778.jpg"
  }
 ]
