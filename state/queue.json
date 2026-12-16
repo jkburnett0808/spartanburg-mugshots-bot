@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10763.jpg"
+  "card": "cards/26-10763.jpg",
+  "approved": true,
+  "carousel_caption": "Hump Day in the Hub City \ud83d\udc2a halfway to the weekend, and some folks took a detour. 16 booked. Swipe to see who \ud83d\udc49\n\nShould every police officer have to wear a body camera? \ud83d\udc47"
  },
  {
   "booking_number": "26-10764",
@@ -157,7 +159,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10764.jpg"
+  "card": "cards/26-10764.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10765",
@@ -181,7 +184,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10765.jpg"
+  "card": "cards/26-10765.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10766",
@@ -219,7 +223,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10766.jpg"
+  "card": "cards/26-10766.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10767",
@@ -257,7 +262,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10767.jpg"
+  "card": "cards/26-10767.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10768",
@@ -295,7 +301,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10768.jpg"
+  "card": "cards/26-10768.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10769",
@@ -319,7 +326,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10769.jpg"
+  "card": "cards/26-10769.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10770",
@@ -343,7 +351,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10770.jpg"
+  "card": "cards/26-10770.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10771",
@@ -367,7 +376,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10771.jpg"
+  "card": "cards/26-10771.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10772",
@@ -391,7 +401,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10772.jpg"
+  "card": "cards/26-10772.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10773",
@@ -415,7 +426,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10773.jpg"
+  "card": "cards/26-10773.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10774",
@@ -474,7 +486,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10774.jpg"
+  "card": "cards/26-10774.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10775",
@@ -519,7 +532,8 @@
     "bond": "5000.00"
    }
   ],
-  "card": "cards/26-10775.jpg"
+  "card": "cards/26-10775.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10776",
@@ -543,7 +557,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-10776.jpg"
+  "card": "cards/26-10776.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10777",
@@ -567,7 +582,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10777.jpg"
+  "card": "cards/26-10777.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10778",
@@ -598,6 +614,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10778.jpg"
+  "card": "cards/26-10778.jpg",
+  "approved": true
  }
 ]
