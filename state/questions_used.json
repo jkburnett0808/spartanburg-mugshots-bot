@@ -103,5 +103,20 @@
   "date": "2026-12-16",
   "slot": "pm-reel",
   "q": "Should jail inmates get free college classes?"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "am-carousel",
+  "q": "Should cities be allowed to put cameras at every intersection?"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "am-carousel-2",
+  "q": "Should speeding tickets be based on how much you earn?"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "am-reel",
+  "q": "Should a jury verdict have to be unanimous to convict?"
  }
 ]
