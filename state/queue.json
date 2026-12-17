@@ -49,7 +49,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10798.jpg"
+  "card": "cards/26-10798.jpg",
+  "approved": true,
+  "carousel_caption": "Thursday in the Hub City \ud83c\udf84 one more day till Friday, and the booking desk is already in holiday mode. 19 booked. Swipe to see who \ud83d\udc49\n\nShould cities be allowed to put cameras at every intersection? \ud83d\udc47"
  },
  {
   "booking_number": "26-10799",
@@ -73,7 +75,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10799.jpg"
+  "card": "cards/26-10799.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10801",
@@ -97,7 +100,8 @@
     "bond": "20000.00"
    }
   ],
-  "card": "cards/26-10801.jpg"
+  "card": "cards/26-10801.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10802",
@@ -121,7 +125,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10802.jpg"
+  "card": "cards/26-10802.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10803",
@@ -166,7 +171,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-10803.jpg"
+  "card": "cards/26-10803.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10804",
@@ -190,7 +196,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10804.jpg"
+  "card": "cards/26-10804.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10805",
@@ -214,7 +221,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10805.jpg"
+  "card": "cards/26-10805.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10806",
@@ -238,7 +246,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10806.jpg"
+  "card": "cards/26-10806.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10807",
@@ -269,7 +278,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10807.jpg"
+  "card": "cards/26-10807.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10808",
@@ -293,7 +303,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10808.jpg"
+  "card": "cards/26-10808.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10809",
@@ -331,7 +342,8 @@
     "bond": "500.00"
    }
   ],
-  "card": "cards/26-10809.jpg"
+  "card": "cards/26-10809.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10810",
@@ -355,7 +367,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10810.jpg"
+  "card": "cards/26-10810.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10811",
@@ -379,7 +392,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10811.jpg"
+  "card": "cards/26-10811.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10812",
@@ -403,7 +417,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10812.jpg"
+  "card": "cards/26-10812.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10813",
@@ -427,7 +442,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10813.jpg"
+  "card": "cards/26-10813.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10814",
@@ -458,7 +474,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10814.jpg"
+  "card": "cards/26-10814.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10815",
@@ -482,7 +499,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10815.jpg"
+  "card": "cards/26-10815.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10816",
@@ -506,7 +524,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10816.jpg"
+  "card": "cards/26-10816.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10817",
@@ -530,7 +549,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10817.jpg"
+  "card": "cards/26-10817.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10818",
@@ -554,6 +574,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10818.jpg"
+  "card": "cards/26-10818.jpg",
+  "approved": true,
+  "carousel_caption": "One more for the road \ud83d\ude97 1 booked. Swipe to see who \ud83d\udc49\n\nShould speeding tickets be based on how much you earn? \ud83d\udc47"
  }
 ]
