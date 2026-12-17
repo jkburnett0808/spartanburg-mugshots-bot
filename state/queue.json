@@ -190,5 +190,194 @@
    }
   ],
   "card": "cards/26-10827.jpg"
+ },
+ {
+  "booking_number": "26-10823",
+  "name": "Shuronica Leeona Patrice Brewer",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10823.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/86/145486/26121709442900.jpeg",
+  "inmate_number": "145486",
+  "dob": "06/28/96",
+  "race_gender": "Black / Female",
+  "height": "5'05\"",
+  "weight": "190",
+  "arrested": "12/17/2026 09:46",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110 2877",
+    "offense": "SHOPLIFTING =<$2000 ENHANCED",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000862",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10823.jpg"
+ },
+ {
+  "booking_number": "26-10828",
+  "name": "Dylan Janaz Doster",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10828.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/82/473982/26121711592700.jpeg",
+  "inmate_number": "473982",
+  "dob": "12/01/01",
+  "race_gender": "Black / Male",
+  "height": "5'05\"",
+  "weight": "170",
+  "arrested": "12/17/2026 11:23",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-15-0345 0375",
+    "offense": "DIS OBSCENE MAT TO MINOR<18YOA",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210102089",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10828.jpg"
+ },
+ {
+  "booking_number": "26-10829",
+  "name": "Bradley Wright",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10829.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/26/181726/26121713052100.jpeg",
+  "inmate_number": "181726",
+  "dob": "10/22/62",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "198",
+  "arrested": "12/17/2026 12:47",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203829",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10829.jpg"
+ },
+ {
+  "booking_number": "26-10830",
+  "name": "Ingrid Paola Ulloa Ponce",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10830.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/71/571971/26121713012200.jpeg",
+  "inmate_number": "571971",
+  "dob": "11/19/94",
+  "race_gender": "White / Female",
+  "height": "5'09\"",
+  "weight": "145",
+  "arrested": "12/17/2026 12:48",
+  "released": "In custody",
+  "agency": "Greer Police Department",
+  "charges": [
+   {
+    "statute": "GRMU SE",
+    "offense": "GREER MUN CT SENTENCE",
+    "court": "GREER MUNICIPAL COURT",
+    "warrant": "2026A2320500919",
+    "bond": "5000.00"
+   },
+   {
+    "statute": "GRMU SE",
+    "offense": "GREER MUN CT SENTENCE",
+    "court": "GREER MUNICIPAL COURT",
+    "warrant": "20261131106641",
+    "bond": "5000.00"
+   }
+  ],
+  "card": "cards/26-10830.jpg"
+ },
+ {
+  "booking_number": "26-10831",
+  "name": "Joshua Dean Thomas Patterson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10831.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/95/22995/26121713180100.jpeg",
+  "inmate_number": "22995",
+  "dob": "05/06/87",
+  "race_gender": "White / Male",
+  "height": "6'01\"",
+  "weight": "165",
+  "arrested": "12/17/2026 13:12",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260631",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10831.jpg"
+ },
+ {
+  "booking_number": "26-10832",
+  "name": "April Shanea Lipscomb",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10832.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/71/141771/26121713193800.jpeg",
+  "inmate_number": "141771",
+  "dob": "04/29/00",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "145",
+  "arrested": "12/17/2026 13:15",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581000018",
+    "bond": "0.00"
+   },
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581000019",
+    "bond": "0.00"
+   },
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581000020",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10832.jpg"
+ },
+ {
+  "booking_number": "26-10833",
+  "name": "Brandon Eugene Browning",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10833.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/09/28409/26121713224400.jpeg",
+  "inmate_number": "28409",
+  "dob": "04/16/83",
+  "race_gender": "Black / Male",
+  "height": "5'09\"",
+  "weight": "230",
+  "arrested": "12/17/2026 13:43",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/26-10833.jpg"
  }
 ]
