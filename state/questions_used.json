@@ -118,5 +118,15 @@
   "date": "2026-12-17",
   "slot": "am-reel",
   "q": "Should a jury verdict have to be unanimous to convict?"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "pm-carousel",
+  "q": "Should parents be held responsible when their kids break the law?"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "pm-reel",
+  "q": "Should prisons focus more on punishment or rehabilitation?"
  }
 ]
