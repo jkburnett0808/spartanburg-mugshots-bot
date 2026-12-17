@@ -71,6 +71,10 @@ jobs:
         if: github.event.inputs.step == 'fb-retag'
         run: python -m mugbot.main fb-retag
 
+      - name: Report recent Facebook Reels (no posting)
+        if: github.event.inputs.step == 'fb-reels'
+        run: python -m mugbot.main fb-reels
+
       - name: Fetch new bookings and render cards
         if: github.event_name == 'schedule' || github.event.inputs.step == 'run' || github.event.inputs.step == 'prepare'
         run: |
