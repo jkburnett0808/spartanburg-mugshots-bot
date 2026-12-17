@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels]
         default: run
 
 permissions:

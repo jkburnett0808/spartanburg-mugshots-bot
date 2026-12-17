@@ -380,6 +380,9 @@ def main(argv=None):
     elif cmd == "fb-retag":
         from .facebook import retag_recent
         retag_recent()
+    elif cmd == "fb-reels":
+        from .facebook import reels_report
+        reels_report()
     elif cmd == "fb-check":
         from .facebook import check
         check()

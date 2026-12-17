@@ -173,3 +173,39 @@ def retag_recent(limit: int = 10):
         if d and new != d:
             _check(requests.post(f"{API}/{v['id']}", data={"description": new, "access_token": t}, timeout=60))
             print("retagged video", v["id"], flush=True)
+
+
+def reels_report(limit: int = 15):
+    """Print the Page's recent Reels and videos: status, visibility and plays (no posting)."""
+    fb = FacebookPage.from_env()
+    if fb is None:
+        raise SystemExit("FB_PAGE_TOKEN secret is not set")
+    tok, pid = fb.token, fb.page_id
+
+    def get(path, **params):
+        params["access_token"] = tok
+        return requests.get(f"{API}/{path}", params=params, timeout=30)
+
+    try:
+        page = _check(get(pid, fields="name,fan_count,followers_count,is_published,verification_status"))
+        print("page:", json.dumps(page))
+    except FacebookError as e:
+        print("page info n/a:", e)
+    fields = "id,created_time,status,published,permalink_url,length,views,post_id"
+    for edge in ("video_reels", "videos"):
+        try:
+            data = _check(get(f"{pid}/{edge}", fields=fields, limit=limit)).get("data", [])
+        except FacebookError as e:
+            print(f"{edge}: n/a: {e}")
+            continue
+        print(f"--- {edge}: {len(data)} ---")
+        for v in data:
+            line = {k: v.get(k) for k in ("id", "created_time", "published", "views", "permalink_url")}
+            line["status"] = (v.get("status") or {})
+            try:
+                ins = _check(get(f"{v['id']}/video_insights",
+                                 metric="fb_reels_total_plays,post_impressions_unique,blue_reels_play_count")).get("data", [])
+                line["insights"] = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in ins}
+            except FacebookError as e:
+                line["insights"] = f"n/a: {e}"
+            print(json.dumps(line))
