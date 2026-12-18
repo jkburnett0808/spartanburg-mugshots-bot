@@ -162,7 +162,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
 def keyword_line(day: datetime | None = None) -> str:
     """Plain-words first line: Instagram search reads caption words, and it shows above "more"."""
     day = day or datetime.now(TZ)
-    return f"Spartanburg County arrests · {day:%a, %b} {day.day}"
+    return f"📍 Spartanburg County, SC · arrests · {day:%a, %b} {day.day}"
 
 
 def _booking(item: dict) -> scraper.Booking:
@@ -393,6 +393,9 @@ def main(argv=None):
     elif cmd == "fb-reels":
         from .facebook import reels_report
         reels_report()
+    elif cmd == "fb-place-search":
+        from .facebook import place_search
+        place_search(env("PLACE_QUERY", "Spartanburg County, South Carolina"))
     elif cmd == "fb-check":
         from .facebook import check
         check()

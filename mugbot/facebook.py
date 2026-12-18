@@ -209,3 +209,18 @@ def reels_report(limit: int = 15):
             except FacebookError as e:
                 line["insights"] = f"n/a: {e}"
             print(json.dumps(line))
+
+
+def place_search(q: str):
+    """Print Facebook places matching q (to find IG_LOCATION_ID). Read-only."""
+    fb = FacebookPage.from_env()
+    if fb is None:
+        raise SystemExit("FB_PAGE_TOKEN secret is not set")
+    for path, params in (("pages/search", {"q": q, "fields": "id,name,location,link"}),
+                         ("search", {"type": "place", "q": q, "fields": "id,name,location"})):
+        try:
+            data = _check(requests.get(f"{API}/{path}", params={**params, "access_token": fb.token}, timeout=30))
+            for d in data.get("data", [])[:15]:
+                print(path, json.dumps(d), flush=True)
+        except FacebookError as e:
+            print(f"{path}: n/a: {e}", flush=True)

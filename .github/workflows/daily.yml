@@ -11,7 +11,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search]
         default: run
 
 permissions:
@@ -29,6 +29,8 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
+      IG_LOCATION_ID: ${{ vars.IG_LOCATION_ID }}
+      REEL_TRIAL: ${{ vars.REEL_TRIAL || 'am' }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
       REEL_AUDIO: ${{ vars.REEL_AUDIO || 'silent' }}
@@ -74,6 +76,10 @@ jobs:
       - name: Report recent Facebook Reels (no posting)
         if: github.event.inputs.step == 'fb-reels'
         run: python -m mugbot.main fb-reels
+
+      - name: Look up a Facebook place ID for the location tag (no posting)
+        if: github.event.inputs.step == 'fb-place-search'
+        run: python -m mugbot.main fb-place-search
 
       - name: Fetch new bookings and render cards
         if: github.event_name == 'schedule' || github.event.inputs.step == 'run' || github.event.inputs.step == 'prepare'
