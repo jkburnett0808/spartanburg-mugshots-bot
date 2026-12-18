@@ -14,7 +14,7 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 
 {hashtags}"""
 
-DEFAULT_HASHTAGS = "#crime #arrested #lockedup #Spartanburg #SpartanburgSC"
+DEFAULT_HASHTAGS = "#Spartanburg #SpartanburgSC #SpartanburgCounty #UpstateSC #mugshots"
 # Instagram allows only 5 hashtags per post, so each carousel of the day gets a
 # different set to reach more hashtag pages.
 def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
@@ -27,11 +27,11 @@ def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
     return HASHTAG_SETS[i % len(HASHTAG_SETS)]
 
 
-HASHTAG_SETS = [  # #crime first, then the tags from Joey's best manual posts (Jan 2025, avg 450-600 views)
-    "#crime #arrested #lockedup #Spartanburg #SpartanburgSC",
-    "#crime #police #bailbonds #getoutofjail #SpartanburgSC",
-    "#crime #jail #handcuffed #court #Spartanburg",
-    "#crime #arrest #justice #mugshots #SpartanburgSC",
+HASHTAG_SETS = [  # local tags first (a small page can rank there); one broad tag from Joey's best manual posts
+    "#Spartanburg #SpartanburgSC #SpartanburgCounty #UpstateSC #mugshots",
+    "#SpartanburgSC #HubCity #864 #UpstateSouthCarolina #crime",
+    "#Spartanburg #SpartanburgCounty #BoilingSprings #UpstateSC #arrested",
+    "#SpartanburgSC #Spartanburg #864 #SouthCarolina #mugshots",
 ]
 # Instagram search now indexes caption keywords, so add a plain-words search line.
 SEARCH_LINE = "Spartanburg SC arrests & daily bookings · Upstate South Carolina · Spartanburg County Sheriff"

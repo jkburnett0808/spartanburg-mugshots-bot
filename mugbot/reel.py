@@ -20,9 +20,10 @@ from .render import FG, MUTED, YELLOW, _caution_tape, _fit_font, _font, _pattern
 
 RW, RH = 1080, 1920
 FPS = 30
-INTRO, OUTRO = 1.8, 2.4
-TARGET_CARDS = 12.0  # seconds spent on cards in total
-MIN_CARD, MAX_CARD = 0.30, 0.8
+OUTRO = 1.8
+HOOK = 1.3  # the first card stays up a bit longer under the "N booked" hook banner
+TARGET_CARDS = 8.0  # seconds spent on cards in total (~10 s Reel: higher watch-through)
+MIN_CARD, MAX_CARD = 0.30, 0.7
 
 
 def _canvas(t: dict) -> tuple[Image.Image, ImageDraw.ImageDraw]:
@@ -57,11 +58,16 @@ def intro_frame(t: dict, day_text: str, count: int) -> Image.Image:
     return img
 
 
-def card_frame(t: dict, card: Image.Image, i: int, n: int, day_text: str) -> Image.Image:
+def card_frame(t: dict, card: Image.Image, i: int, n: int, day_text: str, hook: bool = False) -> Image.Image:
     img, d = _canvas(t)
     d.rectangle([0, 0, RW, 250], fill=t["bg"])
-    d.text((RW // 2, 110), day_text.upper(), font=_font(54, True), fill=_fg(t), anchor="mm")
-    d.text((RW // 2, 190), f"{i} / {n}", font=_font(60, True), fill=t["accent"], anchor="mm")
+    if hook:  # first frame: a face plus the hook, no text-only intro
+        line = f"{n} BOOKED IN SPARTANBURG" if n != 1 else "1 BOOKED IN SPARTANBURG"
+        d.text((RW // 2, 105), line, font=_fit_font(d, line, RW - 80, 84), fill=t["accent"], anchor="mm")
+        d.text((RW // 2, 200), day_text.upper(), font=_font(50, True), fill=_fg(t), anchor="mm")
+    else:
+        d.text((RW // 2, 110), day_text.upper(), font=_font(54, True), fill=_fg(t), anchor="mm")
+        d.text((RW // 2, 190), f"{i} / {n}", font=_font(60, True), fill=t["accent"], anchor="mm")
     img.paste(card.resize((1000, 1250)), (40, 290))
     d.rectangle([0, 1580, RW, RH], fill=t["bg"])
     d.text((RW // 2, 1660), "FULL LIST IN TODAY'S POSTS", font=_font(44, True), fill=_fg(t), anchor="mm")
@@ -74,8 +80,8 @@ def outro_frame(t: dict) -> Image.Image:
     _caution_tape(d, 120, 80, "THAT'S TODAY'S LINE-UP")
     d.text((RW // 2, 560), "SEE EVERYONE", font=_font(96, True), fill=_fg(t), anchor="mm")
     d.text((RW // 2, 690), "IN TODAY'S POSTS", font=_font(80, True), fill=t["accent"], anchor="mm")
-    d.text((RW // 2, 900), "FOLLOW FOR DAILY", font=_font(64, True), fill=_fg(t), anchor="mm")
-    d.text((RW // 2, 980), "BOOKINGS AT 9AM", font=_font(64, True), fill=_fg(t), anchor="mm")
+    d.text((RW // 2, 900), "FOLLOW FOR DAILY BOOKINGS", font=_fit_font(d, "FOLLOW FOR DAILY BOOKINGS", RW - 120, 64), fill=_fg(t), anchor="mm")
+    d.text((RW // 2, 980), "8 AM & 3 PM", font=_font(64, True), fill=_fg(t), anchor="mm")
     d.rectangle([180, 1120, RW - 180, 1230], fill=YELLOW)
     d.text((RW // 2, 1175), "MERCH: LINK IN BIO", font=_font(56, True), fill=(20, 20, 20), anchor="mm")
     d.text((RW // 2, 1420), "Arrested, not convicted.", font=_font(44, True), fill=_fg(t), anchor="mm")
@@ -251,9 +257,10 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
     t = cover_theme(day)
     n = len(card_paths)
     per = max(MIN_CARD, min(MAX_CARD, TARGET_CARDS / max(1, n)))
-    slides = [(intro_frame(t, day_text, n), INTRO)]
+    slides = []
     for i, p in enumerate(card_paths, 1):
-        slides.append((card_frame(t, Image.open(p).convert("RGB"), i, n, day_text), per))
+        slides.append((card_frame(t, Image.open(p).convert("RGB"), i, n, day_text, hook=i == 1),
+                       HOOK if i == 1 else per))
     slides.append((outro_frame(t), OUTRO))
     total, cuts = 0.0, []
     for _, dur in slides:

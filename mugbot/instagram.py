@@ -7,6 +7,7 @@ Set IG_GRAPH_HOST accordingly. Images must be public JPEG URLs.
 """
 from __future__ import annotations
 
+import json
 import sys
 import time
 
@@ -78,11 +79,24 @@ class Instagram:
         self._wait_ready(c["id"])
         return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
 
-    def post_reel(self, video_url: str, caption: str, cover_url: str | None = None) -> str:
+    def post_reel(self, video_url: str, caption: str, cover_url: str | None = None,
+                  trial: bool = False) -> str:
+        """trial=True posts a Trial Reel: shown to non-followers first, and Instagram
+        shares it with followers too if it performs well (SS_PERFORMANCE). If the
+        account isn't eligible yet, it falls back to a normal Reel."""
         data = dict(media_type="REELS", video_url=video_url, caption=caption, share_to_feed="true")
         if cover_url:
             data["cover_url"] = cover_url
-        c = self._post(f"{self.user_id}/media", **data)
+        c = None
+        if trial:
+            try:
+                c = self._post(f"{self.user_id}/media", **data,
+                               trial_params=json.dumps({"graduation_strategy": "SS_PERFORMANCE"}))
+                print("instagram: posting as a Trial Reel", flush=True)
+            except InstagramError as e:
+                print(f"instagram: Trial Reel refused ({e}); posting a normal Reel", flush=True)
+        if c is None:
+            c = self._post(f"{self.user_id}/media", **data)
         self._wait_ready(c["id"], timeout=600)  # video processing takes longer
         return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
 

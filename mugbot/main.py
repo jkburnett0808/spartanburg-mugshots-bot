@@ -153,10 +153,16 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
     if lines and lines[-1].lstrip().startswith("#"):
         tags = lines.pop()
         body = "\n".join(lines).rstrip()
-    text = (f"{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
+    text = (f"{keyword_line()}\n{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
             f"{SEARCH_LINE}\n{tags or hashtag_set(part, day=datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
+
+
+def keyword_line(day: datetime | None = None) -> str:
+    """Plain-words first line: Instagram search reads caption words, and it shows above "more"."""
+    day = day or datetime.now(TZ)
+    return f"Spartanburg County arrests · {day:%a, %b} {day.day}"
 
 
 def _booking(item: dict) -> scraper.Booking:
@@ -244,7 +250,7 @@ def reel_caption_full(caption: str) -> str:
     if lines and lines[-1].lstrip().startswith("#"):
         tags = lines.pop()
         body = "\n".join(lines).rstrip()
-    text = (f"{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
+    text = (f"{keyword_line()}\n{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
             f"{SEARCH_LINE}\n{tags or hashtag_set(reel=True, day=datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
@@ -269,7 +275,11 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
         time.sleep(30)
     video_url = _image_url({"card": rel, "photo_url": ""})
     full = reel_caption_full(caption)
-    media_id = ig.post_reel(video_url, full)
+    # REEL_TRIAL: "am" (default) = the morning Reel is a Trial Reel shown to non-followers,
+    # "all" = every Reel, "off" = none. The afternoon Reel stays a normal Reel for followers.
+    trial_mode = env("REEL_TRIAL", "am").lower()
+    trial = trial_mode == "all" or (trial_mode == "am" and today.hour < 12)
+    media_id = ig.post_reel(video_url, full, trial=trial)
     log(f"posted reel {media_id}")
     crosspost("reel", [video_url], full, log)
     return media_id
