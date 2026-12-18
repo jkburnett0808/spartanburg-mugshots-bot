@@ -58,38 +58,66 @@ def intro_frame(t: dict, day_text: str, count: int) -> Image.Image:
     return img
 
 
-def card_frame(t: dict, card: Image.Image, i: int, n: int, day_text: str, hook: bool = False) -> Image.Image:
-    img, d = _canvas(t)
-    d.rectangle([0, 0, RW, 250], fill=t["bg"])
+BLACK = (14, 14, 16)  # matches the booking cards' own background, so the card fills the screen
+
+# Comment prompt shown under every card (Joey, Dec 18: Meta's "question overlay" tip).
+# General only: never about a person pictured, their charge, race or looks.
+REEL_QUESTIONS = [
+    ("IS SPARTANBURG GETTING", "SAFER OR WORSE? COMMENT"),
+    ("SHOULD MUGSHOTS BE", "PUBLIC? COMMENT BELOW"),
+    ("CASH BAIL: KEEP IT", "OR SCRAP IT? COMMENT"),
+    ("TOUGHER SENTENCES OR", "MORE REHAB? COMMENT"),
+    ("WHAT WOULD MAKE THE UPSTATE", "SAFER? COMMENT BELOW"),
+    ("SHOULD FIRST OFFENSES GET", "A SECOND CHANCE? COMMENT"),
+]
+
+
+def reel_question(day: datetime) -> tuple[str, str]:
+    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    return REEL_QUESTIONS[k % len(REEL_QUESTIONS)]
+
+
+def card_frame(t: dict, card: Image.Image, i: int, n: int, day_text: str, hook: bool = False,
+               question: tuple[str, str] | None = None) -> Image.Image:
+    """Full-screen 9:16 frame: black background, the card edge to edge, a comment prompt below."""
+    img = Image.new("RGB", (RW, RH), BLACK)
+    d = ImageDraw.Draw(img)
+    white = (240, 240, 240)
     if hook:  # first frame: a face plus the hook, no text-only intro
-        line = f"{n} BOOKED IN SPARTANBURG" if n != 1 else "1 BOOKED IN SPARTANBURG"
-        d.text((RW // 2, 105), line, font=_fit_font(d, line, RW - 80, 84), fill=t["accent"], anchor="mm")
-        d.text((RW // 2, 200), day_text.upper(), font=_font(50, True), fill=_fg(t), anchor="mm")
+        line = f"{n} BOOKED IN SPARTANBURG"
+        d.text((RW // 2, 140), line, font=_fit_font(d, line, RW - 60, 96), fill=YELLOW, anchor="mm")
+        d.text((RW // 2, 240), day_text.upper(), font=_font(56, True), fill=white, anchor="mm")
     else:
-        d.text((RW // 2, 110), day_text.upper(), font=_font(54, True), fill=_fg(t), anchor="mm")
-        d.text((RW // 2, 190), f"{i} / {n}", font=_font(60, True), fill=t["accent"], anchor="mm")
-    img.paste(card.resize((1000, 1250)), (40, 290))
-    d.rectangle([0, 1580, RW, RH], fill=t["bg"])
-    d.text((RW // 2, 1660), "FULL LIST IN TODAY'S POSTS", font=_font(44, True), fill=_fg(t), anchor="mm")
-    d.text((RW // 2, 1730), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(28), fill=MUTED, anchor="mm")
+        d.text((RW // 2, 130), day_text.upper(), font=_font(60, True), fill=white, anchor="mm")
+        d.text((RW // 2, 230), f"{i} / {n}", font=_font(72, True), fill=YELLOW, anchor="mm")
+    img.paste(card.resize((RW, 1350)), (0, 290))
+    if question:
+        y = 1752
+        d.rounded_rectangle([50, y - 88, RW - 50, y + 88], radius=40, fill=(245, 241, 232))
+        d.text((RW // 2, y - 30), question[0], font=_fit_font(d, question[0], RW - 160, 52), fill=(20, 20, 20), anchor="mm")
+        d.text((RW // 2, y + 32), question[1], font=_fit_font(d, question[1], RW - 160, 52), fill=(200, 30, 40), anchor="mm")
+    else:
+        d.text((RW // 2, 1740), "FULL LIST IN TODAY'S POSTS", font=_font(52, True), fill=white, anchor="mm")
+    d.text((RW // 2, 1880), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(28), fill=MUTED, anchor="mm")
     return img
 
 
 def outro_frame(t: dict) -> Image.Image:
-    img, d = _canvas(t)
+    img = Image.new("RGB", (RW, RH), BLACK)
+    d = ImageDraw.Draw(img)
     _caution_tape(d, 120, 80, "THAT'S TODAY'S LINE-UP")
-    d.text((RW // 2, 560), "SEE EVERYONE", font=_font(96, True), fill=_fg(t), anchor="mm")
-    d.text((RW // 2, 690), "IN TODAY'S POSTS", font=_font(80, True), fill=t["accent"], anchor="mm")
-    d.text((RW // 2, 900), "FOLLOW FOR DAILY BOOKINGS", font=_fit_font(d, "FOLLOW FOR DAILY BOOKINGS", RW - 120, 64), fill=_fg(t), anchor="mm")
-    d.text((RW // 2, 980), "8 AM & 3 PM", font=_font(64, True), fill=_fg(t), anchor="mm")
+    d.text((RW // 2, 560), "SEE EVERYONE", font=_font(96, True), fill=FG, anchor="mm")
+    d.text((RW // 2, 690), "IN TODAY'S POSTS", font=_font(80, True), fill=YELLOW, anchor="mm")
+    d.text((RW // 2, 900), "FOLLOW FOR DAILY BOOKINGS", font=_fit_font(d, "FOLLOW FOR DAILY BOOKINGS", RW - 120, 64), fill=FG, anchor="mm")
+    d.text((RW // 2, 980), "8 AM & 3 PM", font=_font(64, True), fill=FG, anchor="mm")
     d.rectangle([180, 1120, RW - 180, 1230], fill=YELLOW)
     d.text((RW // 2, 1175), "MERCH: LINK IN BIO", font=_font(56, True), fill=(20, 20, 20), anchor="mm")
-    d.text((RW // 2, 1420), "Arrested, not convicted.", font=_font(44, True), fill=_fg(t), anchor="mm")
+    d.text((RW // 2, 1420), "Arrested, not convicted.", font=_font(44, True), fill=FG, anchor="mm")
     d.text((RW // 2, 1480), "All persons are presumed innocent", font=_font(38), fill=MUTED, anchor="mm")
     d.text((RW // 2, 1530), "until proven guilty.", font=_font(38), fill=MUTED, anchor="mm")
     d.text((RW // 2, 1620), "Source: Spartanburg County Sheriff's Office", font=_font(30), fill=MUTED, anchor="mm")
     _caution_tape(d, RH - 260, 70)
-    d.text((RW // 2, RH - 140), "@spartanburg_mugshots", font=_font(44, True), fill=_fg(t), anchor="mm")
+    d.text((RW // 2, RH - 140), "@spartanburg_mugshots", font=_font(44, True), fill=FG, anchor="mm")
     return img
 
 
@@ -255,11 +283,12 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
     day = day or datetime.now()
     day_text = day_text or day.strftime("%A · %b %-d")
     t = cover_theme(day)
+    q = reel_question(day)
     n = len(card_paths)
     per = max(MIN_CARD, min(MAX_CARD, TARGET_CARDS / max(1, n)))
     slides = []
     for i, p in enumerate(card_paths, 1):
-        slides.append((card_frame(t, Image.open(p).convert("RGB"), i, n, day_text, hook=i == 1),
+        slides.append((card_frame(t, Image.open(p).convert("RGB"), i, n, day_text, hook=i == 1, question=q),
                        HOOK if i == 1 else per))
     slides.append((outro_frame(t), OUTRO))
     total, cuts = 0.0, []
