@@ -28,7 +28,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10848.jpg"
+  "card": "cards/26-10848.jpg",
+  "approved": true,
+  "carousel_caption": "Friday afternoon in the Hub City \ud83c\udf7b some folks started the weekend a little too early. 9 booked. Swipe to see who \ud83d\udc49\n\nForward this to someone in the Upstate \ud83d\udcf2"
  },
  {
   "booking_number": "26-10849",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10849.jpg"
+  "card": "cards/26-10849.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10850",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10850.jpg"
+  "card": "cards/26-10850.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10851",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10851.jpg"
+  "card": "cards/26-10851.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10852",
@@ -145,7 +150,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10852.jpg"
+  "card": "cards/26-10852.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10853",
@@ -169,7 +175,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10853.jpg"
+  "card": "cards/26-10853.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10854",
@@ -200,7 +207,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10854.jpg"
+  "card": "cards/26-10854.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10855",
@@ -231,7 +239,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10855.jpg"
+  "card": "cards/26-10855.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10857",
@@ -255,6 +264,7 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10857.jpg"
+  "card": "cards/26-10857.jpg",
+  "approved": true
  }
 ]
