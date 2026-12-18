@@ -22,8 +22,8 @@ RW, RH = 1080, 1920
 FPS = 30
 OUTRO = 1.8
 HOOK = 1.3  # the first card stays up a bit longer under the "N booked" hook banner
-TARGET_CARDS = 8.0  # seconds spent on cards in total (~10 s Reel: higher watch-through)
-MIN_CARD, MAX_CARD = 0.30, 0.7
+TARGET_CARDS = 13.0  # seconds on cards in total (~15 s Reel; slowed down per Joey, Dec 18)
+MIN_CARD, MAX_CARD = 0.55, 1.1
 
 
 def _canvas(t: dict) -> tuple[Image.Image, ImageDraw.ImageDraw]:
