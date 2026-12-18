@@ -30,7 +30,7 @@ jobs:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
       IG_LOCATION_ID: ${{ vars.IG_LOCATION_ID }}
-      REEL_TRIAL: ${{ vars.REEL_TRIAL || 'am' }}
+      REEL_TRIAL: ${{ vars.REEL_TRIAL || 'off' }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
       REEL_AUDIO: ${{ vars.REEL_AUDIO || 'silent' }}

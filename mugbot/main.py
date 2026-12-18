@@ -275,9 +275,9 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
         time.sleep(30)
     video_url = _image_url({"card": rel, "photo_url": ""})
     full = reel_caption_full(caption)
-    # REEL_TRIAL: "am" (default) = the morning Reel is a Trial Reel shown to non-followers,
+    # REEL_TRIAL: "off" (default, per Joey Dec 18) = regular Reels; "am" = the morning Reel is a Trial Reel shown to non-followers,
     # "all" = every Reel, "off" = none. The afternoon Reel stays a normal Reel for followers.
-    trial_mode = env("REEL_TRIAL", "am").lower()
+    trial_mode = env("REEL_TRIAL", "off").lower()
     trial = trial_mode == "all" or (trial_mode == "am" and today.hour < 12)
     media_id = ig.post_reel(video_url, full, trial=trial)
     log(f"posted reel {media_id}")
