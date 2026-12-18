@@ -391,8 +391,9 @@ def main(argv=None):
         from .facebook import retag_recent
         retag_recent()
     elif cmd == "fb-reels":
-        from .facebook import reels_report
+        from .facebook import reels_report, posts_report
         reels_report()
+        posts_report()
     elif cmd == "fb-place-search":
         from .facebook import place_search
         place_search(env("PLACE_QUERY", "Spartanburg County, South Carolina"))

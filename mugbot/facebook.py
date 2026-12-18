@@ -224,3 +224,38 @@ def place_search(q: str):
                 print(path, json.dumps(d), flush=True)
         except FacebookError as e:
             print(f"{path}: n/a: {e}", flush=True)
+
+
+def posts_report(limit: int = 12):
+    """Print recent Page feed posts with visibility and reach (no posting)."""
+    fb = FacebookPage.from_env()
+    if fb is None:
+        raise SystemExit("FB_PAGE_TOKEN secret is not set")
+    tok, pid = fb.token, fb.page_id
+    try:
+        data = _check(requests.get(f"{API}/{pid}/posts", params={
+            "fields": "id,created_time,is_published,is_hidden,privacy,permalink_url,status_type",
+            "limit": limit, "access_token": tok}, timeout=30)).get("data", [])
+    except FacebookError as e:
+        print("posts: n/a:", e)
+        return
+    print(f"--- posts: {len(data)} ---")
+    for p in data:
+        line = {k: p.get(k) for k in ("id", "created_time", "is_published", "is_hidden", "status_type")}
+        line["privacy"] = (p.get("privacy") or {}).get("value")
+        try:
+            ins = _check(requests.get(f"{API}/{p['id']}/insights", params={
+                "metric": "post_impressions,post_impressions_unique,post_impressions_organic_unique",
+                "access_token": tok}, timeout=30)).get("data", [])
+            line["insights"] = {m["name"]: (m.get("values") or [{}])[0].get("value") for m in ins}
+        except FacebookError as e:
+            line["insights"] = f"n/a: {e}"
+        print(json.dumps(line))
+    try:
+        ins = _check(requests.get(f"{API}/{pid}/insights", params={
+            "metric": "page_impressions_unique,page_post_engagements,page_views_total",
+            "period": "day", "access_token": tok}, timeout=30)).get("data", [])
+        for m in ins:
+            print("page", m["name"], [v.get("value") for v in m.get("values", [])])
+    except FacebookError as e:
+        print("page insights n/a:", e)
