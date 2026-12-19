@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10872.jpg"
+  "card": "cards/26-10872.jpg",
+  "approved": true,
+  "carousel_caption": "Saturday afternoon in the Hub City \ud83c\udfc8 a quiet one so far. 4 booked. Swipe to see who \ud83d\udc49\n\nPass this along to your Upstate crew \ud83d\udcf2"
  },
  {
   "booking_number": "26-10874",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10874.jpg"
+  "card": "cards/26-10874.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10875",
@@ -69,7 +72,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10875.jpg"
+  "card": "cards/26-10875.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10876",
@@ -93,6 +97,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10876.jpg"
+  "card": "cards/26-10876.jpg",
+  "approved": true
  }
 ]
