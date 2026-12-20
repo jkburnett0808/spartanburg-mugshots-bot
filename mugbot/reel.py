@@ -294,41 +294,149 @@ def _ffmpeg() -> str:
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
+# Four Reel formats with different intros, layouts, motion and pacing. They rotate by post,
+# so two Reels in a row never look alike (Joey, Dec 20: "The reels are exactly the same").
+REEL_FORMATS = ["slideshow", "lineup", "slide", "duo"]
+
+
+def reel_format(day: datetime) -> str:
+    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    return REEL_FORMATS[(k * 3) % len(REEL_FORMATS)]
+
+
+def _ease(f: float) -> float:
+    return 1 - (1 - f) ** 3
+
+
+def _zoom(card: Image.Image, z: float) -> Image.Image:
+    w, h = card.size
+    cw, ch = w / z, h / z
+    x, y = (w - cw) / 2, (h - ch) * 0.35
+    return card.resize((RW, 1350), box=(x, y, x + cw, y + ch))
+
+
+def _count_intro(t: dict, n: int, day_text: str) -> Image.Image:
+    bg, accent, text = reel_colors(t)
+    img = Image.new("RGB", (RW, RH), bg)
+    d = ImageDraw.Draw(img)
+    _caution_tape(d, 260, 80, "SPARTANBURG COUNTY")
+    d.text((RW // 2, 800), str(n), font=_font(420, True), fill=accent, anchor="mm")
+    d.text((RW // 2, 1100), "BOOKED IN SPARTANBURG", font=_fit_font(d, "BOOKED IN SPARTANBURG", RW - 100, 92), fill=text, anchor="mm")
+    d.text((RW // 2, 1210), day_text.upper(), font=_font(60, True), fill=accent, anchor="mm")
+    d.text((RW // 2, 1400), "WATCH TO THE END ↓", font=_font(56, True), fill=text, anchor="mm")
+    _caution_tape(d, RH - 300, 70)
+    return img
+
+
+def _lineup_intro(t: dict, cover: Image.Image, n: int, day_text: str, q) -> Image.Image:
+    bg, accent, text = reel_colors(t)
+    img = Image.new("RGB", (RW, RH), bg)
+    d = ImageDraw.Draw(img)
+    d.text((RW // 2, 130), "TODAY'S LINE-UP", font=_font(96, True), fill=accent, anchor="mm")
+    d.text((RW // 2, 230), day_text.upper(), font=_font(56, True), fill=text, anchor="mm")
+    img.paste(cover.resize((RW, 1350)), (0, 290))
+    d.text((RW // 2, 1758), f"{n} FACES · KEEP WATCHING", font=_font(64, True), fill=accent, anchor="mm")
+    return img
+
+
+def _duo_frame(t: dict, a: Image.Image, b: Image.Image | None, i: int, n: int, day_text: str) -> Image.Image:
+    bg, accent, text = reel_colors(t)
+    img = Image.new("RGB", (RW, RH), bg)
+    d = ImageDraw.Draw(img)
+    label = f"{i}-{i + 1} / {n}" if b else f"{i} / {n}"
+    d.text((RW // 2, 60), f"{day_text.upper()}  ·  {label}", font=_font(48, True), fill=accent, anchor="mm")
+    w, h = 676, 845
+    x = (RW - w) // 2
+    d.rectangle([x - 6, 104, x + w + 6, 104 + h + 12], fill=accent)
+    img.paste(a.resize((w, h)), (x, 110))
+    if b:
+        d.rectangle([x - 6, 960, x + w + 6, 960 + h + 12], fill=accent)
+        img.paste(b.resize((w, h)), (x, 966))
+    d.text((RW // 2, 1880), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(28), fill=MUTED, anchor="mm")
+    return img
+
+
+def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, day_text: str, q) -> list:
+    """A list of (duration, frame) where frame is an Image or a function of progress 0..1."""
+    n = len(cards)
+    segs = []
+    if fmt == "lineup":  # the cover's line-up of faces first, then each card with a slow push-in
+        from .render import render_cover
+        cover = Image.open(io.BytesIO(render_cover(day_text, n, "@spartanburg_mugshots", 1, 1, day=day,
+                                                   cards=card_paths))).convert("RGB")
+        segs.append((1.6, _lineup_intro(t, cover, n, day_text, q)))
+        per = max(0.7, min(1.2, 12.0 / max(1, n)))
+        for i, c in enumerate(cards, 1):
+            segs.append((per, lambda f, c=c, i=i: card_frame(t, _zoom(c, 1 + 0.10 * f), i, n, day_text, question=q)))
+    elif fmt == "slide":  # each card slides in from the right; numbered as a countdown
+        per = max(0.6, min(1.1, 12.5 / max(1, n)))
+        prev = None
+        for i, c in enumerate(cards, 1):
+            fr = card_frame(t, c, n - i + 1, n, day_text, hook=i == 1, question=q)
+            if prev is not None:
+                def slide(f, a=prev, b=fr):
+                    x = int(RW * (1 - _ease(f)))
+                    out = a.copy()
+                    out.paste(b.crop((0, 0, RW - x, RH)), (x, 0))
+                    return out
+                segs.append((0.25, slide))
+            segs.append((HOOK if i == 1 else per, fr))
+            prev = fr
+    elif fmt == "duo":  # big count intro, then two people per screen
+        segs.append((1.2, _count_intro(t, n, day_text)))
+        pairs = [(cards[k], cards[k + 1] if k + 1 < n else None) for k in range(0, n, 2)]
+        per = max(1.0, min(1.8, 12.0 / max(1, len(pairs))))
+        for k, (a, b) in enumerate(pairs):
+            segs.append((per, _duo_frame(t, a, b, 2 * k + 1, n, day_text)))
+    else:  # slideshow: hook on the first card, quick flips
+        per = max(MIN_CARD, min(MAX_CARD, TARGET_CARDS / max(1, n)))
+        for i, c in enumerate(cards, 1):
+            segs.append((HOOK if i == 1 else per, card_frame(t, c, i, n, day_text, hook=i == 1, question=q)))
+    segs.append((OUTRO, outro_frame(t)))
+    return segs
+
+
 def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
-                day_text: str | None = None, audio: str | None = None) -> Path:
+                day_text: str | None = None, audio: str | None = None, fmt: str | None = None) -> Path:
     import os
     audio = audio or os.environ.get("REEL_AUDIO") or "beat"
     day = day or datetime.now()
     day_text = day_text or day.strftime("%A · %b %-d")
     t = cover_theme(day)
     q = reel_question(day)
-    n = len(card_paths)
-    per = max(MIN_CARD, min(MAX_CARD, TARGET_CARDS / max(1, n)))
-    slides = []
-    for i, p in enumerate(card_paths, 1):
-        slides.append((card_frame(t, Image.open(p).convert("RGB"), i, n, day_text, hook=i == 1, question=q),
-                       HOOK if i == 1 else per))
-    slides.append((outro_frame(t), OUTRO))
+    fmt = fmt or reel_format(day)
+    cards = [Image.open(p).convert("RGB") for p in card_paths]
+    segs = _segments(fmt, t, cards, list(card_paths), day, day_text, q)
     total, cuts = 0.0, []
-    for _, dur in slides:
+    for dur, _ in segs:
         cuts.append(total)
         total += dur
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        lines = []
-        for k, (img, dur) in enumerate(slides):
-            f = tmp / f"s{k:03d}.png"
-            img.save(f)
-            lines += [f"file '{f}'", f"duration {dur:.3f}"]
-        lines.append(f"file '{tmp / f's{len(slides) - 1:03d}.png'}'")
-        (tmp / "list.txt").write_text("\n".join(lines))
         fn = AUDIO_STYLES.get(audio)
         (tmp / "beat.wav").write_bytes(fn(total) if fn else _beat(cuts, total))
-        out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([
-            _ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
-            "-i", str(tmp / "beat.wav"), "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264",
-            "-profile:v", "high", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
-            "-ar", "44100", "-movflags", "+faststart", "-t", f"{total:.2f}", str(out),
-        ], check=True)
+        proc = subprocess.Popen([
+            _ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", f"{RW}x{RH}", "-r", str(FPS), "-i", "-", "-i", str(tmp / "beat.wav"),
+            "-vf", "format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium",
+            "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
+            "-t", f"{total:.2f}", str(out),
+        ], stdin=subprocess.PIPE)
+        done = 0  # frames written; keeps cumulative timing exact
+        for (dur, frame), start in zip(segs, cuts):
+            end = round((start + dur) * FPS)
+            count = end - done
+            if callable(frame):
+                for k in range(count):
+                    proc.stdin.write(frame(k / max(1, count - 1)).tobytes())
+            else:
+                raw = frame.tobytes()
+                for _ in range(count):
+                    proc.stdin.write(raw)
+            done = end
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise RuntimeError("ffmpeg failed to encode the Reel")
     return out
