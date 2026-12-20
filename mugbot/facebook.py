@@ -191,6 +191,30 @@ def reels_report(limit: int = 15):
         print("page:", json.dumps(page))
     except FacebookError as e:
         print("page info n/a:", e)
+    try:  # recent feed posts (the carousel copies): visibility and how many people saw them
+        posts = _check(get(f"{pid}/posts", fields="id,created_time,is_published,privacy,status_type,permalink_url",
+                           limit=limit)).get("data", [])
+        print(f"--- posts: {len(posts)} ---")
+        for p in posts:
+            ins = {}
+            for m in ("post_impressions_unique", "post_impressions_fan_unique", "post_impressions_organic_unique",
+                      "post_media_view", "post_total_media_view_unique", "post_clicks"):
+                try:
+                    row = (_check(get(f"{p['id']}/insights", metric=m)).get("data") or [{}])[0]
+                    ins[m] = (row.get("values") or [{}])[0].get("value")
+                except FacebookError as e:
+                    ins[m] = f"n/a: {str(e)[:80]}"
+            print(json.dumps({**{k: p.get(k) for k in ("id", "created_time", "is_published", "status_type")},
+                              "privacy": (p.get("privacy") or {}).get("value"), "insights": ins}))
+    except FacebookError as e:
+        print("posts: n/a:", e)
+    for m in ("page_impressions_unique", "page_posts_impressions_unique", "page_media_view", "page_total_media_view_unique",
+              "page_follows", "page_daily_follows_unique"):
+        try:
+            rows = (_check(get(f"{pid}/insights", metric=m, period="day")).get("data") or [{}])[0].get("values", [])
+            print("page", m, [(r.get("end_time", "")[:10], r.get("value")) for r in rows[-7:]])
+        except FacebookError as e:
+            print("page", m, "n/a:", str(e)[:120])
     fields = "id,created_time,status,published,permalink_url,length,views,post_id"
     for edge in ("video_reels", "videos"):
         try:
