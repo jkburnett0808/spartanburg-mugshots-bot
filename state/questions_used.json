@@ -1,172 +1,182 @@
 [
- {
-  "date": "2026-12-12",
-  "slot": "am-carousel",
-  "q": "Cash bail: keep it or scrap it?"
- },
- {
-  "date": "2026-12-12",
-  "slot": "am-reel",
-  "q": "Should a first DUI mean jail time?"
- },
- {
-  "date": "2026-12-12",
-  "slot": "pm-carousel",
-  "q": "Should mugshots be public record at all?"
- },
- {
-  "date": "2026-12-12",
-  "slot": "pm-reel",
-  "q": "Is probation too soft for repeat offenders?"
- },
- {
-  "date": "2026-12-13",
-  "slot": "am-carousel",
-  "q": "Three strikes laws: fair or too harsh?"
- },
- {
-  "date": "2026-12-13",
-  "slot": "am-reel",
-  "q": "Should shoplifting under $500 be a felony?"
- },
- {
-  "date": "2026-12-13",
-  "slot": "pm-carousel",
-  "q": "Should police be allowed to run DUI checkpoints?"
- },
- {
-  "date": "2026-12-13",
-  "slot": "pm-reel",
-  "q": "Should first-time drug possession mean rehab instead of jail?"
- },
- {
-  "date": "2026-12-14",
-  "slot": "am-carousel",
-  "q": "Should repeat DUI offenders lose their license for life?"
- },
- {
-  "date": "2026-12-14",
-  "slot": "am-reel",
-  "q": "Should mugshots come down once charges are dropped?"
- },
- {
-  "date": "2026-12-14",
-  "slot": "pm-carousel",
-  "q": "Should community service replace jail for nonviolent offenses?"
- },
- {
-  "date": "2026-12-14",
-  "slot": "pm-reel",
-  "q": "Should probation violations for missed meetings mean jail time?"
- },
- {
-  "date": "2026-12-15",
-  "slot": "am-carousel",
-  "q": "Should first-time offenders get their records wiped after 5 clean years?"
- },
- {
-  "date": "2026-12-15",
-  "slot": "am-carousel-2",
-  "q": "Should victims get a say in sentencing?"
- },
- {
-  "date": "2026-12-15",
-  "slot": "am-reel",
-  "q": "Should jails charge inmates rent for their stay?"
- },
- {
-  "date": "2026-12-15",
-  "slot": "pm-carousel",
-  "q": "Plea deals: smart justice or a free pass?"
- },
- {
-  "date": "2026-12-15",
-  "slot": "pm-reel",
-  "q": "Should teenagers ever be tried as adults?"
- },
- {
-  "date": "2026-12-16",
-  "slot": "am-carousel",
-  "q": "Should every police officer have to wear a body camera?"
- },
- {
-  "date": "2026-12-16",
-  "slot": "am-reel",
-  "q": "Should inmates be able to earn early release by working?"
- },
- {
-  "date": "2026-12-16",
-  "slot": "pm-carousel",
-  "q": "Should nonviolent offenders be allowed to serve jail time on weekends only?"
- },
- {
-  "date": "2026-12-16",
-  "slot": "pm-reel",
-  "q": "Should jail inmates get free college classes?"
- },
- {
-  "date": "2026-12-17",
-  "slot": "am-carousel",
-  "q": "Should cities be allowed to put cameras at every intersection?"
- },
- {
-  "date": "2026-12-17",
-  "slot": "am-carousel-2",
-  "q": "Should speeding tickets be based on how much you earn?"
- },
- {
-  "date": "2026-12-17",
-  "slot": "am-reel",
-  "q": "Should a jury verdict have to be unanimous to convict?"
- },
- {
-  "date": "2026-12-17",
-  "slot": "pm-carousel",
-  "q": "Should parents be held responsible when their kids break the law?"
- },
- {
-  "date": "2026-12-17",
-  "slot": "pm-reel",
-  "q": "Should prisons focus more on punishment or rehabilitation?"
- },
- {
-  "date": "2026-12-18",
-  "slot": "am-carousel",
-  "q": "Send this to your group chat \ud83d\udcf2"
- },
- {
-  "date": "2026-12-18",
-  "slot": "am-reel",
-  "q": "Share with your Spartanburg people \ud83d\udcf2"
- },
- {
-  "date": "2026-12-18",
-  "slot": "pm-carousel",
-  "q": "Forward this to someone in the Upstate \ud83d\udcf2"
- },
- {
-  "date": "2026-12-18",
-  "slot": "pm-reel",
-  "q": "Pass it along to your Hub City crew \ud83d\udcf2"
- },
- {
-  "date": "2026-12-19",
-  "slot": "am-carousel",
-  "q": "Send this to the group chat before brunch \ud83d\udcf2"
- },
- {
-  "date": "2026-12-19",
-  "slot": "am-reel",
-  "q": "Share with someone who lives in Spartanburg \ud83d\udcf2"
- },
- {
-  "date": "2026-12-19",
-  "slot": "pm-carousel",
-  "q": "Pass this along to your Upstate crew \ud83d\udcf2"
- },
- {
-  "date": "2026-12-19",
-  "slot": "pm-reel",
-  "q": "Send it to whoever's watching the game with you \ud83d\udcf2"
- }
+  {
+    "date": "2026-12-12",
+    "slot": "am-carousel",
+    "q": "Cash bail: keep it or scrap it?"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "am-reel",
+    "q": "Should a first DUI mean jail time?"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "pm-carousel",
+    "q": "Should mugshots be public record at all?"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "pm-reel",
+    "q": "Is probation too soft for repeat offenders?"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "am-carousel",
+    "q": "Three strikes laws: fair or too harsh?"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "am-reel",
+    "q": "Should shoplifting under $500 be a felony?"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "pm-carousel",
+    "q": "Should police be allowed to run DUI checkpoints?"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "pm-reel",
+    "q": "Should first-time drug possession mean rehab instead of jail?"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "am-carousel",
+    "q": "Should repeat DUI offenders lose their license for life?"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "am-reel",
+    "q": "Should mugshots come down once charges are dropped?"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "pm-carousel",
+    "q": "Should community service replace jail for nonviolent offenses?"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "pm-reel",
+    "q": "Should probation violations for missed meetings mean jail time?"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "am-carousel",
+    "q": "Should first-time offenders get their records wiped after 5 clean years?"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "am-carousel-2",
+    "q": "Should victims get a say in sentencing?"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "am-reel",
+    "q": "Should jails charge inmates rent for their stay?"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "pm-carousel",
+    "q": "Plea deals: smart justice or a free pass?"
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "pm-reel",
+    "q": "Should teenagers ever be tried as adults?"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "am-carousel",
+    "q": "Should every police officer have to wear a body camera?"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "am-reel",
+    "q": "Should inmates be able to earn early release by working?"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "pm-carousel",
+    "q": "Should nonviolent offenders be allowed to serve jail time on weekends only?"
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "pm-reel",
+    "q": "Should jail inmates get free college classes?"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "am-carousel",
+    "q": "Should cities be allowed to put cameras at every intersection?"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "am-carousel-2",
+    "q": "Should speeding tickets be based on how much you earn?"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "am-reel",
+    "q": "Should a jury verdict have to be unanimous to convict?"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "pm-carousel",
+    "q": "Should parents be held responsible when their kids break the law?"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "pm-reel",
+    "q": "Should prisons focus more on punishment or rehabilitation?"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "am-carousel",
+    "q": "Send this to your group chat 📲"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "am-reel",
+    "q": "Share with your Spartanburg people 📲"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "pm-carousel",
+    "q": "Forward this to someone in the Upstate 📲"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "pm-reel",
+    "q": "Pass it along to your Hub City crew 📲"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "am-carousel",
+    "q": "Send this to the group chat before brunch 📲"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "am-reel",
+    "q": "Share with someone who lives in Spartanburg 📲"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "pm-carousel",
+    "q": "Pass this along to your Upstate crew 📲"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "pm-reel",
+    "q": "Send it to whoever's watching the game with you 📲"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "am-carousel",
+    "q": "Drop this in your local Spartanburg group 📲"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "am-reel",
+    "q": "Share it with your Upstate neighbors 📲"
+  }
 ]
