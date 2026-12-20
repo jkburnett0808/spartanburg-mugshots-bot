@@ -211,7 +211,9 @@ def publish():
                 caption = with_carousel_extras(batch[0].get("carousel_caption"), bookings, part) \
                     or build_carousel_caption(bookings, hashtags)
                 media_id = ig.post_carousel(urls, caption)
-                crosspost("photos", urls, caption, log)
+                from .facebook import fb_short, fb_tags
+                fb_text = batch[0].get("carousel_caption") or f"{len(bookings)} booked in Spartanburg County. Swipe to see who 👉"
+                crosspost("photos", urls, fb_short(fb_text, fb_tags(part, day=datetime.now(TZ))), log)
             else:
                 batch = remaining[:1]
                 b = _booking(batch[0])
@@ -281,7 +283,8 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     trial = trial_mode == "all" or (trial_mode == "am" and today.hour < 12)
     media_id = ig.post_reel(video_url, full, trial=trial)
     log(f"posted reel {media_id}")
-    crosspost("reel", [video_url], full, log)
+    from .facebook import fb_short, fb_tags
+    crosspost("reel", [video_url], fb_short(caption, fb_tags(reel=True, day=datetime.now(TZ))), log)
     return media_id
 
 
@@ -363,7 +366,8 @@ def special_post():
     url = _image_url({"card": req["image"], "photo_url": ""})
     media_id = ig.post_image(url, req["caption"])
     log(f"posted special {media_id}")
-    crosspost("photos", [url], req["caption"], log)
+    from .facebook import fb_short, fb_tags
+    crosspost("photos", [url], fb_short(req["caption"], fb_tags(day=datetime.now(TZ))), log)
     req_path.unlink()
 
 

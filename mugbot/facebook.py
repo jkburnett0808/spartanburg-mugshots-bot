@@ -98,13 +98,32 @@ def fb_caption(caption: str) -> str:
     return "\n".join(lines)
 
 
+def fb_tags(part: int = 1, reel: bool = False, day=None) -> str:
+    """3-5 specific local hashtags for Facebook (Joey, Dec 20, from Meta's Creator assistant tip):
+    #Spartanburg #UpstateSC plus that post's own Spartanburg tag and town tag, so they still vary."""
+    from .caption import hashtag_set
+    tags = ["#Spartanburg", "#UpstateSC"]
+    own = hashtag_set(part, reel, day).split()
+    for t in (own[0], own[2], own[1]):
+        if t.lower() not in {x.lower() for x in tags} and len(tags) < 4:
+            tags.append(t)
+    return " ".join(tags)
+
+
+def fb_short(caption: str, tags: str) -> str:
+    """Short Facebook caption: the approved line(s) without hashtags, the disclaimer, 3-5 hashtags."""
+    import re
+    body = "\n".join(l for l in (caption or "").strip().split("\n") if not l.lstrip().startswith("#"))
+    body = re.sub(r"\s*#\w+", "", body).strip()
+    return f"{body}\n\nArrested, not convicted. Presumed innocent.\n\n{tags}"
+
+
 def crosspost(kind: str, urls: list[str], caption: str, log=print) -> str | None:
     """kind = 'photos' or 'reel'. Returns the Facebook id, or None if skipped/failed."""
     try:
         page = FacebookPage.from_env()
         if page is None:
             return None
-        caption = fb_caption(caption)
         fid = page.post_photos(urls, caption) if kind == "photos" else page.post_reel(urls[0], caption)
         log(f"facebook: posted {kind} {fid}")
         return fid
