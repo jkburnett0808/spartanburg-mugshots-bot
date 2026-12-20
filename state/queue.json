@@ -153,5 +153,108 @@
    }
   ],
   "card": "cards/26-10897.jpg"
+ },
+ {
+  "booking_number": "26-10891",
+  "name": "Caleb Andrew Prince",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10891.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/33/226733/26122013133400.jpeg",
+  "inmate_number": "226733",
+  "dob": "12/28/95",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "215",
+  "arrested": "12/20/2026 04:38",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "56-05-2930(A) 3355",
+    "offense": "DUI =>.16 1ST OFF",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571107850",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10891.jpg"
+ },
+ {
+  "booking_number": "26-10898",
+  "name": "Oscar Isidoro Tome",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10898.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/15/572115/26122011021000.jpeg",
+  "inmate_number": "572115",
+  "dob": "03/23/94",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "160",
+  "arrested": "12/20/2026 10:56",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0020 0093",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 2ND OFFENSE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182797",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-2320 2571",
+    "offense": "FAIL TO YIELD - LEFT TURN",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182796",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10898.jpg"
+ },
+ {
+  "booking_number": "26-10899",
+  "name": "Mikael Fernandez",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10899.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/77/421577/26122013370300.jpeg",
+  "inmate_number": "421577",
+  "dob": "12/29/04",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "145",
+  "arrested": "12/20/2026 11:15",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182768",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10899.jpg"
+ },
+ {
+  "booking_number": "26-10901",
+  "name": "Kristina Lynn Reese",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10901.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/56/279256/24052311142100.jpeg",
+  "inmate_number": "279256",
+  "dob": "03/02/91",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "135",
+  "arrested": "12/20/2026 13:22",
+  "released": "In custody",
+  "agency": "Greer Police Department",
+  "charges": [
+   {
+    "statute": "16-11-0600",
+    "offense": "Trespass After Notice",
+    "court": "GREER MUNICIPAL COURT",
+    "warrant": "20261131106701",
+    "bond": "257.50"
+   }
+  ],
+  "card": "cards/26-10901.jpg"
  }
 ]
