@@ -258,6 +258,18 @@ def reel_caption_full(caption: str) -> str:
     return cap_hashtags(text)[:2200]
 
 
+def _git_push(tries: int = 5) -> None:
+    """Push, pulling first; another run may have pushed in between (Dec 20: a push race
+    failed a run and sent Joey a GitHub failure email)."""
+    import subprocess
+    for k in range(tries):
+        if subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT).returncode == 0 and \
+                subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+            return
+        time.sleep(5 * (k + 1))
+    raise RuntimeError("git push failed after retries")
+
+
 def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     """Render the daily reel from today's cards, push it, and post it as a Reel."""
     import subprocess
@@ -272,8 +284,7 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", rel], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", "Daily reel"], cwd=ROOT, check=True)
-        subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "-q"], cwd=ROOT, check=True)
+        _git_push()
         time.sleep(30)
     video_url = _image_url({"card": rel, "photo_url": ""})
     full = reel_caption_full(caption)
@@ -319,7 +330,7 @@ def make_covers(items: list[dict], per_post: int) -> list[str]:
     if env("GITHUB_ACTIONS") == "true":
         subprocess.run(["git", "add", *paths], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", "Carousel covers"], cwd=ROOT, check=True)
-        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        _git_push()
         time.sleep(30)  # let raw.githubusercontent.com pick them up
     return paths
 

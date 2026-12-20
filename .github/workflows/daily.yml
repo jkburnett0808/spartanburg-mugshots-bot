@@ -1,11 +1,8 @@
 name: Daily mugshot posts
 
 on:
-  schedule:
-    # 11:00 UTC = 6:00 AM EST: fetch + render only (done well before the 7:30 approval).
-    # Claude then drafts captions at 7:30, asks Joey to approve, and starts
-    # the "publish" step at 8:00 for approved posts.
-    - cron: "0 11 * * *"
+  # No cron: Claude starts "prepare" at 7:27 AM and 2:27 PM itself. The old 6 AM schedule
+  # duplicated that and, when the sheriff site timed out, emailed Joey failure notices.
   workflow_dispatch:
     inputs:
       step:
@@ -86,7 +83,7 @@ jobs:
         run: |
           python -m mugbot.main prepare
           git add cards state
-          git commit -m "Queue bookings $(date -u +%F)" && git push || echo "nothing new"
+          git commit -m "Queue bookings $(date -u +%F)" && (for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((k*5)); done) || echo "nothing new"
 
       - name: Give the image CDN a moment
         if: github.event.inputs.step == 'run'
@@ -110,4 +107,4 @@ jobs:
         if: always() && github.event.inputs.step != 'mark-existing'
         run: |
           git add -A cards state
-          git commit -m "Posted bookings $(date -u +%F)" && git push || echo "no state change"
+          git commit -m "Posted bookings $(date -u +%F)" && (for k in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((k*5)); done) || echo "no state change"

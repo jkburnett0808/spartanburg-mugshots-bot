@@ -47,7 +47,7 @@ class Booking:
         return asdict(self)
 
 
-def _get(session: requests.Session, url: str, retries: int = 3) -> requests.Response:
+def _get(session: requests.Session, url: str, retries: int = 5) -> requests.Response:
     last = None
     for attempt in range(retries):
         try:
@@ -56,7 +56,7 @@ def _get(session: requests.Session, url: str, retries: int = 3) -> requests.Resp
             return r
         except requests.RequestException as e:  # pragma: no cover - network
             last = e
-            time.sleep(2 * (attempt + 1))
+            time.sleep(10 * (attempt + 1))
     raise last  # type: ignore[misc]
 
 
