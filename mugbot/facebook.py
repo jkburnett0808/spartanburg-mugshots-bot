@@ -125,6 +125,20 @@ def check():
         print("permissions:", [p["permission"] for p in perms.get("data", []) if p.get("status") == "granted"])
     except FacebookError as e:
         print("permissions check n/a for page tokens:", e)
+    def g(path, **params):
+        params["access_token"] = tok
+        try:
+            return _check(requests.get(f"{API}/{path}", params=params, timeout=30))
+        except FacebookError as e:
+            return {"error": str(e)[:150]}
+    print("page visibility:", json.dumps(g(me["id"], fields="name,is_published,is_unclaimed,restrictions,"
+                                           "is_permanently_closed,link,username,category,verification_status")))
+    for p in (g(f"{me['id']}/posts", fields="id", limit=4).get("data") or []):
+        print("post:", json.dumps(g(p["id"], fields="id,created_time,is_published,is_hidden,is_expired,"
+                                    "timeline_visibility,privacy,feed_targeting,targeting,permalink_url,"
+                                    "status_type,is_eligible_for_promotion,promotion_status")))
+    print("public check (app-less):", requests.get(f"https://www.facebook.com/{me['id']}",
+          headers={"User-Agent": "Mozilla/5.0"}, timeout=30, allow_redirects=True).status_code)
     try:
         info = _check(requests.get(f"{API}/debug_token", params={"input_token": tok, "access_token": tok}, timeout=30)).get("data", {})
         print("type:", info.get("type"), "| expires_at:", info.get("expires_at"), "| scopes:", info.get("scopes"))
