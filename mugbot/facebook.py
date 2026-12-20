@@ -279,7 +279,7 @@ def posts_report(limit: int = 12):
         return
     print(f"--- posts: {len(data)} ---")
     for p in data:
-        line = {k: p.get(k) for k in ("id", "created_time", "is_published", "is_hidden", "status_type")}
+        line = {k: p.get(k) for k in ("id", "created_time", "is_published", "is_hidden", "status_type", "permalink_url")}
         line["privacy"] = (p.get("privacy") or {}).get("value")
         try:
             ins = _check(requests.get(f"{API}/{p['id']}/insights", params={
