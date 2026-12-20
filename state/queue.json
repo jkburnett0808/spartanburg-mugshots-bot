@@ -1,1 +1,411 @@
-[]
+[
+ {
+  "booking_number": "26-10877",
+  "name": "Kelsey Rae Horton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10877.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/50/413050/26121915101300.jpeg",
+  "inmate_number": "413050",
+  "dob": "09/01/03",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "180",
+  "arrested": "12/19/2026 15:16",
+  "released": "12/19/2026 21:33",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "SPMU BW",
+    "offense": "SPTBG MUN CT B/W",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "BW20242570308478",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10877.jpg"
+ },
+ {
+  "booking_number": "26-10878",
+  "name": "Jenny Lynn Rollins",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10878.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/32/449532/26121915241200.jpeg",
+  "inmate_number": "449532",
+  "dob": "05/30/79",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "100",
+  "arrested": "12/19/2026 15:35",
+  "released": "12/19/2026 21:21",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203890",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10878.jpg"
+ },
+ {
+  "booking_number": "26-10879",
+  "name": "Jose Francisco Hernandez-regalado",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10879.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/61/562861/26121915313300.jpeg",
+  "inmate_number": "562861",
+  "dob": "11/08/92",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "160",
+  "arrested": "12/19/2026 15:55",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020 0093",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 2ND OFFENSE",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "2026A4221000902",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-1210 2461",
+    "offense": "HIT & RUN MINOR PER INJURY",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4221000901",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10879.jpg"
+ },
+ {
+  "booking_number": "26-10880",
+  "name": "Levi Jamison Marshall",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10880.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/02/572102/26121921590800.jpeg",
+  "inmate_number": "572102",
+  "dob": "07/10/07",
+  "race_gender": "White / Male",
+  "height": "6'01\"",
+  "weight": "190",
+  "arrested": "12/19/2026 20:48",
+  "released": "12/20/2026 04:49",
+  "agency": "Lyman Police Department",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "LYMAN MUNICIPAL COURT",
+    "warrant": "20261640029046",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-19-2440 1257",
+    "offense": "PUR/POSS BEER/WINE BY MINOR",
+    "court": "LYMAN MUNICIPAL COURT",
+    "warrant": "20261640029047",
+    "bond": "0.00"
+   },
+   {
+    "statute": "61-04-0110 0660",
+    "offense": "OPEN CONT BEER/WINE IN VEHICLE",
+    "court": "LYMAN MUNICIPAL COURT",
+    "warrant": "20261640029048",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10880.jpg"
+ },
+ {
+  "booking_number": "26-10881",
+  "name": "Sherrie Ann Gagliardi",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10881.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/30/565330/26121921495500.jpeg",
+  "inmate_number": "565330",
+  "dob": "06/02/64",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "140",
+  "arrested": "12/19/2026 21:45",
+  "released": "12/20/2026 04:55",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-11-0620 1167",
+    "offense": "TRESPASS AFTER WARNING",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262571107848",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10881.jpg"
+ },
+ {
+  "booking_number": "26-10882",
+  "name": "Ricky Lashone Williams",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10882.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/29/523129/26121923354500.jpeg",
+  "inmate_number": "523129",
+  "dob": "07/15/80",
+  "race_gender": "Black / Male",
+  "height": "6'00\"",
+  "weight": "235",
+  "arrested": "12/19/2026 23:05",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "61-06-4020 0607",
+    "offense": "OPEN CONT LIQUOR IN VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111275",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111274",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10882.jpg"
+ },
+ {
+  "booking_number": "26-10883",
+  "name": "Pamela Sue Metz",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10883.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/572106/26122001405000.jpeg",
+  "inmate_number": "572106",
+  "dob": "11/10/62",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "105",
+  "arrested": "12/20/2026 01:26",
+  "released": "12/20/2026 04:55",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "WELLFORD MUNICIPAL COURT",
+    "warrant": "20262920042054",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10883.jpg"
+ },
+ {
+  "booking_number": "26-10884",
+  "name": "Myda Ortiz Tobias",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10884.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/76/280876/26122001510800.jpeg",
+  "inmate_number": "280876",
+  "dob": "08/10/95",
+  "race_gender": "White / Female",
+  "height": "5'05\"",
+  "weight": "150",
+  "arrested": "12/20/2026 01:50",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111271",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10884.jpg"
+ },
+ {
+  "booking_number": "26-10885",
+  "name": "Lucian Christopher Rice",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10885.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/21/513921/26092810074800.jpeg",
+  "inmate_number": "513921",
+  "dob": "12/01/89",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "225",
+  "arrested": "12/20/2026 02:05",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0160 0258",
+    "offense": "CARBREAKING",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203894",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10885.jpg"
+ },
+ {
+  "booking_number": "26-10886",
+  "name": "Avery James Ashmore",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10886.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/78/223178/26122002385300.jpeg",
+  "inmate_number": "223178",
+  "dob": "11/18/95",
+  "race_gender": "White / Male",
+  "height": "' \"",
+  "weight": "0",
+  "arrested": "12/20/2026 02:32",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930(A) 3355",
+    "offense": "DUI =>.16 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182746",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10886.jpg"
+ },
+ {
+  "booking_number": "26-10887",
+  "name": "Jacob Earl Jolly",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10887.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/18/163718/26122002490800.jpeg",
+  "inmate_number": "163718",
+  "dob": "12/15/94",
+  "race_gender": "White / Male",
+  "height": "5'06\"",
+  "weight": "130",
+  "arrested": "12/20/2026 02:37",
+  "released": "In custody",
+  "agency": "Chesnee Police Department",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "CHESNEE MUNICIPAL COURT",
+    "warrant": "20260470005743",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "CHESNEE MUNICIPAL COURT",
+    "warrant": "20260470005744",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-10-0520 2560",
+    "offense": "UNINSURED VEHICLE FEE VIOL 1ST",
+    "court": "CHESNEE MUNICIPAL COURT",
+    "warrant": "20260470005745",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-03-1360 2486",
+    "offense": "USE OF TAG ON WRONG VEHICLE",
+    "court": "CHESNEE MUNICIPAL COURT",
+    "warrant": "20260470005746",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10887.jpg"
+ },
+ {
+  "booking_number": "26-10888",
+  "name": "Jordan Trejogarcia",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10888.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/07/572107/26122002502400.jpeg",
+  "inmate_number": "572107",
+  "dob": "04/19/08",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "180",
+  "arrested": "12/20/2026 02:46",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-05-2920 0657",
+    "offense": "RECKLESS DRIVING",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111273",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10888.jpg"
+ },
+ {
+  "booking_number": "26-10889",
+  "name": "Nikema Shanquille Wood",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10889.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/51/499251/26122002544800.jpeg",
+  "inmate_number": "499251",
+  "dob": "11/04/94",
+  "race_gender": "Black / Female",
+  "height": "5'03\"",
+  "weight": "222",
+  "arrested": "12/20/2026 02:52",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460 (A)(1)(B)",
+    "offense": "DUS 2D OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182762",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10889.jpg"
+ },
+ {
+  "booking_number": "26-10890",
+  "name": "Oscar Andres Mazoduque",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10890.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/08/572108/26122005352500.jpeg",
+  "inmate_number": "572108",
+  "dob": "03/07/85",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "160",
+  "arrested": "12/20/2026 03:09",
+  "released": "In custody",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "20262920041493",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10890.jpg"
+ },
+ {
+  "booking_number": "26-10892",
+  "name": "Jjuan Quavion Moore",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10892.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/17/571017/26122005260200.jpeg",
+  "inmate_number": "571017",
+  "dob": "11/09/08",
+  "race_gender": "Black / Male",
+  "height": "6'00\"",
+  "weight": "130",
+  "arrested": "12/20/2026 05:39",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0010 0116",
+    "offense": "MURDER",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203897",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10892.jpg"
+ }
+]
