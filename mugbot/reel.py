@@ -296,12 +296,14 @@ def _ffmpeg() -> str:
 
 # Four Reel formats with different intros, layouts, motion and pacing. They rotate by post,
 # so two Reels in a row never look alike (Joey, Dec 20: "The reels are exactly the same").
-REEL_FORMATS = ["slideshow", "lineup", "slide", "duo"]
+# "duo" (two people per screen) is still in the code but out of the rotation: Joey, Dec 20:
+# "Don't do the duo format again".
+REEL_FORMATS = ["slideshow", "lineup", "slide"]
 
 
 def reel_format(day: datetime) -> str:
     k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
-    return REEL_FORMATS[(k * 3) % len(REEL_FORMATS)]
+    return REEL_FORMATS[k % len(REEL_FORMATS)]
 
 
 def _ease(f: float) -> float:
