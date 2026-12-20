@@ -15,24 +15,39 @@ Arrested, not convicted. All persons are presumed innocent until proven guilty i
 {hashtags}"""
 
 DEFAULT_HASHTAGS = "#Spartanburg #SpartanburgSC #SpartanburgCounty #UpstateSC #mugshots"
-# Instagram allows only 5 hashtags per post, so each carousel of the day gets a
-# different set to reach more hashtag pages.
-def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
-    """Rotate the sets by day too, so every set gets used daily across the posts."""
+# Instagram allows only 5 hashtags per post. Every post gets its own combination
+# (Joey, Dec 20: "Make every post unique"): 2 Spartanburg tags + 1 town + 1 regional + 1 broad.
+# Local tags come first because a small page can rank there.
+HASHTAG_CORE = ["#Spartanburg", "#SpartanburgSC", "#SpartanburgCounty", "#HubCity", "#864"]
+HASHTAG_TOWNS = ["#BoilingSprings", "#Duncan", "#Inman", "#Lyman", "#Woodruff",
+                 "#Chesnee", "#Landrum", "#Wellford", "#Cowpens", "#Pacolet"]
+HASHTAG_REGION = ["#UpstateSC", "#UpstateSouthCarolina", "#SouthCarolina", "#SCnews", "#Upstate"]
+HASHTAG_BROAD = ["#mugshots", "#crime", "#arrested", "#booked", "#mugshot"]
+_CORE_PAIRS = [(a, b) for i, a in enumerate(HASHTAG_CORE) for b in HASHTAG_CORE[i + 1:]]
+_COMBOS = len(_CORE_PAIRS) * len(HASHTAG_TOWNS) * len(HASHTAG_REGION) * len(HASHTAG_BROAD)  # 2500
+
+
+def post_slot(part: int = 1, reel: bool = False, day=None) -> int:
+    """A number unique to each post: 8 slots a day (AM carousels 1-3, AM Reel, PM carousels 1-3, PM Reel)."""
     from datetime import datetime
-    o = (day or datetime.now()).toordinal()
-    i = (o + 3) if reel else (o + part - 1)
-    if getattr(day, "hour", 0) >= 12:  # the 3 PM post gets different sets from the morning's
-        i += 2
-    return HASHTAG_SETS[i % len(HASHTAG_SETS)]
+    day = day or datetime.now()
+    k = 3 if reel else min(max(part, 1), 3) - 1
+    if getattr(day, "hour", 0) >= 12:
+        k += 4
+    return day.toordinal() * 8 + k
 
 
-HASHTAG_SETS = [  # local tags first (a small page can rank there); one broad tag from Joey's best manual posts
-    "#Spartanburg #SpartanburgSC #SpartanburgCounty #UpstateSC #mugshots",
-    "#SpartanburgSC #HubCity #864 #UpstateSouthCarolina #crime",
-    "#Spartanburg #SpartanburgCounty #BoilingSprings #UpstateSC #arrested",
-    "#SpartanburgSC #Spartanburg #864 #SouthCarolina #mugshots",
-]
+def hashtag_set(part: int = 1, reel: bool = False, day=None) -> str:
+    """A different 5-tag combination for every post; no combination repeats for 2,500 posts
+    (about 10 months at 8 posts a day), and neighboring posts share few tags."""
+    s = (post_slot(part, reel, day) * 1291) % _COMBOS  # 1291 is coprime with 2500, so this never collides
+    pair = _CORE_PAIRS[s % len(_CORE_PAIRS)]; s //= len(_CORE_PAIRS)
+    town = HASHTAG_TOWNS[s % len(HASHTAG_TOWNS)]; s //= len(HASHTAG_TOWNS)
+    region = HASHTAG_REGION[s % len(HASHTAG_REGION)]; s //= len(HASHTAG_REGION)
+    broad = HASHTAG_BROAD[s % len(HASHTAG_BROAD)]
+    return " ".join([*pair, town, region, broad])
+
+
 # Instagram search now indexes caption keywords, so add a plain-words search line.
 SEARCH_LINE = "Spartanburg SC arrests & daily bookings · Upstate South Carolina · Spartanburg County Sheriff"
 

@@ -69,7 +69,17 @@ REEL_QUESTIONS = [
     ("TOUGHER SENTENCES OR", "MORE REHAB? COMMENT"),
     ("WHAT WOULD MAKE THE UPSTATE", "SAFER? COMMENT BELOW"),
     ("SHOULD FIRST OFFENSES GET", "A SECOND CHANCE? COMMENT"),
+    # share prompts for local Facebook groups (Joey, Dec 20: keep the Facebook tips in mind)
+    ("SEND THIS TO YOUR", "SPARTANBURG GROUP CHAT"),
+    ("SHARE THIS IN YOUR", "LOCAL FACEBOOK GROUP"),
 ]
+
+
+def reel_colors(t: dict) -> tuple[tuple, tuple, tuple]:
+    """Background, accent and text colors for a Reel, taken from that day's cover theme
+    so the Reels change look every post (Joey, Dec 20: "the posts are too similar")."""
+    accent = YELLOW if t.get("name") == "classic" else t["accent"]
+    return t["bg"], accent, _fg(t)
 
 
 def reel_question(day: datetime) -> tuple[str, str]:
@@ -79,45 +89,53 @@ def reel_question(day: datetime) -> tuple[str, str]:
 
 def card_frame(t: dict, card: Image.Image, i: int, n: int, day_text: str, hook: bool = False,
                question: tuple[str, str] | None = None) -> Image.Image:
-    """Full-screen 9:16 frame: black background, the card edge to edge, a comment prompt below."""
-    img = Image.new("RGB", (RW, RH), BLACK)
+    """Full-screen 9:16 frame in the day's cover colors: the card edge to edge, a comment
+    or share prompt below."""
+    bg, accent, text = reel_colors(t)
+    img = Image.new("RGB", (RW, RH), bg)
     d = ImageDraw.Draw(img)
-    white = (240, 240, 240)
     if hook:  # first frame: a face plus the hook, no text-only intro
         line = f"{n} BOOKED IN SPARTANBURG"
-        d.text((RW // 2, 140), line, font=_fit_font(d, line, RW - 60, 96), fill=YELLOW, anchor="mm")
-        d.text((RW // 2, 240), day_text.upper(), font=_font(56, True), fill=white, anchor="mm")
+        d.text((RW // 2, 140), line, font=_fit_font(d, line, RW - 60, 96), fill=accent, anchor="mm")
+        d.text((RW // 2, 240), day_text.upper(), font=_font(56, True), fill=text, anchor="mm")
     else:
-        d.text((RW // 2, 130), day_text.upper(), font=_font(60, True), fill=white, anchor="mm")
-        d.text((RW // 2, 230), f"{i} / {n}", font=_font(72, True), fill=YELLOW, anchor="mm")
+        d.text((RW // 2, 130), day_text.upper(), font=_font(60, True), fill=text, anchor="mm")
+        d.text((RW // 2, 230), f"{i} / {n}", font=_font(72, True), fill=accent, anchor="mm")
+    d.rectangle([0, 282, RW, 290], fill=accent)
+    d.rectangle([0, 1640, RW, 1648], fill=accent)
     img.paste(card.resize((RW, 1350)), (0, 290))
     if question:
-        y = 1752
-        d.rounded_rectangle([50, y - 88, RW - 50, y + 88], radius=40, fill=(245, 241, 232))
-        d.text((RW // 2, y - 30), question[0], font=_fit_font(d, question[0], RW - 160, 52), fill=(20, 20, 20), anchor="mm")
-        d.text((RW // 2, y + 32), question[1], font=_fit_font(d, question[1], RW - 160, 52), fill=(200, 30, 40), anchor="mm")
+        y = 1758
+        ink = (20, 20, 20) if sum(accent) > 380 else FG
+        d.rounded_rectangle([50, y - 84, RW - 50, y + 84], radius=40, fill=accent)
+        d.text((RW // 2, y - 30), question[0], font=_fit_font(d, question[0], RW - 160, 52), fill=ink, anchor="mm")
+        d.text((RW // 2, y + 32), question[1], font=_fit_font(d, question[1], RW - 160, 52), fill=ink, anchor="mm")
     else:
-        d.text((RW // 2, 1740), "FULL LIST IN TODAY'S POSTS", font=_font(52, True), fill=white, anchor="mm")
+        d.text((RW // 2, 1740), "FULL LIST IN TODAY'S POSTS", font=_font(52, True), fill=text, anchor="mm")
     d.text((RW // 2, 1880), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(28), fill=MUTED, anchor="mm")
     return img
 
 
 def outro_frame(t: dict) -> Image.Image:
-    img = Image.new("RGB", (RW, RH), BLACK)
+    """End screen built for sharing into local Facebook groups (Joey, Dec 20)."""
+    bg, accent, text = reel_colors(t)
+    img = Image.new("RGB", (RW, RH), bg)
     d = ImageDraw.Draw(img)
-    _caution_tape(d, 120, 80, "THAT'S TODAY'S LINE-UP")
-    d.text((RW // 2, 560), "SEE EVERYONE", font=_font(96, True), fill=FG, anchor="mm")
-    d.text((RW // 2, 690), "IN TODAY'S POSTS", font=_font(80, True), fill=YELLOW, anchor="mm")
-    d.text((RW // 2, 900), "FOLLOW FOR DAILY BOOKINGS", font=_fit_font(d, "FOLLOW FOR DAILY BOOKINGS", RW - 120, 64), fill=FG, anchor="mm")
-    d.text((RW // 2, 980), "8 AM & 3 PM", font=_font(64, True), fill=FG, anchor="mm")
-    d.rectangle([180, 1120, RW - 180, 1230], fill=YELLOW)
-    d.text((RW // 2, 1175), "MERCH: LINK IN BIO", font=_font(56, True), fill=(20, 20, 20), anchor="mm")
-    d.text((RW // 2, 1420), "Arrested, not convicted.", font=_font(44, True), fill=FG, anchor="mm")
+    _caution_tape(d, 120, 80, "SPARTANBURG COUNTY")
+    rows = [(520, "KNOW SOMEONE", 96, text), (640, "WHO FOLLOWS LOCAL NEWS?", 72, accent),
+            (840, "SHARE THIS TO YOUR", 64, text), (930, "SPARTANBURG GROUP", 84, accent),
+            (1090, "FOLLOW · 8 AM & 3 PM DAILY", 60, text)]
+    for y, s, size, c in rows:
+        d.text((RW // 2, y), s, font=_fit_font(d, s, RW - 120, size), fill=c, anchor="mm")
+    d.rectangle([180, 1190, RW - 180, 1290], fill=accent)
+    d.text((RW // 2, 1240), "MERCH: LINK IN BIO", font=_font(54, True),
+           fill=(20, 20, 20) if sum(accent) > 380 else FG, anchor="mm")
+    d.text((RW // 2, 1420), "Arrested, not convicted.", font=_font(44, True), fill=text, anchor="mm")
     d.text((RW // 2, 1480), "All persons are presumed innocent", font=_font(38), fill=MUTED, anchor="mm")
     d.text((RW // 2, 1530), "until proven guilty.", font=_font(38), fill=MUTED, anchor="mm")
     d.text((RW // 2, 1620), "Source: Spartanburg County Sheriff's Office", font=_font(30), fill=MUTED, anchor="mm")
     _caution_tape(d, RH - 260, 70)
-    d.text((RW // 2, RH - 140), "@spartanburg_mugshots", font=_font(44, True), fill=FG, anchor="mm")
+    d.text((RW // 2, RH - 140), "@spartanburg_mugshots", font=_font(44, True), fill=text, anchor="mm")
     return img
 
 
