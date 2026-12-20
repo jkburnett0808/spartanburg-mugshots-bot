@@ -172,11 +172,15 @@
   {
     "date": "2026-12-20",
     "slot": "am-carousel",
-    "q": "Drop this in your local Spartanburg group 📲"
+    "q": "Drop this in your local Spartanburg group 📲",
+    "style": "joke first",
+    "caption": "Sunday dinner plans got cancelled for a few folks 🍗 15 booked in Spartanburg County. Swipe to see who 👉 Drop this in your local Spartanburg group 📲"
   },
   {
     "date": "2026-12-20",
     "slot": "am-reel",
-    "q": "Share it with your Upstate neighbors 📲"
+    "q": "Share it with your Upstate neighbors 📲",
+    "style": "short",
+    "caption": "Sunday rewind ⏪ 15 faces from the weekend's bookings. Share it with your Upstate neighbors 📲"
   }
 ]
