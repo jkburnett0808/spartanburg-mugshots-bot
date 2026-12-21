@@ -257,8 +257,30 @@ def cover_theme(day: datetime | None = None) -> dict:
         t["headline"] = AFTERNOON_HEADLINES[day.toordinal() % len(AFTERNOON_HEADLINES)]
         t["accent"], t["band"] = t["band"], t["accent"]
         t["pattern"] = PATTERNS[(PATTERNS.index(t["pattern"]) + 2) % len(PATTERNS)]
+    t.update(post_colors(day))
     t["layout"] = cover_layout(day)
     return t
+
+
+def post_colors(day: datetime) -> dict:
+    """A fresh color scheme for every post, not just 10 (Joey, Dec 21: "Don't limit yourself
+    to 10 colors"). The hue steps by the golden ratio each post, so back-to-back posts are far
+    apart on the color wheel and a hue never exactly repeats; saturation and the background
+    shade vary too."""
+    import colorsys
+    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    h = (k * 0.6180339887) % 1.0
+    sat = 0.65 + 0.3 * ((k * 0.7548776662) % 1.0)
+    dark = 0.10 + 0.08 * ((k * 0.5698402910) % 1.0)
+
+    def rgb(hh, ss, vv):
+        return tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hh % 1.0, ss, vv))
+    accent = rgb(h, sat, 1.0)
+    # keep very dark hues (deep blue/purple) bright enough to read on a dark background
+    if sum(accent) < 330:
+        accent = rgb(h, sat * 0.7, 1.0)
+    return {"name": f"hue-{int(h * 360)}", "accent": accent,
+            "bg": rgb(h, 0.75, dark), "band": rgb(h + 0.5, 0.8, 1.0)}
 
 
 def cover_layout(day: datetime | None = None) -> str:
