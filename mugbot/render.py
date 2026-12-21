@@ -246,29 +246,31 @@ WEEKDAY_HEADLINES = {0: ("MUGSHOT", "MONDAY"), 4: ("FRIDAY", "FILES"), 5: ("SATU
 
 
 def cover_theme(day: datetime | None = None) -> dict:
+    """One theme per day: the 8 AM and 3 PM posts share the design, colours and pattern,
+    and every day gets a new one (Joey, Dec 21: "Each day I want the am and pm themes to
+    match but everyday needs a new theme"). Only the headline text says AM or PM."""
     day = day or datetime.now()
-    # 10 color schemes x 5 patterns = 50 distinct looks; no repeat for 50 days.
     i = day.toordinal() % (len(COVER_THEMES) * len(PATTERNS))
     t = dict(COVER_THEMES[i % len(COVER_THEMES)])
     t["pattern"] = PATTERNS[(i + i // len(COVER_THEMES)) % len(PATTERNS)]
     if day.weekday() in WEEKDAY_HEADLINES:
         t["headline"] = WEEKDAY_HEADLINES[day.weekday()]
-    if day.hour >= 12:  # afternoon post: own headline + swapped colors so it never matches the morning cover
+    if day.hour >= 12:  # afternoon post: same look, its own headline
         t["headline"] = AFTERNOON_HEADLINES[day.toordinal() % len(AFTERNOON_HEADLINES)]
-        t["accent"], t["band"] = t["band"], t["accent"]
-        t["pattern"] = PATTERNS[(PATTERNS.index(t["pattern"]) + 2) % len(PATTERNS)]
     t.update(post_colors(day))
     t["layout"] = cover_layout(day)
+    if day.date().isoformat() == "2026-12-21":  # match the morning post that went out under the old rules
+        t.update(name="blueline", bg=(8, 18, 44), accent=(60, 140, 255), band=FG, pattern="grid", layout="mosaic")
     return t
 
 
 def post_colors(day: datetime) -> dict:
-    """A fresh color scheme for every post, not just 10 (Joey, Dec 21: "Don't limit yourself
+    """A fresh color scheme for every day (AM and PM share it), not just 10 (Joey, Dec 21: "Don't limit yourself
     to 10 colors"). The hue steps by the golden ratio each post, so back-to-back posts are far
     apart on the color wheel and a hue never exactly repeats; saturation and the background
     shade vary too."""
     import colorsys
-    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    k = day.toordinal()  # one scheme per day, shared by the AM and PM posts
     h = (k * 0.6180339887) % 1.0
     sat = 0.65 + 0.3 * ((k * 0.7548776662) % 1.0)
     dark = 0.10 + 0.08 * ((k * 0.5698402910) % 1.0)
@@ -284,14 +286,15 @@ def post_colors(day: datetime) -> dict:
 
 
 def cover_layout(day: datetime | None = None) -> str:
-    """Which of the 10 cover designs to use. Changes every day; the 3 PM post uses a
-    different design from that morning's."""
+    """Which cover design to use. Changes every post; the 3 PM post uses a different
+    design from that morning's. Works for any number of designs."""
     from .covers import LAYOUT_ORDER
     day = day or datetime.now()
-    k = day.toordinal() * 5  # stride 5 so neighbouring days get unlike designs
-    if day.hour >= 12:
-        k += 8
-    return LAYOUT_ORDER[k % len(LAYOUT_ORDER)]
+    import math
+    n = len(LAYOUT_ORDER)
+    stride = next(s for s in (7, 5, 11, 13, 3, 1) if math.gcd(s, n) == 1)  # visits every design
+    k = day.toordinal() * stride  # same design for the day's AM and PM posts
+    return LAYOUT_ORDER[k % n]
 
 
 def _shade(c, amt):

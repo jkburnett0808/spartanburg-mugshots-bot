@@ -163,7 +163,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
 def keyword_line(day: datetime | None = None) -> str:
     """Plain-words first line: Instagram search reads caption words, and it shows above "more"."""
     day = day or datetime.now(TZ)
-    return f"📍 Spartanburg County, SC · arrests · {day:%a, %b} {day.day}"
+    return f"📍 Spartanburg County, SC · arrests · {day:%a, %b} {day.day} · {'PM' if day.hour >= 12 else 'AM'}"
 
 
 def _booking(item: dict) -> scraper.Booking:
@@ -350,7 +350,7 @@ def make_covers(items: list[dict], per_post: int) -> list[str]:
     for i in range(1, parts + 1):
         count = min(per_post, n_items - (i - 1) * per_post)
         rel = f"cards/cover-{today:%Y%m%d-%H%M}-{i}of{parts}.jpg"
-        label = today.strftime("%A · %b %-d") + (" · 3PM" if today.hour >= 12 else "")
+        label = today.strftime("%A · %b %-d") + (" · PM" if today.hour >= 12 else " · AM")
         (ROOT / rel).write_bytes(render_cover(label, count,
                                               env("IG_HANDLE", "@spartanburg_mugshots"), i, parts, day=today,
                                               cards=[ROOT / it["card"] for it in items[(i - 1) * per_post:i * per_post] if it.get("card")]))

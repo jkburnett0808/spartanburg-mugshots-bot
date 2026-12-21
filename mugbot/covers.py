@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import math
 import random
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -610,6 +611,228 @@ def mosaic(t, day_text, count, part, parts, faces, handle):
     return img
 
 
+
+# ---------------------------------------------------------------- more layouts (Dec 21: "Don't limit to 16")
+
+def _fg(bg):
+    return INK if sum(bg) > 380 else FG
+
+
+def _swipe_line(d, y, color, part, parts, size=60):
+    pt = _part_text(part, parts)
+    sw = "SWIPE" + (f" · {pt}" if pt else "")
+    f = _font(size, True)
+    tw = d.textlength(sw, font=f)
+    x0 = (W - tw - 130 * size / 64) // 2
+    d.text((x0, y), sw, font=f, fill=color, anchor="lm")
+    _arrow(d, x0 + tw + 70 * size / 64, y, color, 0.5 * size / 64)
+
+
+def headline_stack(t, day_text, count, part, parts, faces, handle):
+    """Giant stacked words, left-aligned, with a column of faces on the right."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    fg = _fg(bg)
+    words = [str(count or "NEW"), "BOOKED", day_text.split(" · ")[0].upper()]
+    ys = [230, 470, 680]
+    for w_, y, c in zip(words, ys, [accent, fg, band]):
+        d.text((60, y), w_, font=_fit(d, w_, 620, 260 if w_ == words[0] else 150), fill=c, anchor="lm")
+    for i, f in enumerate(faces[:4]):
+        y = 60 + i * 250
+        d.rectangle([724, y - 6, W - 54, y + 236], fill=accent)
+        img.paste(_fitface(f, 290, 230), (730, y))
+    d.text((60, 850), day_text.upper(), font=_fit(d, day_text.upper(), 620, 44), fill=fg, anchor="lm")
+    _swipe_line(d, 1080, accent, part, parts)
+    _footer(img, d, bg, handle)
+    return img
+
+
+def circles(t, day_text, count, part, parts, faces, handle):
+    """Faces in circles around a big count."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
+    cx, cy, R, r = W // 2, 560, 360, 105
+    n = min(8, max(1, len(faces)))
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * i / n
+        x, y = int(cx + R * math.cos(a)), int(cy + R * math.sin(a))
+        tile = _fitface(faces[i % len(faces)], 2 * r, 2 * r) if faces else Image.new("RGB", (2 * r, 2 * r), MUTED)
+        m = Image.new("L", (2 * r, 2 * r), 0)
+        ImageDraw.Draw(m).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
+        d.ellipse([x - r - 8, y - r - 8, x + r + 8, y + r + 8], fill=accent)
+        img.paste(tile, (x - r, y - r), m)
+    d.ellipse([cx - 190, cy - 190, cx + 190, cy + 190], fill=band)
+    ink = _fg(band)
+    num = str(count or "?")
+    d.text((cx, cy - 30), num, font=_fit(d, num, 300, 220), fill=ink, anchor="mm")
+    d.text((cx, cy + 110), "BOOKED", font=_font(56, True), fill=ink, anchor="mm")
+    d.text((W // 2, 1010), day_text.upper(), font=_fit(d, day_text.upper(), W - 120, 50), fill=_fg(bg), anchor="mm")
+    _swipe_line(d, 1100, accent, part, parts, 56)
+    _footer(img, d, bg, handle, tape=False)
+    return img
+
+
+def phone_alert(t, day_text, count, part, parts, faces, handle):
+    """A phone lock screen with a news alert."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), accent)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([170, 40, W - 170, H - 170], radius=70, fill=(15, 15, 18))
+    d.rounded_rectangle([190, 60, W - 190, H - 190], radius=56, fill=bg)
+    d.rounded_rectangle([W // 2 - 80, 78, W // 2 + 80, 108], radius=15, fill=(15, 15, 18))
+    fg = _fg(bg)
+    hm = "3:00" if day_text.endswith("PM") else "8:00"
+    d.text((W // 2, 230), hm, font=_font(130, True), fill=fg, anchor="mm")
+    d.text((W // 2, 330), day_text.upper(), font=_fit(d, day_text, 600, 36), fill=fg, anchor="mm")
+    y = 400
+    d.rounded_rectangle([220, y, W - 220, y + 210], radius=30, fill=(245, 245, 245))
+    d.rounded_rectangle([245, y + 25, 305, y + 85], radius=14, fill=accent)
+    d.text((325, y + 55), "SPARTANBURG MUGSHOTS · now", font=_font(26, True), fill=(90, 90, 90), anchor="lm")
+    msg = f"{count} new bookings in Spartanburg County" if count else "New bookings in Spartanburg County"
+    d.text((245, y + 130), msg, font=_fit(d, msg, W - 500, 34), fill=INK, anchor="lm")
+    d.text((245, y + 172), "Tap to see the line-up", font=_font(28), fill=(90, 90, 90), anchor="lm")
+    n = min(6, len(faces))
+    for i in range(n):
+        r_, c_ = divmod(i, 3)
+        x, yy = 240 + c_ * 205, 660 + r_ * 235
+        img.paste(_fitface(faces[i], 190, 220), (x, yy))
+    _swipe_line(d, H - 250, accent if accent != bg else fg, part, parts, 48)
+    d.rectangle([0, H - 150, W, H], fill=bg)
+    _footer(img, d, bg, handle, tape=False)
+    return img
+
+
+def calendar_page(t, day_text, count, part, parts, faces, handle):
+    """Tear-off desk calendar page for today, with faces pinned below."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
+    x0, x1 = 200, W - 200
+    d.rectangle([x0, 70, x1, 640], fill=PAPER)
+    d.rectangle([x0, 70, x1, 210], fill=accent)
+    parts_ = re.sub(r" · (AM|PM|3PM)$", "", day_text).split(" · ")
+    wk = parts_[0].upper()
+    md = parts_[1].upper() if len(parts_) > 1 else ""
+    mon, dd = (md.split(" ") + [""])[:2]
+    d.text((W // 2, 140), mon or wk, font=_font(80, True), fill=_fg(accent), anchor="mm")
+    d.text((W // 2, 390), dd or str(count), font=_font(300, True), fill=INK, anchor="mm")
+    d.text((W // 2, 580), wk, font=_font(50, True), fill=(90, 90, 90), anchor="mm")
+    for k in range(8):
+        cx = x0 + 40 + k * ((x1 - x0 - 80) // 7)
+        d.ellipse([cx - 12, 58, cx + 12, 82], fill=(30, 30, 30))
+    line = f"{count} BOOKED" if count else "BOOKED"
+    d.text((W // 2, 720), line, font=_fit(d, line, W - 120, 110), fill=accent, anchor="mm")
+    _face_row(img, faces, 820, 210, n=4, border=band)
+    d = ImageDraw.Draw(img)
+    _swipe_line(d, 1110, _fg(bg), part, parts, 56)
+    _footer(img, d, bg, handle)
+    return img
+
+
+def checkerboard(t, day_text, count, part, parts, faces, handle):
+    """Faces and solid colour squares in a checkerboard."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    s_ = W // 4
+    k = 0
+    for r in range(4):
+        for c in range(4):
+            x, y = c * s_, r * s_
+            if (r + c) % 2 == 0 and faces:
+                img.paste(_fitface(faces[k % len(faces)], s_, s_), (x, y))
+                k += 1
+            else:
+                d.rectangle([x, y, x + s_, y + s_], fill=accent if (r * 4 + c) % 3 else band)
+    d.rectangle([0, 360, W, 720], fill=bg)
+    num = f"{count} BOOKED" if count else "BOOKED"
+    d.text((W // 2, 480), num, font=_fit(d, num, W - 80, 150), fill=accent, anchor="mm")
+    d.text((W // 2, 620), day_text.upper(), font=_fit(d, day_text.upper(), W - 100, 54), fill=_fg(bg), anchor="mm")
+    d.rectangle([0, 1080, W, H], fill=bg)
+    _swipe_line(d, 1130, accent, part, parts, 52)
+    _footer(img, d, bg, handle, tape=False)
+    return img
+
+
+def ticket(t, day_text, count, part, parts, faces, handle):
+    """A big perforated ticket stub: 'NOW SHOWING' today's line-up."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
+    x0, y0, x1, y1 = 70, 110, W - 70, 1060
+    d.rounded_rectangle([x0, y0, x1, y1], radius=40, fill=accent)
+    for y in range(y0 + 30, y1 - 20, 46):
+        d.ellipse([x0 - 16, y, x0 + 16, y + 26], fill=bg)
+        d.ellipse([x1 - 16, y, x1 + 16, y + 26], fill=bg)
+    ink = _fg(accent)
+    d.text((W // 2, 200), "NOW SHOWING", font=_font(60, True), fill=ink, anchor="mm")
+    d.text((W // 2, 300), "SPARTANBURG COUNTY", font=_fit(d, "SPARTANBURG COUNTY", W - 240, 70), fill=ink, anchor="mm")
+    _face_row(img, faces, 380, 300, n=3, x0=130, x1=W - 130, border=bg)
+    d = ImageDraw.Draw(img)
+    for x in range(110, W - 110, 34):
+        d.line([x, 740, x + 16, 740], fill=ink, width=4)
+    num = f"{count} BOOKED" if count else "BOOKED"
+    d.text((W // 2, 840), num, font=_fit(d, num, W - 240, 110), fill=ink, anchor="mm")
+    d.text((W // 2, 960), day_text.upper(), font=_fit(d, day_text.upper(), W - 240, 46), fill=ink, anchor="mm")
+    _swipe_line(d, 1110, _fg(bg), part, parts, 52)
+    _footer(img, d, bg, handle, tape=False)
+    return img
+
+
+def diagonal(t, day_text, count, part, parts, faces, handle):
+    """A tilted band of faces across the frame."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    _pattern(d, t["pattern"], bg)
+    strip = Image.new("RGB", (1700, 330), accent)
+    for i in range(6):
+        if faces:
+            strip.paste(_fitface(faces[i % len(faces)], 260, 290), (20 + i * 280, 20))
+    _paste_rotated(img, strip, (W // 2, 560), 12)
+    d = ImageDraw.Draw(img)
+    fg = _fg(bg)
+    num = str(count or "")
+    d.text((70, 170), num, font=_font(200, True), fill=accent, anchor="lm")
+    d.text((70 + d.textlength(num, font=_font(200, True)) + 30, 170), "BOOKED", font=_font(90, True), fill=fg, anchor="lm")
+    d.text((W - 70, 900), day_text.upper(), font=_fit(d, day_text.upper(), W - 140, 52), fill=fg, anchor="rm")
+    d.rectangle([W - 470, 950, W - 70, 1010], fill=band)
+    d.text((W - 270, 980), "FULL LIST INSIDE", font=_font(36, True), fill=_fg(band), anchor="mm")
+    _swipe_line(d, 1110, accent, part, parts, 56)
+    _footer(img, d, bg, handle)
+    return img
+
+
+def postcard(t, day_text, count, part, parts, faces, handle):
+    """'Greetings from Spartanburg' postcard with a stamp of the count."""
+    bg, accent, band = t["bg"], t["accent"], t["band"]
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([60, 120, W - 60, 1000], fill=PAPER)
+    d.rectangle([80, 140, W - 80, 980], outline=accent, width=6)
+    d.text((W // 2, 220), "GREETINGS FROM", font=serif(56), fill=INK, anchor="mm")
+    d.text((W // 2, 320), "SPARTANBURG", font=_fit(d, "SPARTANBURG", W - 220, 130, serif), fill=accent, anchor="mm")
+    n = min(4, len(faces))
+    for i in range(n):
+        x = 130 + i * 210
+        img.paste(_fitface(faces[i], 190, 240), (x, 420))
+    d.rectangle([W - 330, 700, W - 120, 930], fill=band)
+    d.rectangle([W - 315, 715, W - 135, 915], outline=_fg(band), width=3)
+    d.text((W - 225, 790), str(count or ""), font=_font(110, True), fill=_fg(band), anchor="mm")
+    d.text((W - 225, 875), "BOOKED", font=_font(32, True), fill=_fg(band), anchor="mm")
+    d.text((130, 740), day_text.upper(), font=_fit(d, day_text.upper(), 560, 40), fill=INK, anchor="lm")
+    for y in (800, 860, 920):
+        d.line([130, y, W - 380, y], fill=(150, 150, 150), width=2)
+    d.text((130, 830), "Wish you weren't here.", font=_font(34), fill=(80, 80, 80), anchor="lm")
+    _swipe_line(d, 1090, _fg(bg), part, parts, 56)
+    _footer(img, d, bg, handle)
+    return img
+
 LAYOUTS = {
     "poster": poster,
     "face_grid": face_grid,
@@ -627,5 +850,13 @@ LAYOUTS = {
     "magazine": magazine,
     "trading_cards": trading_cards,
     "mosaic": mosaic,
+    "headline_stack": headline_stack,
+    "circles": circles,
+    "phone_alert": phone_alert,
+    "calendar_page": calendar_page,
+    "checkerboard": checkerboard,
+    "ticket": ticket,
+    "diagonal": diagonal,
+    "postcard": postcard,
 }
 LAYOUT_ORDER = list(LAYOUTS)  # order of the daily rotation

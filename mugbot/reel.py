@@ -302,7 +302,7 @@ REEL_FORMATS = ["slideshow", "lineup", "slide"]
 
 
 def reel_format(day: datetime) -> str:
-    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    k = day.toordinal()  # same format for the day's AM and PM Reels
     return REEL_FORMATS[k % len(REEL_FORMATS)]
 
 
@@ -366,7 +366,7 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
     # Every Reel opens on the same cover as that post's carousel, so the two match
     # (Joey, Dec 21: "Why didn't the reel format match the post format").
     from .render import render_cover
-    label = day.strftime("%A · %b %-d") + (" · 3PM" if day.hour >= 12 else "")
+    label = day.strftime("%A · %b %-d") + (" · PM" if day.hour >= 12 else " · AM")
     cover = Image.open(io.BytesIO(render_cover(label, n, "@spartanburg_mugshots", 1, 1, day=day,
                                                cards=card_paths))).convert("RGB")
     segs.append((1.6, _lineup_intro(t, cover, n, day_text, q)))
@@ -459,7 +459,7 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
     import os
     audio = audio or os.environ.get("REEL_AUDIO") or "beat"
     day = day or datetime.now()
-    day_text = day_text or day.strftime("%A · %b %-d")
+    day_text = day_text or day.strftime("%A · %b %-d") + (" · PM" if day.hour >= 12 else " · AM")
     t = cover_theme(day)
     q = reel_question(day)
     fmt = fmt or reel_format(day)
