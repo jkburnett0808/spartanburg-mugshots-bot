@@ -15,12 +15,13 @@ def test_chunk_plan_merges_remainder_into_last_chunk():
 
 def test_caption_strips_hashtags_and_keeps_disclaimer():
     text = tiktok.tiktok_caption("Busy Sunday in Sparkle City 🚨\n#Spartanburg #mugshots #lots")
-    assert text.startswith("Busy Sunday in Sparkle City 🚨")
+    assert "Busy Sunday in Sparkle City 🚨" in text
     assert "Arrested, not convicted" in text
+    assert "comments" in text
     assert text.count("#") == 5
 
 
 def test_disabled_without_secrets(monkeypatch):
     for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
         monkeypatch.delenv(k, raising=False)
-    assert tiktok.crosspost_video("nope.mp4", "x", log=lambda *a: None) is None
+    assert tiktok.crosspost_video([], "x", log=lambda *a: None) is None

@@ -19,7 +19,7 @@ One-time sign-in:
   (or run the "Connect TikTok" GitHub workflow, which does both and saves the secret itself)
 Other commands:
   python -m mugbot.tiktok check               # which account, what it may post (no posting)
-  python -m mugbot.tiktok post-latest         # send the newest cards/reel-*.mp4 to TikTok
+  python -m mugbot.tiktok post-latest         # send a TikTok cut of the newest cards (preview)
 """
 from __future__ import annotations
 
@@ -181,25 +181,48 @@ class TikTok:
         return res["publish_id"]
 
 
-def tiktok_caption(caption: str, day=None) -> str:
-    """Short TikTok caption: the approved line(s), the disclaimer and a few local hashtags."""
+def tiktok_caption(caption: str, day=None, n: int | None = None) -> str:
+    """TikTok caption (Joey, Dec 20): hook line, the approved line(s), a comment prompt,
+    the disclaimer and 5 local hashtags."""
     import re
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from .reel import tiktok_hook
+    day = day or datetime.now(ZoneInfo("America/New_York"))
     body = "\n".join(l for l in (caption or "").strip().split("\n") if not l.lstrip().startswith("#"))
     body = re.sub(r"\s*#\w+", "", body).strip()
-    tags = _env("TIKTOK_HASHTAGS", "#Spartanburg #SpartanburgSC #UpstateSC #SouthCarolina #mugshots")
-    return (f"{body}\n\nSource: Spartanburg County Sheriff's Office public booking records. "
+    hook = " ".join(tiktok_hook(day, n or 0)) if n else "Today's Spartanburg County bookings"
+    hook = hook.replace(" · ", ", ").capitalize().replace("spartanburg", "Spartanburg").replace("county", "County")
+    from .reel import REEL_QUESTIONS
+    qs = [x for x in REEL_QUESTIONS if "COMMENT" in x[1]]
+    q = " ".join(qs[(day.toordinal() * 2 + (day.hour >= 12)) % len(qs)])
+    q = q.replace(" COMMENT BELOW", "").replace(" COMMENT", "")
+    q = q.capitalize().replace("spartanburg", "Spartanburg").replace("upstate", "Upstate")
+    tags = _env("TIKTOK_HASHTAGS", "#spartanburg #upstatesc #spartanburgsc #southcarolina #mugshots")
+    return (f"🚨 {hook}\n{body}\n\n👇 {q} Tell us in the comments.\n\n"
+            f"Source: Spartanburg County Sheriff's Office public booking records. "
             f"Arrested, not convicted. Presumed innocent.\n\n{tags}")[:2200]
 
 
-def crosspost_video(path: Path, caption: str, log=print) -> str | None:
-    """Send a rendered Reel to TikTok. Never raises: TikTok must not break the Instagram run.
-    In inbox mode the caption is saved to state/tiktok_caption.txt so it can be pasted in the app."""
+def render_tiktok(card_paths: list, day=None) -> Path:
+    """The TikTok cut of the Reel: hook over the first 2 seconds, at most 20 seconds."""
+    import tempfile
+    from .reel import render_reel
+    out = Path(tempfile.mkdtemp()) / "tiktok.mp4"
+    return render_reel(list(card_paths), out, day=day, tiktok=True)
+
+
+def crosspost_video(card_paths: list, caption: str, log=print, day=None) -> str | None:
+    """Render the TikTok cut from the Reel's cards and send it. Never raises: TikTok must not
+    break the Instagram run. In inbox mode the caption is saved to state/tiktok_caption.txt
+    so it can be pasted in the app."""
     try:
-        tt = TikTok.from_env(log)
-        if tt is None:
+        if not enabled():
             return None
-        text = tiktok_caption(caption)
-        pid = tt.post_video(Path(path), text)
+        tt = TikTok.from_env(log)
+        path = render_tiktok(card_paths, day)
+        text = tiktok_caption(caption, day, len(card_paths))
+        pid = tt.post_video(path, text)
         if _env("TIKTOK_MODE", "inbox").lower() != "direct":
             (ROOT / "state" / "tiktok_caption.txt").write_text(text + "\n")
             log("tiktok: draft is in the TikTok inbox; open the TikTok notification to finish posting")
@@ -263,14 +286,17 @@ def main(argv=None):
             print(f"creator info n/a (fine for inbox mode, needs video.publish): {e}")
         print("access token OK")
     elif cmd == "post-latest":
-        reels = sorted((ROOT / "cards").glob("reel-*.mp4"))
-        if not reels:
-            raise SystemExit("no cards/reel-*.mp4 to send")
-        tt = TikTok.from_env()
-        if tt is None:
+        # preview: the TikTok cut of the newest 12 booking cards
+        cards = sorted((ROOT / "cards").glob("26-*.jpg"))[-12:]
+        if not cards:
+            raise SystemExit("no booking cards to build a video from")
+        if not enabled():
             raise SystemExit("TikTok secrets not set")
-        tt.post_video(reels[-1], tiktok_caption(args[1] if len(args) > 1 else "Today's Spartanburg County bookings."))
-        print(f"sent {reels[-1].name}")
+        pid = crosspost_video(cards, args[1] if len(args) > 1 else "Fresh off the booking list.")
+        if not pid:
+            raise SystemExit("TikTok upload failed (see log above)")
+        print(f"sent a TikTok preview from {len(cards)} cards")
+        print("caption:\n" + (ROOT / "state" / "tiktok_caption.txt").read_text())
     else:
         raise SystemExit(f"unknown command {cmd}")
 

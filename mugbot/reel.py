@@ -398,8 +398,60 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
     return segs
 
 
+# TikTok cut (Joey, Dec 20): a big hook line over the top for the first 2 seconds, and
+# 10-20 seconds long. General hooks only: never about a person pictured or their charge.
+TIKTOK_HOOK_SECONDS = 2.0
+TIKTOK_MAX_SECONDS = 20.0
+TIKTOK_HOOKS = [
+    ("{n} BOOKED IN SPARTANBURG", "TODAY · WATCH TO THE END"),
+    ("WHO GOT BOOKED IN", "SPARTANBURG TODAY?"),
+    ("SPARTANBURG COUNTY'S", "NEWEST BOOKINGS"),
+    ("{n} NEW FACES AT THE", "SPARTANBURG COUNTY JAIL"),
+    ("TODAY IN SPARTANBURG:", "{n} BOOKINGS"),
+]
+
+
+def tiktok_hook(day: datetime, n: int) -> tuple[str, str]:
+    k = day.toordinal() * 2 + (1 if day.hour >= 12 else 0)
+    a, b = TIKTOK_HOOKS[k % len(TIKTOK_HOOKS)]
+    return a.format(n=n), b.format(n=n)
+
+
+def _hook_overlay(frame: Image.Image, t: dict, hook: tuple[str, str]) -> Image.Image:
+    """Cover the top header band with the hook in big type."""
+    _, accent, _ = reel_colors(t)
+    img = frame.copy()
+    d = ImageDraw.Draw(img)
+    ink = (20, 20, 20) if sum(accent) > 380 else FG
+    d.rectangle([0, 0, RW, 290], fill=accent)
+    d.text((RW // 2, 95), hook[0], font=_fit_font(d, hook[0], RW - 70, 96), fill=ink, anchor="mm")
+    d.text((RW // 2, 210), hook[1], font=_fit_font(d, hook[1], RW - 70, 88), fill=ink, anchor="mm")
+    return img
+
+
+def _tiktok_segments(segs: list, t: dict, hook: tuple[str, str]) -> list:
+    """Squeeze the cards so the whole video fits in TIKTOK_MAX_SECONDS, then put the hook
+    over everything that plays in the first TIKTOK_HOOK_SECONDS."""
+    total = sum(d for d, _ in segs)
+    if total > TIKTOK_MAX_SECONDS:
+        outro = segs[-1][0]
+        k = (TIKTOK_MAX_SECONDS - outro) / (total - outro)
+        segs = [(d * k, f) for d, f in segs[:-1]] + [segs[-1]]
+    out, start = [], 0.0
+    for dur, fr in segs:
+        if start < TIKTOK_HOOK_SECONDS:
+            if callable(fr):
+                fr = (lambda f, g=fr: _hook_overlay(g(f), t, hook))
+            else:
+                fr = _hook_overlay(fr, t, hook)
+        out.append((dur, fr))
+        start += dur
+    return out
+
+
 def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
-                day_text: str | None = None, audio: str | None = None, fmt: str | None = None) -> Path:
+                day_text: str | None = None, audio: str | None = None, fmt: str | None = None,
+                tiktok: bool = False) -> Path:
     import os
     audio = audio or os.environ.get("REEL_AUDIO") or "beat"
     day = day or datetime.now()
@@ -409,6 +461,8 @@ def render_reel(card_paths: list[Path], out: Path, day: datetime | None = None,
     fmt = fmt or reel_format(day)
     cards = [Image.open(p).convert("RGB") for p in card_paths]
     segs = _segments(fmt, t, cards, list(card_paths), day, day_text, q)
+    if tiktok:
+        segs = _tiktok_segments(segs, t, tiktok_hook(day, len(cards)))
     total, cuts = 0.0, []
     for dur, _ in segs:
         cuts.append(total)

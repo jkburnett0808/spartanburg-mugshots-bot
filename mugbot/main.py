@@ -297,7 +297,7 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     from .facebook import fb_short, fb_tags
     crosspost("reel", [video_url], fb_short(caption, fb_tags(reel=True, day=datetime.now(TZ))), log)
     from .tiktok import crosspost_video
-    crosspost_video(ROOT / rel, caption, log)  # no-op until the TikTok secrets are set
+    crosspost_video(cards, caption, log, day=look)  # TikTok cut; no-op until the TikTok secrets are set
     return media_id
 
 
