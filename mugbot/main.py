@@ -416,7 +416,7 @@ def main(argv=None):
         place_search(env("PLACE_QUERY", "Spartanburg County, South Carolina"))
     elif cmd in ("tiktok-check", "tiktok-post-latest"):
         from .tiktok import main as tiktok_main
-        tiktok_main([cmd.removeprefix("tiktok-")])
+        tiktok_main([cmd.removeprefix("tiktok-"), *os.environ.get("TIKTOK_IDS", "").split()])
     elif cmd == "fb-check":
         from .facebook import check
         check()

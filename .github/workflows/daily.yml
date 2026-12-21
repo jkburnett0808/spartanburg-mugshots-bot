@@ -82,6 +82,8 @@ jobs:
 
       - name: Check the TikTok connection (no posting)
         if: github.event.inputs.step == 'tiktok-check'
+        env:
+          TIKTOK_IDS: "v_inbox_file~v2.7721589132102993933 v_inbox_file~v2.7721595518882940958"
         run: python -m mugbot.main tiktok-check
 
       - name: Send the newest Reel to TikTok
