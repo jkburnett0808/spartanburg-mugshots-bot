@@ -296,6 +296,8 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     log(f"posted reel {media_id}")
     from .facebook import fb_short, fb_tags
     crosspost("reel", [video_url], fb_short(caption, fb_tags(reel=True, day=datetime.now(TZ))), log)
+    from .tiktok import crosspost_video
+    crosspost_video(ROOT / rel, caption, log)  # no-op until the TikTok secrets are set
     return media_id
 
 
@@ -412,6 +414,9 @@ def main(argv=None):
     elif cmd == "fb-place-search":
         from .facebook import place_search
         place_search(env("PLACE_QUERY", "Spartanburg County, South Carolina"))
+    elif cmd in ("tiktok-check", "tiktok-post-latest"):
+        from .tiktok import main as tiktok_main
+        tiktok_main([cmd.removeprefix("tiktok-")])
     elif cmd == "fb-check":
         from .facebook import check
         check()

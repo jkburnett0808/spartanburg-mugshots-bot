@@ -1,0 +1,38 @@
+name: Connect TikTok
+
+# One-time sign-in. 1) Run with the code box empty: the log prints a TikTok sign-in link.
+# 2) Open it, approve, and copy the code= value from the address bar you land on.
+# 3) Run again with that code within a few minutes: the refresh token is saved as the
+#    TIKTOK_REFRESH_TOKEN secret (needs the GH_SECRETS_TOKEN secret). Nothing is posted.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "code= value from the TikTok redirect (leave empty to get the sign-in link)"
+        required: false
+        default: ""
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REDIRECT_URI: ${{ vars.TIKTOK_REDIRECT_URI }}
+      GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+      CODE: ${{ github.event.inputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Sign-in link or save token
+        run: |
+          if [ -z "$CODE" ]; then
+            echo "Open this link, approve, then rerun this workflow with the code= value:"
+            python -m mugbot.tiktok auth-url
+          else
+            python -m mugbot.tiktok connect "$CODE"
+          fi

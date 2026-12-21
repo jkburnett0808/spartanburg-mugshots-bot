@@ -91,3 +91,38 @@ python -m pytest tests
 - Never charge people to take a post down: many states restrict paid mugshot removal.
 - If the sheriff's site ever blocks GitHub's servers, run `python -m mugbot.main run`
   on any always-on computer with cron instead.
+
+## TikTok
+
+Each daily Reel also goes to TikTok through TikTok's official Content Posting API
+(`mugbot/tiktok.py`). It stays off until the three TikTok secrets below are set.
+
+**How it posts (`TIKTOK_MODE` repo variable):**
+- `inbox` (default): the Reel lands in the TikTok app as a draft. TikTok sends a
+  notification; tap it, paste the caption from `state/tiktok_caption.txt`, and post.
+  Works without TikTok's app audit. TikTok allows 5 unposted drafts per 24 hours.
+- `direct`: posts to the profile with the caption, no tapping. TikTok keeps every
+  direct post **private ("Only me")** until the app passes its Content Posting audit,
+  so switch to this only after the audit is approved.
+
+**One-time setup:**
+1. Go to https://developers.tiktok.com/, log in with the TikTok account, open
+   **Manage apps** and create an app (Individual developer is fine).
+2. Add the products **Login Kit** and **Content Posting API**. Scopes:
+   `user.info.basic`, `video.upload` (and `video.publish` for direct mode).
+3. Under Login Kit, add the redirect URI
+   `https://github.com/jkburnett0808/spartanburg-mugshots-bot`.
+4. Either use the app's **Sandbox** (add the TikTok account as a target user), or fill
+   in the app details and submit it for review to make it live.
+5. GitHub repo → Settings → Secrets → Actions: add `TIKTOK_CLIENT_KEY` and
+   `TIKTOK_CLIENT_SECRET` from the app page. `GH_SECRETS_TOKEN` must exist too
+   (see Token refresh): it saves the TikTok token and keeps it fresh.
+6. Actions → **Connect TikTok** → Run workflow with the code box empty. Open the link it
+   prints, approve, and copy the `code=` value from the address bar you land on (stop
+   before `&scopes` / `&state`). Run **Connect TikTok** again with that code within a few
+   minutes. It saves `TIKTOK_REFRESH_TOKEN` (good for a year, renewed on every post).
+7. Actions → Daily mugshot posts → `tiktok-check` to confirm, then `tiktok-post-latest`
+   to send the newest Reel as a test.
+
+Optional variable `TIKTOK_HASHTAGS` overrides the default
+`#Spartanburg #SpartanburgSC #UpstateSC #SouthCarolina #mugshots`.
