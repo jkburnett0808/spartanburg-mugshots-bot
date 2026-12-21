@@ -334,7 +334,8 @@ def _lineup_intro(t: dict, cover: Image.Image, n: int, day_text: str, q) -> Imag
     bg, accent, text = reel_colors(t)
     img = Image.new("RGB", (RW, RH), bg)
     d = ImageDraw.Draw(img)
-    d.text((RW // 2, 130), "TODAY'S LINE-UP", font=_font(96, True), fill=accent, anchor="mm")
+    line = f"{n} BOOKED IN SPARTANBURG"
+    d.text((RW // 2, 130), line, font=_fit_font(d, line, RW - 60, 96), fill=accent, anchor="mm")
     d.text((RW // 2, 230), day_text.upper(), font=_font(56, True), fill=text, anchor="mm")
     img.paste(cover.resize((RW, 1350)), (0, 290))
     d.text((RW // 2, 1758), f"{n} FACES · KEEP WATCHING", font=_font(64, True), fill=accent, anchor="mm")
@@ -362,11 +363,14 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
     """A list of (duration, frame) where frame is an Image or a function of progress 0..1."""
     n = len(cards)
     segs = []
-    if fmt == "lineup":  # the cover's line-up of faces first, then each card with a slow push-in
-        from .render import render_cover
-        cover = Image.open(io.BytesIO(render_cover(day_text, n, "@spartanburg_mugshots", 1, 1, day=day,
-                                                   cards=card_paths))).convert("RGB")
-        segs.append((1.6, _lineup_intro(t, cover, n, day_text, q)))
+    # Every Reel opens on the same cover as that post's carousel, so the two match
+    # (Joey, Dec 21: "Why didn't the reel format match the post format").
+    from .render import render_cover
+    label = day.strftime("%A · %b %-d") + (" · 3PM" if day.hour >= 12 else "")
+    cover = Image.open(io.BytesIO(render_cover(label, n, "@spartanburg_mugshots", 1, 1, day=day,
+                                               cards=card_paths))).convert("RGB")
+    segs.append((1.6, _lineup_intro(t, cover, n, day_text, q)))
+    if fmt == "lineup":  # then each card with a slow push-in
         per = max(0.7, min(1.2, 12.0 / max(1, n)))
         for i, c in enumerate(cards, 1):
             segs.append((per, lambda f, c=c, i=i: card_frame(t, _zoom(c, 1 + 0.10 * f), i, n, day_text, question=q)))
@@ -374,7 +378,7 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
         per = max(0.6, min(1.1, 12.5 / max(1, n)))
         prev = None
         for i, c in enumerate(cards, 1):
-            fr = card_frame(t, c, n - i + 1, n, day_text, hook=i == 1, question=q)
+            fr = card_frame(t, c, n - i + 1, n, day_text, question=q)
             if prev is not None:
                 def slide(f, a=prev, b=fr):
                     x = int(RW * (1 - _ease(f)))
@@ -382,7 +386,7 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
                     out.paste(b.crop((0, 0, RW - x, RH)), (x, 0))
                     return out
                 segs.append((0.25, slide))
-            segs.append((HOOK if i == 1 else per, fr))
+            segs.append((per, fr))
             prev = fr
     elif fmt == "duo":  # big count intro, then two people per screen
         segs.append((1.2, _count_intro(t, n, day_text)))
@@ -393,7 +397,7 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
     else:  # slideshow: hook on the first card, quick flips
         per = max(MIN_CARD, min(MAX_CARD, TARGET_CARDS / max(1, n)))
         for i, c in enumerate(cards, 1):
-            segs.append((HOOK if i == 1 else per, card_frame(t, c, i, n, day_text, hook=i == 1, question=q)))
+            segs.append((per, card_frame(t, c, i, n, day_text, question=q)))
     segs.append((OUTRO, outro_frame(t)))
     return segs
 
