@@ -196,5 +196,19 @@
     "q": "Send it to your Hub City group chat 📲",
     "style": "neighborhood angle",
     "caption": "Across Spartanburg County this Sunday afternoon: 9 new bookings 👇 Send it to your Hub City group chat 📲"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "am-carousel",
+    "q": "Pass this to your Spartanburg group chat 📲",
+    "style": "headline",
+    "caption": "MONDAY BOOKINGS: 11 booked in Spartanburg County since last night. Swipe to see who 👉 Pass this to your Spartanburg group chat 📲"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "am-reel",
+    "q": "Post this in your local Facebook group 📲",
+    "style": "joke first",
+    "caption": "Monday hit Spartanburg County before the coffee did ☕ 11 bookings to start the week. Post this in your local Facebook group 📲"
   }
 ]
