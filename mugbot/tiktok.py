@@ -212,7 +212,7 @@ def crosspost_video(path: Path, caption: str, log=print) -> str | None:
 # ---- one-time sign-in helpers ----
 
 def auth_url() -> str:
-    scopes = _env("TIKTOK_SCOPES", "user.info.basic,video.upload,video.publish")
+    scopes = _env("TIKTOK_SCOPES", "user.info.basic,video.upload")
     q = {
         "client_key": _env("TIKTOK_CLIENT_KEY"),
         "scope": scopes,
