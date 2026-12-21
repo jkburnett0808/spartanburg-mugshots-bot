@@ -8,7 +8,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search, tiktok-check, tiktok-post-latest]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search, tiktok-check, tiktok-post-latest, tiktok-video]
         default: run
 
 permissions:
@@ -85,6 +85,10 @@ jobs:
         env:
           TIKTOK_IDS: "v_inbox_file~v2.7721589132102993933 v_inbox_file~v2.7721595518882940958"
         run: python -m mugbot.main tiktok-check
+
+      - name: Make a TikTok video from the newest cards (link + caption, no posting)
+        if: github.event.inputs.step == 'tiktok-video'
+        run: python -m mugbot.main tiktok-video
 
       - name: Send the newest Reel to TikTok
         if: github.event.inputs.step == 'tiktok-post-latest'

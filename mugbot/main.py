@@ -297,14 +297,39 @@ def make_and_post_reel(ig, items: list[dict], caption: str) -> str:
     from .facebook import fb_short, fb_tags
     crosspost("reel", [video_url], fb_short(caption, fb_tags(reel=True, day=datetime.now(TZ))), log)
     from .tiktok import crosspost_video
-    crosspost_video(cards, caption, log, day=look)  # TikTok cut; no-op until the TikTok secrets are set
+    save_tiktok_cut(cards, caption, look, today)
     return media_id
+
+
+def save_tiktok_cut(cards: list, caption: str, look: datetime, today: datetime) -> None:
+    """Render the TikTok cut, push it as cards/tiktok-*.mp4 and write its link and caption to
+    state/tiktok_latest.json, so Joey can download it on his phone and post it in TikTok
+    (Sandbox inbox drafts never showed up, Dec 20). Never breaks the Reel run."""
+    try:
+        import shutil
+        import subprocess
+        from .tiktok import render_tiktok, tiktok_caption, crosspost_video, enabled
+        rel = f"cards/tiktok-{today:%Y%m%d-%H%M}.mp4"
+        shutil.copy(render_tiktok(cards, look), ROOT / rel)
+        text = tiktok_caption(caption, look, len(cards))
+        info = {"video": _image_url({"card": rel, "photo_url": ""}), "caption": text,
+                "made": today.isoformat(timespec="minutes")}
+        (ROOT / "state" / "tiktok_latest.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
+        if env("GITHUB_ACTIONS") == "true":
+            subprocess.run(["git", "add", rel, "state/tiktok_latest.json"], cwd=ROOT, check=True)
+            subprocess.run(["git", "commit", "-m", "TikTok video"], cwd=ROOT, check=True)
+            _git_push()
+        log(f"tiktok video: {info['video']}")
+        if enabled() and env("TIKTOK_MODE", "inbox").lower() == "direct":
+            crosspost_video(cards, caption, log, day=look)
+    except Exception as e:  # noqa: BLE001
+        log(f"tiktok video failed: {e}")
 
 
 def prune_cards(seen: SeenStore, keep_days: int = 3):
     """Delete card images of posted bookings after a few days (Instagram has its own copy)."""
     cutoff = datetime.now().astimezone() - timedelta(days=keep_days)
-    for p in [*CARDS.glob("cover-*.jpg"), *CARDS.glob("reel-*.mp4")]:
+    for p in [*CARDS.glob("cover-*.jpg"), *CARDS.glob("reel-*.mp4"), *CARDS.glob("tiktok-*.mp4")]:
         if datetime.fromtimestamp(p.stat().st_mtime).astimezone() < cutoff:
             p.unlink()
     for bn, meta in seen.data["bookings"].items():
@@ -414,6 +439,11 @@ def main(argv=None):
     elif cmd == "fb-place-search":
         from .facebook import place_search
         place_search(env("PLACE_QUERY", "Spartanburg County, South Carolina"))
+    elif cmd == "tiktok-video":  # TikTok cut of the newest 12 cards, pushed with its link (preview)
+        cards = sorted(CARDS.glob("26-*.jpg"))[-12:]
+        now = datetime.now(TZ)
+        save_tiktok_cut(cards, "Fresh off the booking list.", now, now)
+        print((ROOT / "state" / "tiktok_latest.json").read_text())
     elif cmd in ("tiktok-check", "tiktok-post-latest"):
         from .tiktok import main as tiktok_main
         tiktok_main([cmd.removeprefix("tiktok-"), *os.environ.get("TIKTOK_IDS", "").split()])
