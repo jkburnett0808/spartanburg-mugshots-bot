@@ -1,0 +1,503 @@
+{
+ "generated": "2026-12-20T20:50:50.816802-05:00",
+ "window": [
+  "2026-12-19T20:50:50.816802-05:00",
+  "2026-12-20T20:50:50.816802-05:00"
+ ],
+ "profile": {
+  "id": "17841470988567038",
+  "followers_count": 60,
+  "follows_count": 7,
+  "media_count": 94,
+  "username": "spartanburg_mugshots"
+ },
+ "followers_change": 3,
+ "account_24h": {
+  "reach": 252,
+  "views": 621,
+  "accounts_engaged": 2,
+  "total_interactions": 2,
+  "likes": 2,
+  "comments": 0,
+  "shares": 0,
+  "saves": 0,
+  "profile_links_taps": 0,
+  "follows_and_unfollows": null
+ },
+ "posts_7d": [
+  {
+   "id": "18479873608138898",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhLxl1DhXb3/",
+   "posted": "2026-12-20T15:36:13-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 20",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 86,
+    "views": 103,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3543,
+    "ig_reels_video_view_total_time": 308250
+   }
+  },
+  {
+   "id": "18245468599317652",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhLwK05l6Ix/",
+   "posted": "2026-12-20T15:23:25-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 20",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 20,
+    "views": 48,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "17966218371260938",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhLAW5jhrGJ/",
+   "posted": "2026-12-20T08:25:56-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 20",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 124,
+    "views": 144,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3558,
+    "ig_reels_video_view_total_time": 459088
+   }
+  },
+  {
+   "id": "18082385729726082",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhK--T9mwvL/",
+   "posted": "2026-12-20T08:13:28-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 20",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 24,
+    "views": 49,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  },
+  {
+   "id": "18205697983387736",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhJLf-BRVVc/",
+   "posted": "2026-12-19T15:24:44-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 19",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 102,
+    "views": 122,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2430,
+    "ig_reels_video_view_total_time": 252785
+   }
+  },
+  {
+   "id": "18002928480104393",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhJKHs-jaM-/",
+   "posted": "2026-12-19T15:12:26-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 19",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 14,
+    "views": 26,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18020805872979142",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhIaVXQpGY5/",
+   "posted": "2026-12-19T08:15:10-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 19",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 114,
+    "views": 127,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2827,
+    "ig_reels_video_view_total_time": 330803
+   }
+  },
+  {
+   "id": "17960136126295089",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhIY-haDOUM/",
+   "posted": "2026-12-19T08:02:57-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 19",
+   "likes": 3,
+   "comments": 0,
+   "insights": {
+    "reach": 28,
+    "views": 57,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 4
+   }
+  },
+  {
+   "id": "18150178858601771",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhGmwWMxn1f/",
+   "posted": "2026-12-18T15:25:16-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 18",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 131,
+    "views": 156,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4105,
+    "ig_reels_video_view_total_time": 554182
+   }
+  },
+  {
+   "id": "18023581811961747",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhGlcpwjUVi/",
+   "posted": "2026-12-18T15:13:30-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 18",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 36,
+    "views": 72,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3
+   }
+  },
+  {
+   "id": "18117387746140074",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhF1jaVBif-/",
+   "posted": "2026-12-18T08:15:19-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 18",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 149,
+    "views": 174,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 4113,
+    "ig_reels_video_view_total_time": 600614
+   }
+  },
+  {
+   "id": "17960238954325345",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhF0K3lD8lo/",
+   "posted": "2026-12-18T08:02:50-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 18",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 32,
+    "views": 64,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "17974532511217193",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhECC2Zv9rO/",
+   "posted": "2026-12-17T15:26:00-05:00",
+   "first_line": "Thursday round two \ud83d\udd01 15 more, no time to waste. Should prisons focus more on punishment or",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 29,
+    "views": 45,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 5244,
+    "ig_reels_video_view_total_time": 146859
+   }
+  },
+  {
+   "id": "18128360896915671",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhEAqaVmL8S/",
+   "posted": "2026-12-17T15:13:35-05:00",
+   "first_line": "Thursday afternoon edition \ud83d\udcf0 the Hub City's booking desk kept the presses running. 15 book",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 26,
+    "views": 54,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18143718406650885",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhDQ2r3PpPT/",
+   "posted": "2026-12-17T08:16:12-05:00",
+   "first_line": "Thursday roll call \u23e9 20 bookings, no time to waste. Should a jury verdict have to be unani",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 43,
+    "views": 58,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 6208,
+    "ig_reels_video_view_total_time": 260770
+   }
+  },
+  {
+   "id": "17988233706121175",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhDPh2Tjcda/",
+   "posted": "2026-12-17T08:04:13-05:00",
+   "first_line": "One more for the road \ud83d\ude97 1 booked. Swipe to see who \ud83d\udc49",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 23,
+    "views": 48,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18099197138689646",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhDPZKkkaiH/",
+   "posted": "2026-12-17T08:03:00-05:00",
+   "first_line": "Thursday in the Hub City \ud83c\udf84 one more day till Friday, and the booking desk is already in ho",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 25,
+    "views": 58,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  },
+  {
+   "id": "18022948895975080",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhBcBCzO4e7/",
+   "posted": "2026-12-16T15:15:15-05:00",
+   "first_line": "Wednesday round two \ud83d\udd01 19 more, no time to waste. Should jail inmates get free college clas",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 49,
+    "views": 60,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4068,
+    "ig_reels_video_view_total_time": 183061
+   }
+  },
+  {
+   "id": "18092580446315463",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhBarT_jcnb/",
+   "posted": "2026-12-16T15:03:11-05:00",
+   "first_line": "Hump Day, part two \ud83d\udc2a the afternoon shift at the booking desk stayed busy. 19 booked. Swipe",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 39,
+    "views": 94,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18022889501977072",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhAr7JsQwDR/",
+   "posted": "2026-12-16T08:14:58-05:00",
+   "first_line": "Wednesday roll call \u23e9 16 bookings, no time to waste. Should inmates be able to earn early ",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 115,
+    "views": 120,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1819,
+    "ig_reels_video_view_total_time": 205636
+   }
+  },
+  {
+   "id": "17988047895067576",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhAqm2HD1wc/",
+   "posted": "2026-12-16T08:03:05-05:00",
+   "first_line": "Hump Day in the Hub City \ud83d\udc2a halfway to the weekend, and some folks took a detour. 16 booked",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 25,
+    "views": 41,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 2
+   }
+  },
+  {
+   "id": "18214469062370038",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/Dg-3Pz-BQ2x/",
+   "posted": "2026-12-15T15:15:29-05:00",
+   "first_line": "Round two, Tuesday edition \ud83d\udd01 11 more, no time to waste. Should teenagers ever be tried as ",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 21,
+    "views": 20,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4346,
+    "ig_reels_video_view_total_time": 86930
+   }
+  },
+  {
+   "id": "18045794003903376",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/Dg-11D-D0tN/",
+   "posted": "2026-12-15T15:02:46-05:00",
+   "first_line": "Tuesday afternoon in the Hub City \u2615 and the booking desk never got a lunch break. 11 booke",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 30,
+    "views": 62,
+    "likes": 0,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "17955229320056666",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/Dg-HRVBBRzx/",
+   "posted": "2026-12-15T08:16:12-05:00",
+   "first_line": "Tuesday roll call \u23e9 20 bookings, no time to waste. Should jails charge inmates rent for th",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 29,
+    "views": 31,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3004,
+    "ig_reels_video_view_total_time": 84118
+   }
+  },
+  {
+   "id": "17998510073849253",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/Dg-F_rdnc4c/",
+   "posted": "2026-12-15T08:04:42-05:00",
+   "first_line": "And one more for the road \ud83d\ude97 1 booked. Swipe to see who \ud83d\udc49",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 17,
+    "views": 39,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  }
+ ]
+}
