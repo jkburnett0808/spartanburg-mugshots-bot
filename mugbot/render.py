@@ -334,6 +334,33 @@ def _fit_font(d, text, max_w, size):
     return _font(size, True)
 
 
+# designs whose headline runs the full width up top get the badge lower down instead
+_BADGE_SPOT = {"newspaper": (W // 2, 690), "booking_slip": (W - 120, 1000), "magazine": (W - 135, 560),
+               "spotlight": (W - 110, 330), "film_strip": (250, 880)}
+
+
+def _ampm_badge(img, t: dict, day_text: str, layout: str = "") -> None:
+    """Big round "8 AM" / "3 PM" badge in the top-right corner of every cover
+    (Joey, Dec 21: "Make am and pm more prominent")."""
+    import re
+    m = re.search(r"\b(AM|PM)$", day_text.strip())
+    if not m:
+        return
+    pm = m.group(1) == "PM"
+    d = ImageDraw.Draw(img)
+    r = 115
+    cx, cy = _BADGE_SPOT.get(layout, (W - 135, 150))
+    ring = t.get("band", FG)
+    fill = t.get("accent", YELLOW)
+    if sum(fill) > 600 and sum(ring) > 600:
+        ring = (20, 20, 20)
+    d.ellipse([cx - r - 10, cy - r - 10, cx + r + 10, cy + r + 10], fill=ring)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+    ink = (20, 20, 20) if sum(fill) > 380 else FG
+    d.text((cx, cy - 28), "3" if pm else "8", font=_font(86, True), fill=ink, anchor="mm")
+    d.text((cx, cy + 52), "PM" if pm else "AM", font=_font(64, True), fill=ink, anchor="mm")
+
+
 def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
                  part: int | None = None, parts: int | None = None, day: datetime | None = None,
                  theme: dict | None = None, cards: list | None = None,
@@ -346,7 +373,9 @@ def render_cover(day_text: str, count: int | None = None, handle: str = "@sparta
     fn = LAYOUTS.get(layout)
     if fn is not None:
         faces = load_faces(cards or [])
-        return _save(fn(t, day_text, count, part, parts, faces, handle))
+        img = fn(t, day_text, count, part, parts, faces, handle)
+        _ampm_badge(img, t, day_text, layout)
+        return _save(img)
     bg, accent, band = t["bg"], t["accent"], t["band"]
     light = sum(bg) > 380
     fg = (20, 20, 20) if light else FG
