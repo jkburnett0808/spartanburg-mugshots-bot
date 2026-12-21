@@ -86,15 +86,16 @@ def unique_offenses(booking) -> list[str]:
     return out
 
 
-def _caution_tape(d: ImageDraw.ImageDraw, y0: int, h: int, text: str = ""):
-    d.rectangle([0, y0, W, y0 + h], fill=YELLOW)
+def _caution_tape(d: ImageDraw.ImageDraw, y0: int, h: int, text: str = "", color=None):
+    color = color or YELLOW
+    d.rectangle([0, y0, W, y0 + h], fill=color)
     step = 60
     for x in range(-h, W + h, step):
         d.polygon([(x, y0 + h), (x + h, y0), (x + h + step // 2, y0), (x + step // 2, y0 + h)], fill=(20, 20, 20))
     if text:
         f = _font(int(h * 0.55), True)
         tw = d.textlength(text, font=f) + 40
-        d.rectangle([(W - tw) // 2, y0, (W + tw) // 2, y0 + h], fill=YELLOW)
+        d.rectangle([(W - tw) // 2, y0, (W + tw) // 2, y0 + h], fill=color)
         d.text((W // 2, y0 + h // 2), text, font=f, fill=(20, 20, 20), anchor="mm")
 
 
@@ -111,17 +112,33 @@ def _day_line(arrested: str) -> str:
         return ""
 
 
+def card_colors(theme: dict | None) -> tuple:
+    """(background, accent, second color) for a person card. No theme = the classic
+    black / yellow / red card."""
+    if not theme or theme.get("name") in ("classic", "lineup"):
+        return BG, YELLOW, RED
+    bg, accent = theme["bg"], theme["accent"]
+    if sum(bg) > 380:  # light cover (ink): keep the card dark so white text stays readable
+        bg = (20, 20, 20)
+    if theme.get("name") in ("ink",):
+        return bg, accent, accent
+    return bg, accent, tuple(int(c * 0.72) for c in accent)
+
+
 def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
-                handle: str = "@spartanburg_mugshots") -> bytes:
-    img = Image.new("RGB", (W, H), BG)
+                handle: str = "@spartanburg_mugshots", theme: dict | None = None) -> bytes:
+    """theme: that post's cover theme, so the person cards match the cover's colors
+    (Joey, Dec 21: "make the person cards color scheme match the cover color scheme")."""
+    bg, accent, deep = card_colors(theme)
+    img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
 
     # caution tape top
-    _caution_tape(d, 0, 56, "SPARTANBURG COUNTY")
+    _caution_tape(d, 0, 56, "SPARTANBURG COUNTY", accent)
 
     # BOOKED banner + day
     y = 80
-    d.text((W // 2, y), (header or "BOOKED").upper(), font=_font(96, True), fill=RED, anchor="ma")
+    d.text((W // 2, y), (header or "BOOKED").upper(), font=_font(96, True), fill=deep, anchor="ma")
     y += 108
     day = _day_line(booking.arrested)
     if day:
@@ -156,8 +173,8 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
     hin = _height_inches(booking.height)
     if hin and bot_in <= hin <= top_in:
         yy = wy1 - (hin - bot_in) * (wy1 - wy0) / (top_in - bot_in)
-        d.polygon([(px + pw + 14, yy), (px + pw + 40, yy - 14), (px + pw + 40, yy + 14)], fill=RED)
-        d.text((px + pw + 46, yy), booking.height, font=_font(26, True), fill=RED, anchor="lm")
+        d.polygon([(px + pw + 14, yy), (px + pw + 40, yy - 14), (px + pw + 40, yy + 14)], fill=deep)
+        d.text((px + pw + 46, yy), booking.height, font=_font(26, True), fill=deep, anchor="lm")
 
     # booking number plate
     plate = f"#{booking.booking_number}"
@@ -172,7 +189,7 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
     size = 70
     while size > 38 and d.textlength(name, font=_condensed(size)) > W - 80:
         size -= 3
-    d.text((W // 2, y), name, font=_condensed(size), fill=YELLOW, anchor="ma")
+    d.text((W // 2, y), name, font=_condensed(size), fill=accent, anchor="ma")
     y += size + 10
     if booking.agency:
         d.text((W // 2, y), booking.agency.upper(), font=_font(24), fill=MUTED, anchor="ma")
@@ -188,18 +205,18 @@ def render_card(booking, photo_bytes: bytes | None, header: str = "BOOKED",
         bh = 16 + 32 * len(lines)
         if y + bh > bottom_limit or (shown == 3 and len(offenses) > 4):
             more = len(offenses) - shown
-            d.text((W // 2, y + 4), f"+ {more} MORE CHARGE{'S' if more > 1 else ''}", font=ft, fill=RED, anchor="ma")
+            d.text((W // 2, y + 4), f"+ {more} MORE CHARGE{'S' if more > 1 else ''}", font=ft, fill=deep, anchor="ma")
             break
         widest = max(d.textlength(l, font=ft) for l in lines)
         x0 = (W - widest) // 2 - 22
-        d.rounded_rectangle([x0, y, W - x0, y + bh], radius=10, fill=RED)
+        d.rounded_rectangle([x0, y, W - x0, y + bh], radius=10, fill=deep)
         for j, l in enumerate(lines):
             d.text((W // 2, y + 8 + 32 * j), l, font=ft, fill=FG, anchor="ma")
         y += bh + 10
         shown += 1
 
     # footer
-    _caution_tape(d, H - 100, 40)
+    _caution_tape(d, H - 100, 40, "", accent)
     if handle:
         d.text((W // 2, H - 52), handle, font=_font(26, True), fill=FG, anchor="mt")
     d.text((W // 2, H - 22), "ARRESTED, NOT CONVICTED · PRESUMED INNOCENT", font=_font(18), fill=MUTED, anchor="mt")

@@ -24,7 +24,7 @@ import requests
 from . import scraper
 from .caption import build_caption, build_carousel_caption, DEFAULT_HASHTAGS
 from .instagram import Instagram
-from .render import render_card, render_cover
+from .render import cover_theme, render_card, render_cover
 from .state import SeenStore
 
 ROOT = Path(os.environ.get("MUGBOT_ROOT", Path(__file__).resolve().parent.parent))
@@ -109,7 +109,8 @@ def prepare() -> list[dict]:
                 continue
             item = b.to_dict()
             if env("IMAGE_SOURCE", "card") == "card":
-                (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "BOOKED", env("IG_HANDLE", "@spartanburg_mugshots")))
+                (CARDS / f"{b.booking_number}.jpg").write_bytes(render_card(b, photo, env("CARD_HEADER") or "BOOKED", env("IG_HANDLE", "@spartanburg_mugshots"),
+                                                                                theme=cover_theme(datetime.now(TZ))))
                 item["card"] = f"cards/{b.booking_number}.jpg"
             queue.append(item)
     finally:
