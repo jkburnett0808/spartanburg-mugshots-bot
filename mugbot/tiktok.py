@@ -278,7 +278,7 @@ def main(argv=None):
         if tt is None:
             raise SystemExit("TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REFRESH_TOKEN not set")
         try:
-            u = _check(requests.get(f"{API}/user/info/", params={"fields": "open_id,display_name,username"},
+            u = _check(requests.get(f"{API}/user/info/", params={"fields": "open_id,display_name"},
                                     headers={"Authorization": f"Bearer {tt.token}"}, timeout=30))["data"]["user"]
             print(f"signed in as: {u.get('display_name')} (@{u.get('username', '?')})")
         except TikTokError as e:
