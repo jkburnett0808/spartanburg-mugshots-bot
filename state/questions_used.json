@@ -238,5 +238,19 @@
   "q": "Share this on your Upstate Facebook page 📲",
   "style": "number first",
   "caption": "14. That's the overnight count in Spartanburg County this Tuesday. Watch the line-up 👇 Share this on your Upstate Facebook page 📲"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "pm-carousel",
+  "q": "Drop this in your neighborhood group chat 📲",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS: 6 booked since this morning. Swipe to see who 👉 Drop this in your neighborhood group chat 📲"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "pm-reel",
+  "q": "Send it to your Spartanburg carpool crew 📲",
+  "style": "short",
+  "caption": "This afternoon's line-up 👉 (6) Send it to your Spartanburg carpool crew 📲"
  }
 ]
