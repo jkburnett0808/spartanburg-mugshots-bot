@@ -402,11 +402,13 @@ def special_post():
     req = json.loads(req_path.read_text())
     ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
     ig.resolve_user_id()
+    if not req.get("tag_location", True):  # e.g. an arrest outside Spartanburg County
+        ig.location_id = ""
     url = _image_url({"card": req["image"], "photo_url": ""})
     media_id = ig.post_image(url, req["caption"])
     log(f"posted special {media_id}")
     from .facebook import fb_short, fb_tags
-    crosspost("photos", [url], fb_short(req["caption"], fb_tags(day=datetime.now(TZ))), log)
+    crosspost("photos", [url], req.get("fb_caption") or fb_short(req["caption"], fb_tags(day=datetime.now(TZ))), log)
     req_path.unlink()
 
 
