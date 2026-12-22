@@ -224,5 +224,19 @@
   "q": "Share this with your Spartanburg coworkers 📲",
   "style": "county-wide",
   "caption": "All across Spartanburg County, 16 more bookings since this morning 👇 Share this with your Spartanburg coworkers 📲"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "am-carousel",
+  "q": "Forward this to your Spartanburg family group chat 📲",
+  "style": "joke first",
+  "caption": "Two days till Christmas Eve and Spartanburg County is still checking its list twice 🎄 14 booked overnight. Swipe to see who 👉 Forward this to your Spartanburg family group chat 📲"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "am-reel",
+  "q": "Share this on your Upstate Facebook page 📲",
+  "style": "number first",
+  "caption": "14. That's the overnight count in Spartanburg County this Tuesday. Watch the line-up 👇 Share this on your Upstate Facebook page 📲"
  }
 ]
