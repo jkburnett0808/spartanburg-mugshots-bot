@@ -298,11 +298,13 @@ def _ffmpeg() -> str:
 # so two Reels in a row never look alike (Joey, Dec 20: "The reels are exactly the same").
 # "duo" (two people per screen) is still in the code but out of the rotation: Joey, Dec 20:
 # "Don't do the duo format again".
-REEL_FORMATS = ["slideshow", "lineup", "slide"]
+# "slide" and "duo" stay in the code but out of rotation (Joey: "Don't do the duo format
+# again", Dec 20; "I dont like the sliding style", Dec 23).
+REEL_FORMATS = ["slideshow", "lineup"]
 
 
 def reel_format(day: datetime) -> str:
-    k = day.toordinal()  # same format for the day's AM and PM Reels
+    k = day.toordinal() + 1  # +1: Dec 23 follows Dec 22 lineup. Same format for the day's AM and PM Reels
     return REEL_FORMATS[k % len(REEL_FORMATS)]
 
 
