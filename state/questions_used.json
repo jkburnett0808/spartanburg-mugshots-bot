@@ -252,5 +252,19 @@
   "q": "Send it to your Spartanburg carpool crew 📲",
   "style": "short",
   "caption": "This afternoon's line-up 👉 (6) Send it to your Spartanburg carpool crew 📲"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "am-carousel",
+  "q": "Pass it along to your Spartanburg neighbors 📲",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County overnight: 15 bookings the night before Christmas Eve 👇 Swipe to see who 👉 Pass it along to your Spartanburg neighbors 📲"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "am-reel",
+  "q": "Share this with your Hub City crew 📲",
+  "style": "joke first",
+  "caption": "Santa's still checking his list, and Spartanburg County already has 15 names on it 🎅 Watch the line-up 👇 Share this with your Hub City crew 📲"
  }
 ]
