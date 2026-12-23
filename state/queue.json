@@ -1,1 +1,167 @@
-[]
+[
+ {
+  "booking_number": "26-10963",
+  "name": "Raven Leanne Conn",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10963.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/90/190590/26122311220901.jpeg",
+  "inmate_number": "190590",
+  "dob": "12/18/01",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "200",
+  "arrested": "12/23/2026 02:50",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "20262581111314",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10963.jpg"
+ },
+ {
+  "booking_number": "26-10966",
+  "name": "Trevor Gabriel Moore",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10966.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/572006/26122309080000.jpeg",
+  "inmate_number": "572006",
+  "dob": "09/08/05",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "120",
+  "arrested": "12/23/2026 08:54",
+  "released": "12/23/2026 10:59",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "61-06-4020 0607",
+    "offense": "OPEN CONT LIQUOR IN VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203915",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-1250 2798",
+    "offense": "HITTING FIXTURES - FAIL TO RPT",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203916",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10966.jpg"
+ },
+ {
+  "booking_number": "26-10967",
+  "name": "Kenneth Shaquell Tucker",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10967.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/78/327978/26122311382000.jpeg",
+  "inmate_number": "327978",
+  "dob": "08/02/99",
+  "race_gender": "Black / Male",
+  "height": "5'08\"",
+  "weight": "140",
+  "arrested": "12/23/2026 11:27",
+  "released": "In custody",
+  "agency": "Family Court",
+  "charges": [
+   {
+    "statute": "00-00-0000 DETAIN",
+    "offense": "RETURN FOR DETAINER",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "RETURN FOR DETAINER",
+    "bond": "0.00"
+   },
+   {
+    "statute": "FACT SE",
+    "offense": "FAMILY CT SENTENCE",
+    "court": "FAMILY COURT",
+    "warrant": "FAMILY COURT SENTENCE",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10967.jpg"
+ },
+ {
+  "booking_number": "26-10968",
+  "name": "Shawn Allen Clayton",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10968.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/12/442212/26122313070600.jpeg",
+  "inmate_number": "442212",
+  "dob": "08/30/89",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "225",
+  "arrested": "12/23/2026 13:04",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3812",
+    "offense": "Domestic Violence, 2nd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203917",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10968.jpg"
+ },
+ {
+  "booking_number": "26-10969",
+  "name": "Cynthia Hope Schults",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10969.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/38/2638/26122313190300.jpeg",
+  "inmate_number": "2638",
+  "dob": "12/10/64",
+  "race_gender": "White / Female",
+  "height": "5'06\"",
+  "weight": "155",
+  "arrested": "12/23/2026 13:27",
+  "released": "In custody",
+  "agency": "Wellford Police Department",
+  "charges": [
+   {
+    "statute": "SPMA SE",
+    "offense": "SPTBG MAG CT SENTENCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "SENTENCE",
+    "bond": "128.75"
+   },
+   {
+    "statute": "SPMA SE",
+    "offense": "SPTBG MAG CT SENTENCE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "SENTENCE",
+    "bond": "1224.50"
+   }
+  ],
+  "card": "cards/26-10969.jpg"
+ },
+ {
+  "booking_number": "26-10970",
+  "name": "Bradley James Frady",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10970.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/23/389823/26122313371900.jpeg",
+  "inmate_number": "389823",
+  "dob": "03/01/78",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "160",
+  "arrested": "12/23/2026 13:37",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260898",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10970.jpg"
+ }
+]
