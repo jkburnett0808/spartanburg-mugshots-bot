@@ -266,5 +266,19 @@
   "q": "Send this to your Upstate work chat 📲",
   "style": "joke first",
   "caption": "Santa's still checking his list, and Spartanburg County already has 15 names on it 🎅 Watch the line-up 👇 Send this to your Upstate work chat 📲"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "pm-carousel",
+  "q": "Drop this in your holiday group chat 📲",
+  "style": "number first",
+  "caption": "6. That's how many got booked in Spartanburg County since breakfast. Swipe to see who 👉 Drop this in your holiday group chat 📲"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "pm-reel",
+  "q": "Send it to your Spartanburg cousins 📲",
+  "style": "headline",
+  "caption": "AFTERNOON BOOKINGS: 6 more in Spartanburg County on Christmas Eve eve 👇 Send it to your Spartanburg cousins 📲"
  }
 ]
