@@ -335,30 +335,41 @@ def _fit_font(d, text, max_w, size):
 
 
 # designs whose headline runs the full width up top get the badge lower down instead
-_BADGE_SPOT = {"newspaper": (W // 2, 690), "booking_slip": (W - 120, 1000), "magazine": (W - 135, 560),
-               "spotlight": (W - 110, 330), "film_strip": (250, 880)}
+# Which corner the AM/PM ribbon sits in, per cover design (default top-right).
+_BADGE_CORNER = {}
 
 
 def _ampm_badge(img, t: dict, day_text: str, layout: str = "") -> None:
-    """Big round "8 AM" / "3 PM" badge in the top-right corner of every cover
-    (Joey, Dec 21: "Make am and pm more prominent")."""
+    """Diagonal corner ribbon reading "AM BOOKINGS" / "PM BOOKINGS" on every cover
+    (Joey, Dec 23: "Change the 8am to just am bookings or something and more towards
+    the corners or edge")."""
     import re
     m = re.search(r"\b(AM|PM)$", day_text.strip())
     if not m:
         return
-    pm = m.group(1) == "PM"
-    d = ImageDraw.Draw(img)
-    r = 115
-    cx, cy = _BADGE_SPOT.get(layout, (W - 135, 150))
-    ring = t.get("band", FG)
+    label = m.group(1) + " BOOKINGS"
     fill = t.get("accent", YELLOW)
-    if sum(fill) > 600 and sum(ring) > 600:
-        ring = (20, 20, 20)
-    d.ellipse([cx - r - 10, cy - r - 10, cx + r + 10, cy + r + 10], fill=ring)
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+    edge = t.get("band", FG)
+    if sum(fill) > 600 and sum(edge) > 600:
+        edge = (20, 20, 20)
     ink = (20, 20, 20) if sum(fill) > 380 else FG
-    d.text((cx, cy - 28), "3" if pm else "8", font=_font(86, True), fill=ink, anchor="mm")
-    d.text((cx, cy + 52), "PM" if pm else "AM", font=_font(64, True), fill=ink, anchor="mm")
+    L, h = 500, 72
+    strip = Image.new("RGBA", (L, h), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(strip)
+    sd.rectangle([0, 0, L, h], fill=edge + (255,))
+    sd.rectangle([0, 7, L, h - 8], fill=fill + (255,))
+    sd.text((L // 2, h // 2), label, font=_font(33, True), fill=ink, anchor="mm")
+    corner = _BADGE_CORNER.get(layout, "br")
+    off = 116
+    if corner == "tr":
+        rot, c = strip.rotate(-45, expand=True, resample=Image.BICUBIC), (W - off, off)
+    elif corner == "tl":
+        rot, c = strip.rotate(45, expand=True, resample=Image.BICUBIC), (off, off)
+    elif corner == "br":
+        rot, c = strip.rotate(45, expand=True, resample=Image.BICUBIC), (W - off, H - off)
+    else:
+        rot, c = strip.rotate(-45, expand=True, resample=Image.BICUBIC), (off, H - off)
+    img.paste(rot, (c[0] - rot.width // 2, c[1] - rot.height // 2), rot)
 
 
 def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
