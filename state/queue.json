@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10963.jpg"
+  "card": "cards/26-10963.jpg",
+  "approved": true,
+  "carousel_caption": "6. That's how many got booked in Spartanburg County since breakfast. Swipe to see who 👉 Drop this in your holiday group chat 📲"
  },
  {
   "booking_number": "26-10966",
@@ -52,7 +54,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10966.jpg"
+  "card": "cards/26-10966.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10967",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10967.jpg"
+  "card": "cards/26-10967.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10968",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10968.jpg"
+  "card": "cards/26-10968.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10969",
@@ -138,7 +143,8 @@
     "bond": "1224.50"
    }
   ],
-  "card": "cards/26-10969.jpg"
+  "card": "cards/26-10969.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10970",
@@ -162,6 +168,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10970.jpg"
+  "card": "cards/26-10970.jpg",
+  "approved": true
  }
 ]
