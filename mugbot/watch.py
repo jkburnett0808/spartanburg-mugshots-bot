@@ -2,7 +2,7 @@
 
     python -m mugbot.watch status.json     # check once and update the status file
 
-Run every 30 minutes by .github/workflows/watch-source.yml, which keeps the status file
+Run by .github/workflows/watch-source.yml, which keeps the status file
 on the `source-status` branch. It never posts anything.
 
 status: "ok"    the page loads and new bookings keep appearing
