@@ -21,7 +21,9 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-10950.jpg"
+  "card": "cards/26-10950.jpg",
+  "approved": true,
+  "carousel_caption": "Across Spartanburg County overnight: 15 bookings the night before Christmas Eve 👇 Swipe to see who 👉 Pass it along to your Spartanburg neighbors 📲"
  },
  {
   "booking_number": "26-10951",
@@ -52,7 +54,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10951.jpg"
+  "card": "cards/26-10951.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10952",
@@ -76,7 +79,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10952.jpg"
+  "card": "cards/26-10952.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10953",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10953.jpg"
+  "card": "cards/26-10953.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10954",
@@ -124,7 +129,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10954.jpg"
+  "card": "cards/26-10954.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10955",
@@ -148,7 +154,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10955.jpg"
+  "card": "cards/26-10955.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10956",
@@ -172,7 +179,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10956.jpg"
+  "card": "cards/26-10956.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10957",
@@ -196,7 +204,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10957.jpg"
+  "card": "cards/26-10957.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10958",
@@ -220,7 +229,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10958.jpg"
+  "card": "cards/26-10958.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10959",
@@ -251,7 +261,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10959.jpg"
+  "card": "cards/26-10959.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10960",
@@ -275,7 +286,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10960.jpg"
+  "card": "cards/26-10960.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10961",
@@ -299,7 +311,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10961.jpg"
+  "card": "cards/26-10961.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10962",
@@ -323,7 +336,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10962.jpg"
+  "card": "cards/26-10962.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10964",
@@ -347,7 +361,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10964.jpg"
+  "card": "cards/26-10964.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10965",
@@ -371,6 +386,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10965.jpg"
+  "card": "cards/26-10965.jpg",
+  "approved": true
  }
 ]
