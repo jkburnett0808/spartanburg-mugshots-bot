@@ -1,0 +1,46 @@
+name: Watch the sheriff's bookings page
+
+# Records whether the page is up and still getting new mugshots, in status.json on the
+# `source-status` branch. Claude reads that file and alerts Joey. Nothing is posted here.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13,43 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-source
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      STALE_HOURS: ${{ vars.STALE_HOURS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check the page
+        run: |
+          mkdir -p /tmp/status
+          # A missing branch means a first run; any other fetch failure must not reset the history.
+          if [ -n "$(git ls-remote --heads origin source-status)" ]; then
+            git fetch -q --depth 1 origin source-status
+            git show FETCH_HEAD:status.json > /tmp/status/status.json
+          fi
+          python -m mugbot.watch /tmp/status/status.json
+      - name: Save the status (one commit, replaced each time)
+        run: |
+          git config user.name "mugbot"
+          git config user.email "mugbot@users.noreply.github.com"
+          blob=$(git hash-object -w /tmp/status/status.json)
+          tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Source status")
+          git push -q --force origin "$commit:refs/heads/source-status"

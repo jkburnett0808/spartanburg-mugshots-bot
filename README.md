@@ -126,3 +126,10 @@ Each daily Reel also goes to TikTok through TikTok's official Content Posting AP
 
 Optional variable `TIKTOK_HASHTAGS` overrides the default
 `#Spartanburg #SpartanburgSC #UpstateSC #SouthCarolina #mugshots`.
+
+## Alert when the sheriff's page breaks
+
+`watch-source.yml` checks the bookings page every 30 minutes and saves the result in `status.json`
+on the `source-status` branch. `down` = it failed to load for about 14 minutes; `stale` = no new
+booking for 10 hours (repo variable `STALE_HOURS`). A scheduled Claude task reads it and alerts Joey.
+A ready-made post for each case is in `mugbot/source_posts.py`; it only goes out after Joey approves.
