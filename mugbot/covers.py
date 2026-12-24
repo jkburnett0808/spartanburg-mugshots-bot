@@ -697,8 +697,8 @@ def phone_alert(t, day_text, count, part, parts, faces, handle):
     n = min(6, len(faces))
     for i in range(n):
         r_, c_ = divmod(i, 3)
-        x, yy = 240 + c_ * 205, 660 + r_ * 235
-        img.paste(_fitface(faces[i], 190, 220), (x, yy))
+        x, yy = 250 + c_ * 200, 640 + r_ * 212
+        img.paste(_fitface(faces[i], 180, 200), (x, yy))
     _swipe_line(d, H - 250, accent if accent != bg else fg, part, parts, 48)
     d.rectangle([0, H - 150, W, H], fill=bg)
     _footer(img, d, bg, handle, tape=False)
