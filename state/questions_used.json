@@ -294,5 +294,19 @@
   "q": "Post this in your Upstate neighborhood group 📲",
   "style": "short",
   "caption": "Christmas Eve line-up 👉 (19) Post this in your Upstate neighborhood group 📲"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "pm-carousel",
+  "q": "Send this to your Upstate family chat before Santa shows up 📲",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County this Christmas Eve afternoon: 6 more bookings 👇 Swipe to see who 👉 Send this to your Upstate family chat before Santa shows up 📲"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "pm-reel",
+  "q": "Pass it around the Christmas Eve party chat 📲",
+  "style": "number first",
+  "caption": "6. That's the Christmas Eve afternoon count in Spartanburg County. Watch the line-up 👇 Pass it around the Christmas Eve party chat 📲"
  }
 ]
