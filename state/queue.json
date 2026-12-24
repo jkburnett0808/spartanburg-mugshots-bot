@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10990.jpg"
+  "card": "cards/26-10990.jpg",
+  "approved": true,
+  "carousel_caption": "Across Spartanburg County this Christmas Eve afternoon: 6 more bookings 👇 Swipe to see who 👉 Send this to your Upstate family chat before Santa shows up 📲"
  },
  {
   "booking_number": "26-10991",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10991.jpg"
+  "card": "cards/26-10991.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10992",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10992.jpg"
+  "card": "cards/26-10992.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10993",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10993.jpg"
+  "card": "cards/26-10993.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10994",
@@ -138,7 +143,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10994.jpg"
+  "card": "cards/26-10994.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-10995",
@@ -162,6 +168,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-10995.jpg"
+  "card": "cards/26-10995.jpg",
+  "approved": true
  }
 ]
