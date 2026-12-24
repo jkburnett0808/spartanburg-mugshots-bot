@@ -60,5 +60,108 @@
    }
   ],
   "card": "cards/26-10991.jpg"
+ },
+ {
+  "booking_number": "26-10992",
+  "name": "Roger Dale Mccraw",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10992.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/03/76803/26122411421100.jpeg",
+  "inmate_number": "76803",
+  "dob": "12/18/64",
+  "race_gender": "White / Male",
+  "height": "6'00\"",
+  "weight": "200",
+  "arrested": "12/24/2026 11:06",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260356",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10992.jpg"
+ },
+ {
+  "booking_number": "26-10993",
+  "name": "Donald Keith Heatherly",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10993.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/06/193406/26122411435000.jpeg",
+  "inmate_number": "193406",
+  "dob": "07/06/78",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "165",
+  "arrested": "12/24/2026 11:08",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "Probation & Parol office",
+    "warrant": "W42260792",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10993.jpg"
+ },
+ {
+  "booking_number": "26-10994",
+  "name": "Zearreehia Fantazia Dashayla Morgan",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10994.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/96/535796/26122412122600.jpeg",
+  "inmate_number": "535796",
+  "dob": "12/20/00",
+  "race_gender": "Black / Female",
+  "height": "5'04\"",
+  "weight": "150",
+  "arrested": "12/24/2026 12:04",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20252581001173",
+    "bond": "0.00"
+   },
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20252581001175",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10994.jpg"
+ },
+ {
+  "booking_number": "26-10995",
+  "name": "Peyton Guy Staggs",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-10995.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/11/254411/26122412141000.jpeg",
+  "inmate_number": "254411",
+  "dob": "12/23/00",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "165",
+  "arrested": "12/24/2026 12:14",
+  "released": "In custody",
+  "agency": "Probation and Parole",
+  "charges": [
+   {
+    "statute": "24-21-0450 3329",
+    "offense": "PROBATION VIOLATION",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "W42260946",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-10995.jpg"
  }
 ]
