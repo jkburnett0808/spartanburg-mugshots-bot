@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11006.jpg"
+  "card": "cards/26-11006.jpg",
+  "approved": true,
+  "carousel_caption": "Christmas afternoon line-up 👉 (6) Swipe to see who. Pass this along during the post-dinner food coma 📲"
  },
  {
   "booking_number": "26-11012",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11012.jpg"
+  "card": "cards/26-11012.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11013",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11013.jpg"
+  "card": "cards/26-11013.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11014",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11014.jpg"
+  "card": "cards/26-11014.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11015",
@@ -131,7 +136,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11015.jpg"
+  "card": "cards/26-11015.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11016",
@@ -169,6 +175,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11016.jpg"
+  "card": "cards/26-11016.jpg",
+  "approved": true
  }
 ]
