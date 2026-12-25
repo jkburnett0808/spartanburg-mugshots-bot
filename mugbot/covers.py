@@ -144,11 +144,14 @@ def face_grid(t, day_text, count, part, parts, faces, handle):
     img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
     cw, ch, gap, top = 352, 330, 12, 18
-    for i in range(9):
+    # Fill the fully visible top and bottom rows first, so with 6 or fewer people
+    # nobody shows twice; the middle row is mostly hidden behind the band.
+    slots = [0, 1, 2, 6, 7, 8, 3, 4, 5]
+    for k, i in enumerate(slots):
         r, c = divmod(i, 3)
         x, y = 6 + c * (cw + gap // 2 + 1), top + r * (ch + gap)
         if faces:
-            img.paste(_fitface(faces[i % len(faces)], cw, ch), (x, y))
+            img.paste(_fitface(faces[k % len(faces)], cw, ch), (x, y))
         else:
             d.rectangle([x, y, x + cw, y + ch], fill=_shade(bg, 30))
     # darken the grid a touch so the band pops
