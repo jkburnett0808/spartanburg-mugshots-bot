@@ -176,9 +176,15 @@ def copy_today():
     media = ig._get(f"{uid}/media", fields="id,caption,media_type,media_product_type,media_url,timestamp,children{media_url,media_type}", limit=25).get("data", [])
     today = datetime.now(tz).date()
     todays = [m for m in media if datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(tz).date() == today]
+    only = os.environ.get("FB_COPY_IDS", "").split()
+    if only:  # re-copy just the Instagram posts whose cross-post failed
+        todays = [m for m in todays if m["id"] in only]
     page = FacebookPage.from_env()
     for m in sorted(todays, key=lambda m: m["timestamp"]):
         cap = m.get("caption") or ""
+        if only:
+            reel = m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO"
+            cap = fb_short(cap, fb_tags(1, reel, datetime.now(tz)))
         if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO":
             fid = page.post_reel(m["media_url"], cap)
         else:

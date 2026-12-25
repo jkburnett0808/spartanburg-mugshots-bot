@@ -10,6 +10,10 @@ on:
         type: choice
         options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search, tiktok-check, tiktok-post-latest, tiktok-video]
         default: run
+      ids:
+        description: "fb-copy-today only: Instagram media ids to copy (space-separated); empty = all of today's"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -70,6 +74,8 @@ jobs:
 
       - name: Copy today's Instagram posts to the Facebook Page
         if: github.event.inputs.step == 'fb-copy-today'
+        env:
+          FB_COPY_IDS: ${{ github.event.inputs.ids }}
         run: python -m mugbot.main fb-copy-today
 
       - name: Add the full hashtag list to recent Facebook posts
