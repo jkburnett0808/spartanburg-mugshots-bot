@@ -28,7 +28,9 @@
     "bond": "3000.00"
    }
   ],
-  "card": "cards/26-11017.jpg"
+  "card": "cards/26-11017.jpg",
+  "approved": true,
+  "carousel_caption": "8. That's how many got booked in Spartanburg County since Christmas night. Swipe to see who 👉 Send this to your Upstate weekend group chat 📲"
  },
  {
   "booking_number": "26-11018",
@@ -52,7 +54,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-11018.jpg"
+  "card": "cards/26-11018.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11019",
@@ -76,7 +79,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-11019.jpg"
+  "card": "cards/26-11019.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11020",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11020.jpg"
+  "card": "cards/26-11020.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11021",
@@ -131,7 +136,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11021.jpg"
+  "card": "cards/26-11021.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11022",
@@ -162,7 +168,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11022.jpg"
+  "card": "cards/26-11022.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11023",
@@ -186,7 +193,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11023.jpg"
+  "card": "cards/26-11023.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11024",
@@ -231,6 +239,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11024.jpg"
+  "card": "cards/26-11024.jpg",
+  "approved": true
  }
 ]
