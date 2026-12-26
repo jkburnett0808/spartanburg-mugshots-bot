@@ -383,9 +383,13 @@ def tape_x(t, day_text, count, part, parts, faces, handle):
     img = Image.new("RGB", (W, H), bg)
     if faces:
         cw, ch = 270, 338
-        for i in range(16):
-            r, c = divmod(i, 4)
-            img.paste(_fitface(faces[i % len(faces)], cw, ch), (c * cw, r * ch))
+        # Most visible rows first (top, then the one below the headline box). Once
+        # 8+ people fill those, leave the half-hidden rows plain instead of repeating faces.
+        rows = [0, 2, 1, 3]
+        n = 16 if len(faces) >= 16 else (len(faces) if len(faces) >= 8 else 16)
+        for k in range(n):
+            r, c = rows[k // 4], k % 4
+            img.paste(_fitface(faces[k % len(faces)], cw, ch), (c * cw, r * ch))
         dark = Image.new("RGBA", (W, H), bg + (90,))
         img.paste(dark, (0, 0), dark)
     d = ImageDraw.Draw(img)

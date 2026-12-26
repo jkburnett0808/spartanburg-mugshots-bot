@@ -336,5 +336,19 @@
   "q": "Share it in your Upstate holiday group 📲",
   "style": "county-wide",
   "caption": "Across Spartanburg County this Christmas afternoon: 6 more bookings 👇 Share it in your Upstate holiday group 📲"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "am-carousel",
+  "q": "Send this to your Upstate weekend group chat 📲",
+  "style": "number first",
+  "caption": "8. That's how many got booked in Spartanburg County since Christmas night. Swipe to see who 👉 Send this to your Upstate weekend group chat 📲"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "am-reel",
+  "q": "Share it in your local Spartanburg page 📲",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS: 8 booked overnight the day after Christmas 👇 Share it in your local Spartanburg page 📲"
  }
 ]
