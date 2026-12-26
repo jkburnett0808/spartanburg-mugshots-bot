@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11025.jpg"
+  "card": "cards/26-11025.jpg",
+  "approved": true,
+  "carousel_caption": "Leftover turkey sandwiches for lunch, fresh bookings for the afternoon. 5 more in Spartanburg County since this morning. Swipe to see who 👉 Send this to whoever's still working through the Christmas leftovers 📲"
  },
  {
   "booking_number": "26-11026",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11026.jpg"
+  "card": "cards/26-11026.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11027",
@@ -69,7 +72,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11027.jpg"
+  "card": "cards/26-11027.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11028",
@@ -93,7 +97,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11028.jpg"
+  "card": "cards/26-11028.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11029",
@@ -117,6 +122,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11029.jpg"
+  "card": "cards/26-11029.jpg",
+  "approved": true
  }
 ]
