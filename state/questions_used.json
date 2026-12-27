@@ -364,5 +364,19 @@
   "q": "Text it to your day-after-Christmas shopping buddy 📲",
   "style": "short",
   "caption": "This afternoon's line-up 👉 (5) Text it to your day-after-Christmas shopping buddy 📲"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "am-carousel",
+  "q": "Share this in your Sunday morning group chat 📲",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County since Saturday afternoon: 19 bookings 👇 Swipe to see who 👉 Share this in your Sunday morning group chat 📲"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "am-reel",
+  "q": "Pass this along to your Upstate church-lunch crew 📲",
+  "style": "joke first",
+  "caption": "Christmas weekend's almost over, but the booking desk never takes a holiday. 19 booked overnight in Spartanburg County 👇 Pass this along to your Upstate church-lunch crew 📲"
  }
 ]
