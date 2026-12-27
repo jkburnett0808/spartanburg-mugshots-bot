@@ -35,7 +35,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11049.jpg"
+  "card": "cards/26-11049.jpg",
+  "approved": true,
+  "carousel_caption": "SPARTANBURG BOOKINGS: 6 more since this morning. Swipe to see who 👉 Drop this in your Sunday dinner group chat 📲"
  },
  {
   "booking_number": "26-11050",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11050.jpg"
+  "card": "cards/26-11050.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11051",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11051.jpg"
+  "card": "cards/26-11051.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11052",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11052.jpg"
+  "card": "cards/26-11052.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11053",
@@ -131,7 +136,8 @@
     "bond": "647.50"
    }
   ],
-  "card": "cards/26-11053.jpg"
+  "card": "cards/26-11053.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11054",
@@ -155,6 +161,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11054.jpg"
+  "card": "cards/26-11054.jpg",
+  "approved": true
  }
 ]
