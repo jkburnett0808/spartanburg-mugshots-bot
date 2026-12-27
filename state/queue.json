@@ -36,5 +36,125 @@
    }
   ],
   "card": "cards/26-11049.jpg"
+ },
+ {
+  "booking_number": "26-11050",
+  "name": "Brooklyn Starr Massey",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11050.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/38/87938/26122708082100.jpeg",
+  "inmate_number": "87938",
+  "dob": "02/26/90",
+  "race_gender": "White / Female",
+  "height": "5'03\"",
+  "weight": "215",
+  "arrested": "12/27/2026 08:06",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "00-00-0000",
+    "offense": "OTHER JURISDICTION",
+    "court": "",
+    "warrant": "",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11050.jpg"
+ },
+ {
+  "booking_number": "26-11051",
+  "name": "Landen Paul Nott",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11051.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/58/572458/26122709265200.jpeg",
+  "inmate_number": "572458",
+  "dob": "09/10/04",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "190",
+  "arrested": "12/27/2026 09:00",
+  "released": "12/27/2026 12:27",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "56-05-1520(G)(4) 2103",
+    "offense": "SPEEDING > 25 MPH OVER LIMIT",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "20260780037623",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11051.jpg"
+ },
+ {
+  "booking_number": "26-11052",
+  "name": "Charles Foster Alexander",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11052.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/41/300441/26122710305400.jpeg",
+  "inmate_number": "300441",
+  "dob": "11/07/69",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "170",
+  "arrested": "12/27/2026 10:29",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "FACT BW",
+    "offense": "FAMILY CT B/W",
+    "court": "FAMILY COURT",
+    "warrant": "FCBW2006DR4202941P002",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11052.jpg"
+ },
+ {
+  "booking_number": "26-11053",
+  "name": "James Carson Sprouse",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11053.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/29/62129/26122712100500.jpeg",
+  "inmate_number": "62129",
+  "dob": "09/14/79",
+  "race_gender": "White / Male",
+  "height": "6'04\"",
+  "weight": "200",
+  "arrested": "12/27/2026 11:51",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581102187",
+    "bond": "647.50"
+   }
+  ],
+  "card": "cards/26-11053.jpg"
+ },
+ {
+  "booking_number": "26-11054",
+  "name": "Jaime Alexis Perez-garcia",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11054.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/30/515530/26122713081300.jpeg",
+  "inmate_number": "515530",
+  "dob": "12/09/97",
+  "race_gender": "Unknown / Male",
+  "height": "5'09\"",
+  "weight": "175",
+  "arrested": "12/27/2026 13:03",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "bw20242351138205",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11054.jpg"
  }
 ]
