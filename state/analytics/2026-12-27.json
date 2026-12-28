@@ -1,0 +1,503 @@
+{
+ "generated": "2026-12-27T20:51:27.729083-05:00",
+ "window": [
+  "2026-12-26T20:51:27.729083-05:00",
+  "2026-12-27T20:51:27.729083-05:00"
+ ],
+ "profile": {
+  "id": "17841470988567038",
+  "followers_count": 70,
+  "follows_count": 10,
+  "media_count": 123,
+  "username": "spartanburg_mugshots"
+ },
+ "followers_change": 1,
+ "account_24h": {
+  "reach": 744,
+  "views": 1260,
+  "accounts_engaged": 8,
+  "total_interactions": 9,
+  "likes": 7,
+  "comments": 0,
+  "shares": 1,
+  "saves": 1,
+  "profile_links_taps": 0,
+  "follows_and_unfollows": null
+ },
+ "posts_7d": [
+  {
+   "id": "18124874272975975",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhdwhpbB8pP/",
+   "posted": "2026-12-27T15:13:09-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 27 \u00b7 PM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 110,
+    "views": 137,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4331,
+    "ig_reels_video_view_total_time": 480803
+   }
+  },
+  {
+   "id": "17913283143334568",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhdvUWOl-pY/",
+   "posted": "2026-12-27T15:02:16-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 27 \u00b7 PM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 19,
+    "views": 48,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18038893331673058",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhdB16FheDk/",
+   "posted": "2026-12-27T08:25:12-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 27 \u00b7 AM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 111,
+    "views": 129,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 4860,
+    "ig_reels_video_view_total_time": 549237
+   }
+  },
+  {
+   "id": "18141095809669685",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhdAkgkIH9o/",
+   "posted": "2026-12-27T08:13:44-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sun, Dec 27 \u00b7 AM",
+   "likes": 3,
+   "comments": 0,
+   "insights": {
+    "reach": 38,
+    "views": 70,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saved": 1,
+    "total_interactions": 4
+   }
+  },
+  {
+   "id": "18129999847713546",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhbNBi9I44H/",
+   "posted": "2026-12-26T15:24:29-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 26 \u00b7 PM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 117,
+    "views": 147,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 4025,
+    "ig_reels_video_view_total_time": 475023
+   }
+  },
+  {
+   "id": "18142726174634817",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhbLs9sF1wB/",
+   "posted": "2026-12-26T15:12:35-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 26 \u00b7 PM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 30,
+    "views": 63,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "18233461705338142",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/Dhac9-5ptyh/",
+   "posted": "2026-12-26T08:24:34-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 26 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 41,
+    "views": 53,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 7798,
+    "ig_reels_video_view_total_time": 311954
+   }
+  },
+  {
+   "id": "17999942643080938",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhabqhNJX1x/",
+   "posted": "2026-12-26T08:12:48-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Sat, Dec 26 \u00b7 AM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 61,
+    "views": 120,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 2
+   }
+  },
+  {
+   "id": "18122866451012786",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhYnEgexREC/",
+   "posted": "2026-12-25T15:14:19-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 25 \u00b7 PM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 138,
+    "views": 153,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3921,
+    "ig_reels_video_view_total_time": 529462
+   }
+  },
+  {
+   "id": "18086844704425365",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhYlvSYo60y/",
+   "posted": "2026-12-25T15:02:23-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 25 \u00b7 PM",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 67,
+    "views": 118,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3
+   }
+  },
+  {
+   "id": "18137890111770021",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhX4Xq6MySu/",
+   "posted": "2026-12-25T08:26:16-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 25 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 47,
+    "views": 54,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 5246,
+    "ig_reels_video_view_total_time": 241357
+   }
+  },
+  {
+   "id": "18153635152577242",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhX29IMjX44/",
+   "posted": "2026-12-25T08:13:34-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Fri, Dec 25 \u00b7 AM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 45,
+    "views": 107,
+    "likes": 1,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "total_interactions": 2
+   }
+  },
+  {
+   "id": "18473792992143070",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhWCggpttQY/",
+   "posted": "2026-12-24T15:16:19-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Thu, Dec 24 \u00b7 PM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 99,
+    "views": 122,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 3616,
+    "ig_reels_video_view_total_time": 372488
+   }
+  },
+  {
+   "id": "18133973248848542",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhWBB5ymK3b/",
+   "posted": "2026-12-24T15:03:08-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Thu, Dec 24 \u00b7 PM",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 40,
+    "views": 83,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3
+   }
+  },
+  {
+   "id": "18119283734182311",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhVTrartcH6/",
+   "posted": "2026-12-24T08:27:08-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Thu, Dec 24 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 65,
+    "views": 76,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3962,
+    "ig_reels_video_view_total_time": 273380
+   }
+  },
+  {
+   "id": "17925554745464824",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhVSKV1jnlp/",
+   "posted": "2026-12-24T08:13:31-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Thu, Dec 24 \u00b7 AM",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 50,
+    "views": 99,
+    "likes": 2,
+    "comments": 0,
+    "shares": 1,
+    "saved": 0,
+    "total_interactions": 4
+   }
+  },
+  {
+   "id": "18137221040480051",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhTdkH3AqpJ/",
+   "posted": "2026-12-23T15:15:04-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Wed, Dec 23 \u00b7 PM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 141,
+    "views": 168,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 5134,
+    "ig_reels_video_view_total_time": 708605
+   }
+  },
+  {
+   "id": "18084120332412210",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhTcHr-jWza/",
+   "posted": "2026-12-23T15:02:07-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Wed, Dec 23 \u00b7 PM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 48,
+    "views": 78,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  },
+  {
+   "id": "18117109472231947",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhStiesBPI7/",
+   "posted": "2026-12-23T08:15:24-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Wed, Dec 23 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 141,
+    "views": 167,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4470,
+    "ig_reels_video_view_total_time": 621408
+   }
+  },
+  {
+   "id": "18050036552835565",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhSsLAbDHzY/",
+   "posted": "2026-12-23T08:03:05-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Wed, Dec 23 \u00b7 AM",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 72,
+    "views": 128,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3
+   }
+  },
+  {
+   "id": "18139792189670640",
+   "type": "IMAGE",
+   "permalink": "https://www.instagram.com/p/DhRO5PXl1xE/",
+   "posted": "2026-12-22T18:28:05-05:00",
+   "first_line": "Not a Spartanburg booking, but one you'll recognize \ud83d\udef9",
+   "likes": 2,
+   "comments": 0,
+   "insights": {
+    "reach": 82,
+    "views": 144,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 3
+   }
+  },
+  {
+   "id": "17976699465031825",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhQ4rniKzrz/",
+   "posted": "2026-12-22T15:14:21-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Tue, Dec 22 \u00b7 PM",
+   "likes": 1,
+   "comments": 2,
+   "insights": {
+    "reach": 276,
+    "views": 296,
+    "likes": 1,
+    "comments": 2,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 5,
+    "ig_reels_avg_watch_time": 3730,
+    "ig_reels_video_view_total_time": 973555
+   }
+  },
+  {
+   "id": "18117575468236363",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhQ3Vhbmv7b/",
+   "posted": "2026-12-22T15:02:12-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Tue, Dec 22 \u00b7 PM",
+   "likes": 1,
+   "comments": 0,
+   "insights": {
+    "reach": 53,
+    "views": 122,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1
+   }
+  },
+  {
+   "id": "17961757878298053",
+   "type": "REEL",
+   "permalink": "https://www.instagram.com/reel/DhQJ3gbwsTi/",
+   "posted": "2026-12-22T08:25:16-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Tue, Dec 22 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 94,
+    "views": 101,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3719,
+    "ig_reels_video_view_total_time": 342235
+   }
+  },
+  {
+   "id": "18106658996422817",
+   "type": "CAROUSEL_ALBUM",
+   "permalink": "https://www.instagram.com/p/DhQIjPqj0yT/",
+   "posted": "2026-12-22T08:13:20-05:00",
+   "first_line": "\ud83d\udccd Spartanburg County, SC \u00b7 arrests \u00b7 Tue, Dec 22 \u00b7 AM",
+   "likes": 0,
+   "comments": 0,
+   "insights": {
+    "reach": 45,
+    "views": 74,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 0
+   }
+  }
+ ]
+}
