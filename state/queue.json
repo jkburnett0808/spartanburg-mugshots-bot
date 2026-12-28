@@ -21,7 +21,9 @@
     "bond": "5000.00"
    }
   ],
-  "card": "cards/26-11063.jpg"
+  "card": "cards/26-11063.jpg",
+  "approved": true,
+  "carousel_caption": "Monday's almost done, and so are the holiday leftovers. 4 more booked in Spartanburg County since this morning. Swipe to see who 👉 Send this to your Upstate after-work group chat 📲"
  },
  {
   "booking_number": "26-11064",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11064.jpg"
+  "card": "cards/26-11064.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11065",
@@ -69,7 +72,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11065.jpg"
+  "card": "cards/26-11065.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11066",
@@ -93,6 +97,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11066.jpg"
+  "card": "cards/26-11066.jpg",
+  "approved": true
  }
 ]
