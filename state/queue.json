@@ -1,1 +1,98 @@
-[]
+[
+ {
+  "booking_number": "26-11063",
+  "name": "Jacob Tyler Ross",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11063.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/03/447903/26122806340000.jpeg",
+  "inmate_number": "447903",
+  "dob": "06/05/97",
+  "race_gender": "Black / Male",
+  "height": "5'11\"",
+  "weight": "192",
+  "arrested": "12/28/2026 07:20",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "23-03-0470 2435",
+    "offense": "SEX OFF REG-NOT FILING 3D SUB",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210100977",
+    "bond": "5000.00"
+   }
+  ],
+  "card": "cards/26-11063.jpg"
+ },
+ {
+  "booking_number": "26-11064",
+  "name": "Christopher Roman Neal",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11064.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/52/572452/26122808370400.jpeg",
+  "inmate_number": "572452",
+  "dob": "01/20/98",
+  "race_gender": "Black / Male",
+  "height": "6'03\"",
+  "weight": "240",
+  "arrested": "12/28/2026 08:09",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-25-0020 3812",
+    "offense": "Domestic Violence, 2nd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203966",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11064.jpg"
+ },
+ {
+  "booking_number": "26-11065",
+  "name": "Rashad Lamont Lawson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11065.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/97/483497/26122811522600.jpeg",
+  "inmate_number": "483497",
+  "dob": "05/30/97",
+  "race_gender": "Black / Male",
+  "height": "6'00\"",
+  "weight": "170",
+  "arrested": "12/28/2026 11:42",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "GSCT BW",
+    "offense": "GS CT BENCH WARRANT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "GSBW2022A4210207147",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11065.jpg"
+ },
+ {
+  "booking_number": "26-11066",
+  "name": "Charlestez C Anderson",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11066.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/02/460002/26122813042300.jpeg",
+  "inmate_number": "460002",
+  "dob": "10/04/76",
+  "race_gender": "Black / Female",
+  "height": "5'05\"",
+  "weight": "135",
+  "arrested": "12/28/2026 12:58",
+  "released": "In custody",
+  "agency": "Landrum Police Department",
+  "charges": [
+   {
+    "statute": "LAMU BW",
+    "offense": "LANDRUM MUN CT B/W",
+    "court": "LANDRUM MUNICIPAL COURT",
+    "warrant": "BW20221490003345",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11066.jpg"
+ }
+]
