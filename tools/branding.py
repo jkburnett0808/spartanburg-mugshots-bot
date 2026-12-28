@@ -14,7 +14,7 @@ import mugbot.render as R
 from mugbot.render import _font, YELLOW, RED, FG
 
 S = 720  # design square, centered on a 1080x1920 story canvas
-LABELS = [("MERCH", "SHOP"), ("DAILY", "9AM"), ("ABOUT", "#864"), ("FAQ", "ASK US")]
+LABELS = [("MERCH", "SHOP"), ("DAILY", "8 & 3"), ("ABOUT", "#864"), ("FAQ", "ASK US")]
 
 
 def neon(label, sub, k):
@@ -75,8 +75,51 @@ def chalk(label, sub, k):
     return img, bg
 
 
+def synthwave(label, sub, k):
+    """80s arcade / synthwave: purple sky, striped sun, neon grid floor."""
+    img = Image.new("RGB", (S, S)); d = ImageDraw.Draw(img)
+    for y in range(S):
+        t = y / S; d.line([0, y, S, y], fill=(int(30 + 60 * t), int(8 + 10 * t), int(60 + 40 * t)))
+    sun = Image.new("RGB", (300, 300)); sd = ImageDraw.Draw(sun)
+    for y in range(300):
+        t = y / 300; sd.line([0, y, 300, y], fill=(255, int(220 - 150 * t), int(60 + 120 * t)))
+    m = Image.new("L", (300, 300), 0); md = ImageDraw.Draw(m); md.ellipse([0, 0, 299, 299], fill=255)
+    for j in range(5): md.rectangle([0, 170 + j * 26, 300, 170 + j * 26 + 4 + j * 2], fill=0)
+    img.paste(sun, (S // 2 - 150, 90), m)
+    hz = 390; d.rectangle([0, hz, S, S], fill=(14, 4, 30))
+    grid = (255, 50, 200)
+    for i in range(-12, 13): d.line([S // 2 + i * 30, hz, S // 2 + i * 150, S], fill=grid, width=3)
+    y, step = hz, 8
+    while y < S: d.line([0, y, S, y], fill=grid, width=3); step = int(step * 1.35) + 2; y += step
+    g = Image.new("RGB", (S, S), (0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.text((S // 2, 470), label, font=_font(120, True), fill=(0, 240, 255), anchor="mm")
+    glow = g.filter(ImageFilter.GaussianBlur(14))
+    img = Image.fromarray(__import__("numpy").clip(__import__("numpy").asarray(img, dtype="int16") + __import__("numpy").asarray(glow, dtype="int16"), 0, 255).astype("uint8"))
+    d = ImageDraw.Draw(img)
+    d.text((S // 2 + 5, 475), label, font=_font(120, True), fill=(255, 40, 160), anchor="mm")
+    d.text((S // 2, 470), label, font=_font(120, True), fill=(230, 255, 255), anchor="mm")
+    d.text((S // 2, 600), sub, font=_font(54, True), fill=(255, 220, 90), anchor="mm")
+    return img, (14, 4, 30)
+
+
+def synthwave_banner():
+    BW, BH = 1920, 640
+    sq, _ = synthwave("", "", 0)
+    img = sq.resize((BW, BW)).crop((0, 640, BW, 640 + BH)); d = ImageDraw.Draw(img)
+    g = Image.new("RGB", (BW, BH), (0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.text((BW // 2, 220), "SPARTANBURG", font=_font(160, True), fill=(0, 240, 255), anchor="mm")
+    glow = g.filter(ImageFilter.GaussianBlur(20)); import numpy as np
+    img = Image.fromarray(np.clip(np.asarray(img, dtype="int16") + np.asarray(glow, dtype="int16"), 0, 255).astype("uint8")); d = ImageDraw.Draw(img)
+    d.text((BW // 2 + 7, 227), "SPARTANBURG", font=_font(160, True), fill=(255, 40, 160), anchor="mm")
+    d.text((BW // 2, 220), "SPARTANBURG", font=_font(160, True), fill=(235, 255, 255), anchor="mm")
+    d.rectangle([BW // 2 - 560, 380, BW // 2 + 560, 490], fill=(14, 4, 30), outline=(255, 50, 200), width=5)
+    d.text((BW // 2, 435), "MUGSHOTS MERCH · INSERT COIN", font=_font(58, True), fill=(255, 220, 90), anchor="mm")
+    return img, "Synthwave arcade"
+
+
 COVER_STYLES = [("Neon", neon), ("Booking placard", placard), ("Police tape", tape),
-                ("Sheriff star", star), ("Retro sunset", sunset), ("Chalkboard", chalk)]
+                ("Sheriff star", star), ("Retro sunset", sunset), ("Chalkboard", chalk),
+                ("80s synthwave", synthwave)]
 
 
 def banner(k):
@@ -118,16 +161,17 @@ def banner(k):
     return img, name
 
 
-def make_week(out: Path, week: int):
+def make_week(out: Path, week: int, style: str | None = None):
     out.mkdir(parents=True, exist_ok=True)
-    sname, fn = COVER_STYLES[week % len(COVER_STYLES)]
+    sname, fn = next((c for c in COVER_STYLES if style and c[0].lower() == style.lower()),
+                     COVER_STYLES[week % len(COVER_STYLES)])
     previews = []
     for k, (label, sub) in enumerate(LABELS):
         sq, bg = fn(label, sub, k)
         full = Image.new("RGB", (1080, 1920), bg); full.paste(sq.resize((1080, 1080)), (0, 420))
         full.save(out / f"highlight-{k + 1}-{label.lower()}.jpg", quality=93)
         previews.append(sq)
-    b, bname = banner(week)
+    b, bname = synthwave_banner() if fn is synthwave else banner(week)
     b.save(out / "store-banner.jpg", quality=93)
     sheet = Image.new("RGB", (1240, 300 + 440), (255, 255, 255))
     for k, sq in enumerate(previews):
@@ -141,4 +185,5 @@ def make_week(out: Path, week: int):
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     week = int(sys.argv[2]) if len(sys.argv) > 2 else date.today().isocalendar()[1]
-    print(*make_week(out, week), sep=" | ")
+    style = sys.argv[3] if len(sys.argv) > 3 else None
+    print(*make_week(out, week, style), sep=" | ")
