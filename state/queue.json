@@ -21,7 +21,9 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-11055.jpg"
+  "card": "cards/26-11055.jpg",
+  "approved": true,
+  "carousel_caption": "Monday's line-up 👉 (8) Swipe to see who. Send this to your Spartanburg work group chat before the first meeting 📲"
  },
  {
   "booking_number": "26-11056",
@@ -73,7 +75,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11056.jpg"
+  "card": "cards/26-11056.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11057",
@@ -97,7 +100,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11057.jpg"
+  "card": "cards/26-11057.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11058",
@@ -121,7 +125,8 @@
     "bond": "647.50"
    }
   ],
-  "card": "cards/26-11058.jpg"
+  "card": "cards/26-11058.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11059",
@@ -180,7 +185,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11059.jpg"
+  "card": "cards/26-11059.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11060",
@@ -204,7 +210,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11060.jpg"
+  "card": "cards/26-11060.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11061",
@@ -242,7 +249,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11061.jpg"
+  "card": "cards/26-11061.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11062",
@@ -266,6 +274,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11062.jpg"
+  "card": "cards/26-11062.jpg",
+  "approved": true
  }
 ]
