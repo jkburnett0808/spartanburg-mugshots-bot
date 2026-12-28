@@ -406,5 +406,19 @@
   "q": "Share it with your Upstate neighbors on the street group 📲",
   "style": "county-wide",
   "caption": "Across Spartanburg County overnight: 8 bookings to start the last week of 2026 👇 Share it with your Upstate neighbors on the street group 📲"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "pm-carousel",
+  "q": "Send this to your Upstate after-work group chat 📲",
+  "style": "joke first",
+  "caption": "Monday's almost done, and so are the holiday leftovers. 4 more booked in Spartanburg County since this morning. Swipe to see who 👉 Send this to your Upstate after-work group chat 📲"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "pm-reel",
+  "q": "Share it with a friend who's still off work this week 📲",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS: 4 since breakfast 👇 Share it with a friend who's still off work this week 📲"
  }
 ]
