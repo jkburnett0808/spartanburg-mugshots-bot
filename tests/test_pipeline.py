@@ -129,3 +129,22 @@ def test_facebook_carousel_builds_multi_photo_post(monkeypatch):
     fid = page.post_photos(["https://x/a.jpg", "https://x/b.jpg"], "cap")
     assert fid == "p3" and calls[2][0].endswith("/123/feed")
     assert _j.loads(calls[2][1]["attached_media[1]"]) == {"media_fbid": "p2"}
+
+
+def test_special_post_sends_all_images_as_one_carousel(monkeypatch, tmp_path):
+    import json
+    from mugbot import facebook, main
+    (tmp_path / "state").mkdir()
+    req = tmp_path / "state" / "special_post.json"
+    req.write_text(json.dumps({"images": ["cards/a.jpg", "cards/b.jpg"], "caption": "new tees", "fb_caption": "fb tees"}))
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://x.test")
+    sent = {}
+    monkeypatch.setattr(main.Instagram, "resolve_user_id", lambda self: "1")
+    monkeypatch.setattr(main.Instagram, "post_carousel", lambda self, urls, cap: sent.update(ig=(urls, cap)) or "9")
+    monkeypatch.setattr(facebook, "crosspost", lambda kind, urls, cap, log=print: sent.update(fb=(urls, cap)))
+    monkeypatch.setattr(main, "crosspost", lambda kind, urls, cap, log=print: sent.update(fb=(urls, cap)))
+    main.special_post()
+    urls = ["https://x.test/cards/a.jpg", "https://x.test/cards/b.jpg"]
+    assert sent == {"ig": (urls, "new tees"), "fb": (urls, "fb tees")}
+    assert not req.exists()

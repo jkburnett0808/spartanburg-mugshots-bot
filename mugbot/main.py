@@ -397,16 +397,24 @@ def reel_only():
 
 
 def special_post():
-    """Post one image from state/special_post.json: {"image": "cards/x.jpg", "caption": ...} (e.g. Throwback Thursday)."""
+    """Post a one-off from state/special_post.json (e.g. Throwback Thursday, new merch).
+
+    {"image": "cards/x.jpg", "caption": ...} or {"images": [...], "caption": ...} for a carousel
+    of up to 20. "fb_caption" (optional) is used on Facebook as is, without the booking disclaimer.
+    """
     req_path = ROOT / "state" / "special_post.json"
     req = json.loads(req_path.read_text())
     ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
     ig.resolve_user_id()
-    url = _image_url({"card": req["image"], "photo_url": ""})
-    media_id = ig.post_image(url, req["caption"])
+    images = req.get("images") or [req["image"]]
+    if len(images) > 20:
+        sys.exit("Instagram allows at most 20 images in a carousel")
+    urls = [_image_url({"card": i, "photo_url": ""}) for i in images]
+    media_id = ig.post_carousel(urls, req["caption"])
     log(f"posted special {media_id}")
     from .facebook import fb_short, fb_tags
-    crosspost("photos", [url], fb_short(req["caption"], fb_tags(day=datetime.now(TZ))), log)
+    fb_text = req.get("fb_caption") or fb_short(req["caption"], fb_tags(day=datetime.now(TZ)))
+    crosspost("photos", urls, fb_text, log)
     req_path.unlink()
 
 
