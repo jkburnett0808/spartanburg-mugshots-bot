@@ -166,3 +166,31 @@ def test_finished_video_posts_as_is_without_tiktok(monkeypatch, tmp_path):
     main.reel_only()
     assert sent == [("ig", "https://x.test/cards/x.mp4", "tees"), ("reel", "https://x.test/cards/x.mp4", "tees")]
     assert not req.exists()
+
+
+def test_reel_comment_goes_on_both_and_failure_does_not_stop(monkeypatch, tmp_path):
+    import json
+    from mugbot import main
+    (tmp_path / "state").mkdir()
+    req = tmp_path / "state" / "reel_request.json"
+    req.write_text(json.dumps({"video": "cards/x.mp4", "caption": "tees", "comment": "song by X"}))
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://x.test")
+    sent = []
+    monkeypatch.setattr(main.Instagram, "resolve_user_id", lambda self: "1")
+    monkeypatch.setattr(main.Instagram, "post_reel", lambda self, url, cap: "9")
+    monkeypatch.setattr(main, "crosspost", lambda *a, **k: "77")
+
+    def boom(self, path, **data):
+        sent.append((path, data["message"]))
+        raise RuntimeError("no permission")
+    monkeypatch.setattr(main.Instagram, "_post", boom)
+
+    class Page:
+        def comment(self, oid, text):
+            sent.append((oid, text))
+            return "c1"
+    monkeypatch.setattr(main.FacebookPage, "from_env", classmethod(lambda cls: Page()))
+    main.reel_only()
+    assert sent == [("9/comments", "song by X"), ("77", "song by X")]
+    assert not req.exists()

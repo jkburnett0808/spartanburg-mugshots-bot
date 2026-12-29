@@ -58,6 +58,10 @@ class FacebookPage:
             data[f"attached_media[{n}]"] = json.dumps({"media_fbid": fbid})
         return _check(requests.post(f"{API}/{self.page_id}/feed", data=data, timeout=120))["id"]
 
+    def comment(self, object_id: str, text: str) -> str:
+        return _check(requests.post(f"{API}/{object_id}/comments", data={
+            "message": text, "access_token": self.token}, timeout=60))["id"]
+
     def post_reel(self, video_url: str, caption: str) -> str:
         """Publish a Facebook Reel from a public video URL; falls back to a regular Page video."""
         try:

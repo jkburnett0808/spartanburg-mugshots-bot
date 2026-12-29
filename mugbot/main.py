@@ -34,7 +34,7 @@ CARDS = ROOT / "cards"
 TZ = ZoneInfo("America/New_York")
 
 
-from .facebook import crosspost
+from .facebook import FacebookPage, crosspost
 
 
 def env(name: str, default: str = "") -> str:
@@ -386,11 +386,25 @@ def dry_run():
         log("rendered", b.booking_number, b.name)
 
 
+def first_comment(ig, media_id: str, fb_id: str | None, text: str) -> None:
+    """Comment on our own new post. A failed comment never fails the run, so the post isn't sent twice."""
+    try:
+        log(f"instagram comment {ig._post(f'{media_id}/comments', message=text)['id']}")
+    except Exception as e:
+        log(f"instagram comment failed: {e}")
+    if fb_id:
+        try:
+            log(f"facebook comment {FacebookPage.from_env().comment(fb_id, text)}")
+        except Exception as e:
+            log(f"facebook comment failed: {e}")
+
+
 def reel_only():
     """Post a one-off reel from state/reel_request.json: {"caption": ..., "cards": [paths]}.
 
     {"video": "cards/x.mp4", "caption": ..., "fb_caption": ...} posts a finished video as is,
-    with no booking disclaimer and no TikTok cut (e.g. new merch).
+    with no booking disclaimer and no TikTok cut (e.g. new merch). "comment" (optional) is added
+    as the account's own comment on both.
     """
     req_path = ROOT / "state" / "reel_request.json"
     req = json.loads(req_path.read_text())
@@ -398,8 +412,11 @@ def reel_only():
     ig.resolve_user_id()
     if req.get("video"):
         video_url = _image_url({"card": req["video"], "photo_url": ""})
-        log(f"posted reel {ig.post_reel(video_url, req['caption'])}")
-        crosspost("reel", [video_url], req.get("fb_caption") or req["caption"], log)
+        media_id = ig.post_reel(video_url, req["caption"])
+        log(f"posted reel {media_id}")
+        fb_id = crosspost("reel", [video_url], req.get("fb_caption") or req["caption"], log)
+        if req.get("comment"):
+            first_comment(ig, media_id, fb_id, req["comment"])
     else:
         make_and_post_reel(ig, [{"card": c} for c in req["cards"]], req["caption"])
     req_path.unlink()
