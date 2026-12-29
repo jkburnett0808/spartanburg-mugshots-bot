@@ -148,3 +148,21 @@ def test_special_post_sends_all_images_as_one_carousel(monkeypatch, tmp_path):
     urls = ["https://x.test/cards/a.jpg", "https://x.test/cards/b.jpg"]
     assert sent == {"ig": (urls, "new tees"), "fb": (urls, "fb tees")}
     assert not req.exists()
+
+
+def test_finished_video_posts_as_is_without_tiktok(monkeypatch, tmp_path):
+    import json
+    from mugbot import main
+    (tmp_path / "state").mkdir()
+    req = tmp_path / "state" / "reel_request.json"
+    req.write_text(json.dumps({"video": "cards/x.mp4", "caption": "tees"}))
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://x.test")
+    sent = []
+    monkeypatch.setattr(main.Instagram, "resolve_user_id", lambda self: "1")
+    monkeypatch.setattr(main.Instagram, "post_reel", lambda self, url, cap: sent.append(("ig", url, cap)) or "9")
+    monkeypatch.setattr(main, "crosspost", lambda kind, urls, cap, log=print: sent.append((kind, urls[0], cap)))
+    monkeypatch.setattr(main, "make_and_post_reel", lambda *a: sent.append("rendered"))
+    main.reel_only()
+    assert sent == [("ig", "https://x.test/cards/x.mp4", "tees"), ("reel", "https://x.test/cards/x.mp4", "tees")]
+    assert not req.exists()

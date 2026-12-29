@@ -387,12 +387,21 @@ def dry_run():
 
 
 def reel_only():
-    """Post a one-off reel from state/reel_request.json: {"caption": ..., "cards": [paths]}."""
+    """Post a one-off reel from state/reel_request.json: {"caption": ..., "cards": [paths]}.
+
+    {"video": "cards/x.mp4", "caption": ..., "fb_caption": ...} posts a finished video as is,
+    with no booking disclaimer and no TikTok cut (e.g. new merch).
+    """
     req_path = ROOT / "state" / "reel_request.json"
     req = json.loads(req_path.read_text())
     ig = Instagram(env("IG_USER_ID"), env("IG_ACCESS_TOKEN"), env("IG_GRAPH_HOST"))
     ig.resolve_user_id()
-    make_and_post_reel(ig, [{"card": c} for c in req["cards"]], req["caption"])
+    if req.get("video"):
+        video_url = _image_url({"card": req["video"], "photo_url": ""})
+        log(f"posted reel {ig.post_reel(video_url, req['caption'])}")
+        crosspost("reel", [video_url], req.get("fb_caption") or req["caption"], log)
+    else:
+        make_and_post_reel(ig, [{"card": c} for c in req["cards"]], req["caption"])
     req_path.unlink()
 
 
