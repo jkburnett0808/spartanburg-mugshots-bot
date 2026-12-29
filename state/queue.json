@@ -1,1 +1,319 @@
-[]
+[
+ {
+  "booking_number": "26-11067",
+  "name": "Wilkes Reid Horne",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11067.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/22/263222/26122814435300.jpeg",
+  "inmate_number": "263222",
+  "dob": "06/28/64",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "270",
+  "arrested": "12/28/2026 14:36",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-03-0029 3410",
+    "offense": "ATTEMPTED MURDER",
+    "court": "",
+    "warrant": "2026A4210203979",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-23-0490 0549",
+    "offense": "POSS WEAPON DUR VIOLENT CRIME",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203980",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-11-0510 3416",
+    "offense": "MAL INJ PER PROP >$2000<$10000",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203981",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-03-0600(C)(1) 3412",
+    "offense": "ASSAULT & BATTERY 1ST DEG",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203982",
+    "bond": "0.00"
+   },
+   {
+    "statute": "16-11-0510 3415",
+    "offense": "MAL INJ PER PROP =<$2000",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203983",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11067.jpg"
+ },
+ {
+  "booking_number": "26-11068",
+  "name": "Nelson Lopez Cordero",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11068.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/92/572492/26122815490400.jpeg",
+  "inmate_number": "572492",
+  "dob": "05/11/90",
+  "race_gender": "White / Male",
+  "height": "5'06\"",
+  "weight": "180",
+  "arrested": "12/28/2026 15:46",
+  "released": "In custody",
+  "agency": "Inman Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "INMAN MUNICIPAL COURT",
+    "warrant": "20261301100509",
+    "bond": "232.50"
+   }
+  ],
+  "card": "cards/26-11068.jpg"
+ },
+ {
+  "booking_number": "26-11069",
+  "name": "Samora Ling Khwil Amarilla-maravilla",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11069.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/95/572495/26122817041200.jpeg",
+  "inmate_number": "572495",
+  "dob": "09/05/02",
+  "race_gender": "Asian / Male",
+  "height": "6'00\"",
+  "weight": "157",
+  "arrested": "12/28/2026 16:49",
+  "released": "12/28/2026 22:00",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262371182856",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11069.jpg"
+ },
+ {
+  "booking_number": "26-11070",
+  "name": "Donnie Lavell Lindsey",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11070.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/47/499847/26122817364200.jpeg",
+  "inmate_number": "499847",
+  "dob": "07/07/70",
+  "race_gender": "Black / Male",
+  "height": "6'00\"",
+  "weight": "148",
+  "arrested": "12/28/2026 17:35",
+  "released": "In custody",
+  "agency": "Cowpens Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203978",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11070.jpg"
+ },
+ {
+  "booking_number": "26-11071",
+  "name": "Donovan Franklin Rogers",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11071.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/61/26561/26122819403600.jpeg",
+  "inmate_number": "26561",
+  "dob": "03/28/87",
+  "race_gender": "Black / Male",
+  "height": "5'08\"",
+  "weight": "230",
+  "arrested": "12/28/2026 18:56",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "DUMU BW",
+    "offense": "DUNCAN MUN CT B/W",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "BW20260780035912",
+    "bond": "647.50"
+   },
+   {
+    "statute": "DUMU BW",
+    "offense": "DUNCAN MUN CT B/W",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "BW20260780035913",
+    "bond": "440.00"
+   },
+   {
+    "statute": "DUMU BW",
+    "offense": "DUNCAN MUN CT B/W",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "BW20260780035914",
+    "bond": "232.50"
+   },
+   {
+    "statute": "DUMU BW",
+    "offense": "DUNCAN MUN CT B/W",
+    "court": "DUNCAN MUNICIPAL COURT",
+    "warrant": "BW20260780035915",
+    "bond": "440.00"
+   }
+  ],
+  "card": "cards/26-11071.jpg"
+ },
+ {
+  "booking_number": "26-11072",
+  "name": "Lillian Denise Suber",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11072.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/24/188724/26122818333900.jpeg",
+  "inmate_number": "188724",
+  "dob": "04/10/69",
+  "race_gender": "Black / Female",
+  "height": "5'08\"",
+  "weight": "185",
+  "arrested": "12/28/2026 18:58",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "16-25-0020 3813",
+    "offense": "Domestic Violence, 3rd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "20262581111362",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11072.jpg"
+ },
+ {
+  "booking_number": "26-11073",
+  "name": "Jerry James Crenshaw",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11073.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/08/572508/26122822474900.jpeg",
+  "inmate_number": "572508",
+  "dob": "03/20/84",
+  "race_gender": "White / Male",
+  "height": "6'03\"",
+  "weight": "220",
+  "arrested": "12/28/2026 22:25",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-25-0020 3812",
+    "offense": "Domestic Violence, 2nd degree",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203984",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11073.jpg"
+ },
+ {
+  "booking_number": "26-11075",
+  "name": "Cameron Blake Lawter",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11075.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/23/57323/26122904224400.jpeg",
+  "inmate_number": "57323",
+  "dob": "12/18/91",
+  "race_gender": "White / Male",
+  "height": "5'09\"",
+  "weight": "133",
+  "arrested": "12/29/2026 00:20",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "22-05-0150 891",
+    "offense": "Breach / Breach of peace, nonaggravated in nature",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20262581111372",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11075.jpg"
+ },
+ {
+  "booking_number": "26-11076",
+  "name": "Bridgette Diane Yarbrough",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11076.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/28/200028/26122903350400.jpeg",
+  "inmate_number": "200028",
+  "dob": "11/01/95",
+  "race_gender": "White / Female",
+  "height": "5'11\"",
+  "weight": "200",
+  "arrested": "12/29/2026 03:30",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "43-35-0085 2657",
+    "offense": "EXP OF VULNERABLE ADULT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210101932",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-0750(B)(3) 4169",
+    "offense": "FAILURE TO STOP FOR A BLUE LIGHT, LEADING HIGH SPEED PURSUIT",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2026A4210203989",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0460 (A)(1)(B)",
+    "offense": "DUS 2D OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203988",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11076.jpg"
+ },
+ {
+  "booking_number": "26-11077",
+  "name": "Zechariah Nehemiah Pitts",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/26-11077.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/39/363639/26122904124100.jpeg",
+  "inmate_number": "363639",
+  "dob": "10/09/92",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "180",
+  "arrested": "12/29/2026 04:13",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571108031",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-0740 2488",
+    "offense": "DISOBEYING OFFICER DIRECTIONS",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571108029",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0190 2509",
+    "offense": "NO DL IN POSSESSION",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20262571108030",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/26-11077.jpg"
+ }
+]
