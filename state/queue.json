@@ -49,7 +49,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11067.jpg"
+  "card": "cards/26-11067.jpg",
+  "approved": true,
+  "carousel_caption": "10. That's how many got booked in Spartanburg County overnight. Swipe to see who 👉 Drop this in your Spartanburg moms group 📲"
  },
  {
   "booking_number": "26-11068",
@@ -73,7 +75,8 @@
     "bond": "232.50"
    }
   ],
-  "card": "cards/26-11068.jpg"
+  "card": "cards/26-11068.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11069",
@@ -97,7 +100,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11069.jpg"
+  "card": "cards/26-11069.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11070",
@@ -121,7 +125,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11070.jpg"
+  "card": "cards/26-11070.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11071",
@@ -166,7 +171,8 @@
     "bond": "440.00"
    }
   ],
-  "card": "cards/26-11071.jpg"
+  "card": "cards/26-11071.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11072",
@@ -190,7 +196,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11072.jpg"
+  "card": "cards/26-11072.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11073",
@@ -214,7 +221,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11073.jpg"
+  "card": "cards/26-11073.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11075",
@@ -238,7 +246,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11075.jpg"
+  "card": "cards/26-11075.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11076",
@@ -276,7 +285,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11076.jpg"
+  "card": "cards/26-11076.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11077",
@@ -314,6 +324,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11077.jpg"
+  "card": "cards/26-11077.jpg",
+  "approved": true
  }
 ]
