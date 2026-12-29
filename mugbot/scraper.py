@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-BASE = "https://mugshots.spartanburgsheriff.org/bookings/"
+BASE = "https://localhost:1/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; mugbot/1.0)"}
 
 

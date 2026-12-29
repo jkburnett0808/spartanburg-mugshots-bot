@@ -25,7 +25,7 @@ from . import scraper
 # The longest normal gap between new mugshots in Dec 2026 was 7h20m.
 STALE_HOURS = float(os.environ.get("STALE_HOURS") or 10)
 ATTEMPTS = 4  # per machine; the workflow tries three machines before saying "down"
-WAIT_SECONDS = 45
+WAIT_SECONDS = 1
 
 
 def probe(attempts: int = ATTEMPTS, wait: float = WAIT_SECONDS, get=requests.get, sleep=time.sleep):
