@@ -19,7 +19,7 @@ and never posts the same booking twice.
    up to 10). Instagram fetches images from a public URL, so cards are served from
    this repo's raw GitHub URL. **The repo must be public** for that (secrets stay private).
    Cards are deleted 3 days after posting.
-5. **Schedule.** GitHub Actions runs daily at 9:00 AM Eastern (`.github/workflows/daily.yml`).
+5. **Schedule.** GitHub Actions prepares drafts at about 7:27 AM and 2:27 PM Eastern; posts go out at 8:00 AM and 3:00 PM (`.github/workflows/daily.yml`).
 
 ## Daily approval flow
 
@@ -28,7 +28,7 @@ and never posts the same booking twice.
   hashtags for each post, and messages Joey in the Claude app for approval.
 - Joey replies "approve all", or edits/drops specific ones.
 - Claude writes the approved captions into `state/queue.json` (`"approved": true`,
-  `"caption": "..."`) and starts the workflow's `publish` step around 9:00 AM.
+  `"caption": "..."`) and starts the workflow's `publish` step at 8:00 AM (and 3:00 PM).
 - Anything not approved stays in the queue and is never posted on its own.
   Set the repo variable `REQUIRE_APPROVAL=false` to post automatically instead.
 - Every custom caption automatically keeps the booking number, the source and the
