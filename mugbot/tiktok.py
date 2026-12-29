@@ -199,7 +199,7 @@ def tiktok_caption(caption: str, day=None, n: int | None = None) -> str:
     q = q.replace(" COMMENT BELOW", "").replace(" COMMENT", "")
     q = q.capitalize().replace("spartanburg", "Spartanburg").replace("upstate", "Upstate")
     tags = _env("TIKTOK_HASHTAGS", "#spartanburg #upstatesc #spartanburgsc #southcarolina #mugshots")
-    return (f"🚨 {hook}\n{body}\n\n👇 {q} Tell us in the comments.\n\n"
+    return (f"{hook}\n{body}\n\n{q} Tell us in the comments.\n\n"
             f"Source: Spartanburg County Sheriff's Office public booking records. "
             f"Arrested, not convicted. Presumed innocent.\n\n{tags}")[:2200]
 

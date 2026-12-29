@@ -115,6 +115,8 @@ def fb_short(caption: str, tags: str) -> str:
     import re
     body = "\n".join(l for l in (caption or "").strip().split("\n") if not l.lstrip().startswith("#"))
     body = re.sub(r"\s*#\w+", "", body).strip()
+    from .caption import strip_emoji
+    body = strip_emoji(body)
     return f"{body}\n\nArrested, not convicted. Presumed innocent.\n\n{tags}"
 
 

@@ -154,7 +154,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
     if lines and lines[-1].lstrip().startswith("#"):
         tags = lines.pop()
         body = "\n".join(lines).rstrip()
-    text = (f"{keyword_line()}\n{body}\n\nSwipe to see who was booked 👉\n{names}\n\n"
+    text = (f"{keyword_line()}\n{body}\n\nSwipe to see who was booked.\n{names}\n\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
             f"{SEARCH_LINE}\n{tags or hashtag_set(part, day=datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
@@ -163,7 +163,7 @@ def with_carousel_extras(caption: str | None, bookings, part: int = 1) -> str | 
 def keyword_line(day: datetime | None = None) -> str:
     """Plain-words first line: Instagram search reads caption words, and it shows above "more"."""
     day = day or datetime.now(TZ)
-    return f"📍 Spartanburg County, SC · arrests · {day:%a, %b} {day.day} · {'PM' if day.hour >= 12 else 'AM'}"
+    return f"Spartanburg County, SC · arrests · {day:%a, %b} {day.day} · {'PM' if day.hour >= 12 else 'AM'}"
 
 
 def _booking(item: dict) -> scraper.Booking:
@@ -259,7 +259,7 @@ def reel_caption_full(caption: str) -> str:
     if lines and lines[-1].lstrip().startswith("#"):
         tags = lines.pop()
         body = "\n".join(lines).rstrip()
-    text = (f"{keyword_line()}\n{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
+    text = (f"{keyword_line()}\n{body}\n\nFull list in today's posts. Merch: link in bio.\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
             f"{SEARCH_LINE}\n{tags or _reel_tags_for(datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]

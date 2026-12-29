@@ -80,9 +80,24 @@ def build_carousel_caption(bookings, hashtags: str = DEFAULT_HASHTAGS) -> str:
     return cap_hashtags(text)[:2200]
 
 
+_EMOJI = None
+
+
+def strip_emoji(text: str) -> str:
+    """No emoji in captions (Joey, Dec 29: "Take out the emoji it makes it seem like AI wrote this")."""
+    import re
+    global _EMOJI
+    if _EMOJI is None:
+        _EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]")
+    out = _EMOJI.sub("", text)
+    out = "\n".join(re.sub(r"[ \t]{2,}", " ", l).rstrip() for l in out.split("\n"))
+    return re.sub(r" +([.,!?:])", r"\1", out).strip()
+
+
 def cap_hashtags(text: str, limit: int = 5) -> str:
     """Instagram allows at most 5 hashtags per post (since Dec 2025); drop extras."""
     import re
+    text = strip_emoji(text)
     count = 0
 
     def keep(m):
