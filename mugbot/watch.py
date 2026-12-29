@@ -6,7 +6,7 @@ Run by .github/workflows/watch-source.yml, which keeps the status file
 on the `source-status` branch. It never posts anything.
 
 status: "ok"    the page loads and new bookings keep appearing
-        "down"  the page failed to load for a whole check (about 14 minutes of retries)
+        "down"  the page failed to load on three machines in a row (about 15 minutes)
         "stale" the page loads, but no new booking for STALE_HOURS, or none are listed
 """
 from __future__ import annotations
@@ -24,8 +24,8 @@ from . import scraper
 
 # The longest normal gap between new mugshots in Dec 2026 was 7h20m.
 STALE_HOURS = float(os.environ.get("STALE_HOURS") or 10)
-ATTEMPTS = 8
-WAIT_SECONDS = 120
+ATTEMPTS = 4  # per machine; the workflow tries three machines before saying "down"
+WAIT_SECONDS = 45
 
 
 def probe(attempts: int = ATTEMPTS, wait: float = WAIT_SECONDS, get=requests.get, sleep=time.sleep):

@@ -1,0 +1,40 @@
+name: Check the sheriff's page from this machine
+description: Saves the status, unless the page failed and another machine still has to confirm it.
+inputs:
+  final:
+    description: "true = last machine, so a failure is saved as down"
+    default: "false"
+outputs:
+  down:
+    value: ${{ steps.check.outputs.down }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+    - shell: bash
+      run: pip install -r requirements.txt
+    - id: check
+      shell: bash
+      run: |
+        mkdir -p /tmp/status
+        # A missing branch means a first run; any other fetch failure must not reset the history.
+        if [ -n "$(git ls-remote --heads origin source-status)" ]; then
+          git fetch -q --depth 1 origin source-status
+          git show FETCH_HEAD:status.json > /tmp/status/status.json
+        fi
+        python -m mugbot.watch /tmp/status/status.json
+        down=$(python -c 'import json; print(str(json.load(open("/tmp/status/status.json"))["status"] == "down").lower())')
+        echo "down=$down" >> "$GITHUB_OUTPUT"
+    - name: Save the status (one commit, replaced each time)
+      if: steps.check.outputs.down == 'false' || inputs.final == 'true'
+      shell: bash
+      run: |
+        git config user.name "mugbot"
+        git config user.email "mugbot@users.noreply.github.com"
+        blob=$(git hash-object -w /tmp/status/status.json)
+        tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+        commit=$(git commit-tree "$tree" -m "Source status")
+        git push -q --force origin "$commit:refs/heads/source-status"
