@@ -28,7 +28,9 @@
     "bond": "1000.00"
    }
   ],
-  "card": "cards/26-11074.jpg"
+  "card": "cards/26-11074.jpg",
+  "approved": true,
+  "carousel_caption": "Across Spartanburg County since this morning: 8 more bookings 👇 Swipe to see who 👉 Share this in your Upstate carpool chat on the way home 📲"
  },
  {
   "booking_number": "26-11078",
@@ -52,7 +54,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11078.jpg"
+  "card": "cards/26-11078.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11079",
@@ -83,7 +86,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11079.jpg"
+  "card": "cards/26-11079.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11080",
@@ -107,7 +111,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11080.jpg"
+  "card": "cards/26-11080.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11081",
@@ -138,7 +143,8 @@
     "bond": "440.00"
    }
   ],
-  "card": "cards/26-11081.jpg"
+  "card": "cards/26-11081.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11082",
@@ -162,7 +168,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11082.jpg"
+  "card": "cards/26-11082.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11083",
@@ -193,7 +200,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11083.jpg"
+  "card": "cards/26-11083.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11084",
@@ -231,6 +239,7 @@
     "bond": "232.00"
    }
   ],
-  "card": "cards/26-11084.jpg"
+  "card": "cards/26-11084.jpg",
+  "approved": true
  }
 ]
