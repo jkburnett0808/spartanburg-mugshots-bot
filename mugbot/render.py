@@ -261,6 +261,9 @@ def cover_theme(day: datetime | None = None) -> dict:
     t["layout"] = cover_layout(day)
     if day.date().isoformat() == "2026-12-21":  # match the morning post that went out under the old rules
         t.update(name="blueline", bg=(8, 18, 44), accent=(60, 140, 255), band=FG, pattern="grid", layout="mosaic")
+    from .reel import day_override
+    if day_override(day).get("layout"):  # carousel cover and Reel opener stay matched
+        t["layout"] = day_override(day)["layout"]
     return t
 
 

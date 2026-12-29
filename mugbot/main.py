@@ -246,6 +246,12 @@ def publish():
     log(f"done: {posted} post(s), {len(remaining)} left in queue")
 
 
+def _reel_tags_for(day) -> str:
+    from .caption import hashtag_set
+    from .reel import day_override
+    return day_override(day).get("reel_tags") or hashtag_set(reel=True, day=day)
+
+
 def reel_caption_full(caption: str) -> str:
     from .caption import cap_hashtags, hashtag_set, SEARCH_LINE
     body, tags = caption.rstrip(), ""
@@ -255,7 +261,7 @@ def reel_caption_full(caption: str) -> str:
         body = "\n".join(lines).rstrip()
     text = (f"{keyword_line()}\n{body}\n\nFull list in today's posts 👆 Merch: link in bio 👕\n"
             f"Source: Spartanburg County Sheriff's Office public booking records.\n{DISCLAIMER}\n\n"
-            f"{SEARCH_LINE}\n{tags or hashtag_set(reel=True, day=datetime.now(TZ))}")
+            f"{SEARCH_LINE}\n{tags or _reel_tags_for(datetime.now(TZ))}")
     return cap_hashtags(text)[:2200]
 
 

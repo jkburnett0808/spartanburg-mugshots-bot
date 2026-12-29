@@ -303,7 +303,23 @@ def _ffmpeg() -> str:
 REEL_FORMATS = ["slideshow", "lineup"]
 
 
+# One-day copies of a past Reel (Joey, Dec 29, about the Dec 21 3 PM Reel, the best so far:
+# "Copy the format and tags for tomorrow"). Dec 21 PM was a slideshow opening on the mosaic
+# face-grid cover ("N FACES · KEEP WATCHING") with these hashtags.
+DAY_OVERRIDES = {
+    "2026-12-30": {"fmt": "slideshow", "layout": "mosaic",
+                   "reel_tags": "#SpartanburgSC #HubCity #Inman #UpstateSC #mugshot",
+                   "reel_style": "county-wide"},  # caption style of that Reel; used when drafting
+}
+
+
+def day_override(day: datetime | None) -> dict:
+    return DAY_OVERRIDES.get(day.date().isoformat(), {}) if day else {}
+
+
 def reel_format(day: datetime) -> str:
+    if day_override(day).get("fmt"):
+        return day_override(day)["fmt"]
     k = day.toordinal() + 1  # +1: Dec 23 follows Dec 22 lineup. Same format for the day's AM and PM Reels
     return REEL_FORMATS[k % len(REEL_FORMATS)]
 
