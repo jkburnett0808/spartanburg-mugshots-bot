@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11100.jpg"
+  "card": "cards/26-11100.jpg",
+  "approved": true,
+  "carousel_caption": "14. That's how many more got booked in Spartanburg County since breakfast. Swipe to see who. Pass this to your Hub City work chat.\n#SpartanburgSC #HubCity #Inman #UpstateSC #mugshot"
  },
  {
   "booking_number": "26-11101",
@@ -45,7 +47,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11101.jpg"
+  "card": "cards/26-11101.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11102",
@@ -69,7 +72,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11102.jpg"
+  "card": "cards/26-11102.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11103",
@@ -93,7 +97,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11103.jpg"
+  "card": "cards/26-11103.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11104",
@@ -117,7 +122,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11104.jpg"
+  "card": "cards/26-11104.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11105",
@@ -141,7 +147,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11105.jpg"
+  "card": "cards/26-11105.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11106",
@@ -165,7 +172,8 @@
     "bond": ""
    }
   ],
-  "card": "cards/26-11106.jpg"
+  "card": "cards/26-11106.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11107",
@@ -189,7 +197,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11107.jpg"
+  "card": "cards/26-11107.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11108",
@@ -213,7 +222,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11108.jpg"
+  "card": "cards/26-11108.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11109",
@@ -237,7 +247,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11109.jpg"
+  "card": "cards/26-11109.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11110",
@@ -268,7 +279,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11110.jpg"
+  "card": "cards/26-11110.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11111",
@@ -292,7 +304,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11111.jpg"
+  "card": "cards/26-11111.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11112",
@@ -337,7 +350,8 @@
     "bond": "5000.00"
    }
   ],
-  "card": "cards/26-11112.jpg"
+  "card": "cards/26-11112.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11113",
@@ -382,6 +396,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11113.jpg"
+  "card": "cards/26-11113.jpg",
+  "approved": true
  }
 ]
