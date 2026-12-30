@@ -21,7 +21,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11085.jpg"
+  "card": "cards/26-11085.jpg",
+  "approved": true,
+  "carousel_caption": "SPARTANBURG BOOKINGS: 14 booked overnight. Swipe to see who. Send this to your Spartanburg lunch crew.\n#SpartanburgSC #HubCity #Inman #UpstateSC #mugshot"
  },
  {
   "booking_number": "26-11086",
@@ -52,7 +54,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11086.jpg"
+  "card": "cards/26-11086.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11087",
@@ -76,7 +79,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11087.jpg"
+  "card": "cards/26-11087.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11088",
@@ -100,7 +104,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11088.jpg"
+  "card": "cards/26-11088.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11089",
@@ -124,7 +129,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11089.jpg"
+  "card": "cards/26-11089.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11090",
@@ -148,7 +154,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11090.jpg"
+  "card": "cards/26-11090.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11091",
@@ -200,7 +207,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11091.jpg"
+  "card": "cards/26-11091.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11092",
@@ -224,7 +232,8 @@
     "bond": "257.50"
    }
   ],
-  "card": "cards/26-11092.jpg"
+  "card": "cards/26-11092.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11093",
@@ -248,7 +257,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11093.jpg"
+  "card": "cards/26-11093.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11094",
@@ -293,7 +303,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11094.jpg"
+  "card": "cards/26-11094.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11095",
@@ -331,7 +342,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11095.jpg"
+  "card": "cards/26-11095.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11096",
@@ -355,7 +367,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11096.jpg"
+  "card": "cards/26-11096.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11097",
@@ -379,7 +392,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11097.jpg"
+  "card": "cards/26-11097.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11098",
@@ -445,6 +459,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11098.jpg"
+  "card": "cards/26-11098.jpg",
+  "approved": true
  }
 ]
