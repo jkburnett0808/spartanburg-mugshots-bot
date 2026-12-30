@@ -462,5 +462,19 @@
   "q": "Share this with your Upstate neighbors before New Year's Eve.",
   "style": "county-wide",
   "caption": "All across Spartanburg County, 14 more bookings overnight. Share this with your Upstate neighbors before New Year's Eve."
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "pm-carousel",
+  "q": "Pass this to your Hub City work chat.",
+  "style": "number first",
+  "caption": "14. That's how many more got booked in Spartanburg County since breakfast. Swipe to see who. Pass this to your Hub City work chat."
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "pm-reel",
+  "q": "Share it in your Upstate community page.",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County this afternoon, 14 more bookings on the second-to-last day of the year. Share it in your Upstate community page."
  }
 ]
