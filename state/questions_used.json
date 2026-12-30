@@ -448,5 +448,19 @@
   "q": "Send it to the friend planning your New Year's Eve 📲",
   "style": "joke first",
   "caption": "Two days till New Year's and the booking desk is still working overtime. 8 since breakfast in Spartanburg County 👇 Send it to the friend planning your New Year's Eve 📲"
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "am-carousel",
+  "q": "Send this to your Spartanburg lunch crew.",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS: 14 booked overnight. Swipe to see who. Send this to your Spartanburg lunch crew."
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "am-reel",
+  "q": "Share this with your Upstate neighbors before New Year's Eve.",
+  "style": "county-wide",
+  "caption": "All across Spartanburg County, 14 more bookings overnight. Share this with your Upstate neighbors before New Year's Eve."
  }
 ]
