@@ -490,5 +490,19 @@
   "q": "Send it to your Upstate fantasy football league chat.",
   "style": "short",
   "caption": "New Year's Eve line-up: 12. Send it to your Upstate fantasy football league chat."
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "pm-carousel",
+  "q": "Drop this in your Spartanburg neighborhood Facebook group before the countdown.",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS, NEW YEAR'S EVE: 12 booked since this morning. Swipe to see who. Drop this in your Spartanburg neighborhood Facebook group before the countdown."
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "pm-reel",
+  "q": "Send it to your Upstate cousins' group text.",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County on the last afternoon of 2026: 12 bookings. Send it to your Upstate cousins' group text."
  }
 ]
