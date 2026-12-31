@@ -35,7 +35,9 @@
     "bond": "1727.00"
    }
   ],
-  "card": "cards/26-11114.jpg"
+  "card": "cards/26-11114.jpg",
+  "approved": true,
+  "carousel_caption": "Last booking list of the year, and Spartanburg did not take it easy. 12 booked overnight. Swipe to see who. Send this to your Spartanburg New Year's Eve group chat."
  },
  {
   "booking_number": "26-11115",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11115.jpg"
+  "card": "cards/26-11115.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11116",
@@ -111,7 +114,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11116.jpg"
+  "card": "cards/26-11116.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11117",
@@ -135,7 +139,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11117.jpg"
+  "card": "cards/26-11117.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11118",
@@ -166,7 +171,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11118.jpg"
+  "card": "cards/26-11118.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11119",
@@ -197,7 +203,8 @@
     "bond": "10000.00"
    }
   ],
-  "card": "cards/26-11119.jpg"
+  "card": "cards/26-11119.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11120",
@@ -221,7 +228,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11120.jpg"
+  "card": "cards/26-11120.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11121",
@@ -252,7 +260,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11121.jpg"
+  "card": "cards/26-11121.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11122",
@@ -276,7 +285,8 @@
     "bond": "20000.00"
    }
   ],
-  "card": "cards/26-11122.jpg"
+  "card": "cards/26-11122.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11123",
@@ -307,7 +317,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11123.jpg"
+  "card": "cards/26-11123.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11124",
@@ -331,7 +342,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11124.jpg"
+  "card": "cards/26-11124.jpg",
+  "approved": true
  },
  {
   "booking_number": "26-11125",
@@ -355,6 +367,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/26-11125.jpg"
+  "card": "cards/26-11125.jpg",
+  "approved": true
  }
 ]
