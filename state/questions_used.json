@@ -476,5 +476,19 @@
   "q": "Share it in your Upstate community page.",
   "style": "county-wide",
   "caption": "Across Spartanburg County this afternoon, 14 more bookings on the second-to-last day of the year. Share it in your Upstate community page."
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "am-carousel",
+  "q": "Send this to your Spartanburg New Year's Eve group chat.",
+  "style": "joke first",
+  "caption": "Last booking list of the year, and Spartanburg did not take it easy. 12 booked overnight. Swipe to see who. Send this to your Spartanburg New Year's Eve group chat."
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "am-reel",
+  "q": "Pass it to your Upstate church group.",
+  "style": "short",
+  "caption": "New Year's Eve line-up: 12. Pass it to your Upstate church group."
  }
 ]
