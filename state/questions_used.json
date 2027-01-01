@@ -504,5 +504,26 @@
   "q": "Send it to your Upstate cousins' group text.",
   "style": "county-wide",
   "caption": "Across Spartanburg County on the last afternoon of 2026: 12 bookings. Send it to your Upstate cousins' group text."
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "am-carousel-1",
+  "q": "Send this to your Spartanburg New Year's Day brunch crew.",
+  "style": "joke first",
+  "caption": "New year, same Spartanburg. 31 booked from New Year's Eve into the first morning of 2027, and this is part 1. Swipe to see who. Send this to your Spartanburg New Year's Day brunch crew."
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "am-carousel-2",
+  "q": "Post it in your local Upstate buy-sell-trade group.",
+  "style": "number first",
+  "caption": "12. That's the rest of the overnight list in Spartanburg County, part 2 of 2. Swipe to see who. Post it in your local Upstate buy-sell-trade group."
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "am-reel",
+  "q": "Share it with the Upstate friends who stayed up for the ball drop.",
+  "style": "short",
+  "caption": "First line-up of 2027: 31. Share it with the Upstate friends who stayed up for the ball drop."
  }
 ]
