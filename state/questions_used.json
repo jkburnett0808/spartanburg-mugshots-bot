@@ -525,5 +525,19 @@
   "q": "Share it with the Upstate friends who stayed up for the ball drop.",
   "style": "short",
   "caption": "First line-up of 2027: 31. Share it with the Upstate friends who stayed up for the ball drop."
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "pm-carousel",
+  "q": "Share this in your Spartanburg community board group.",
+  "style": "county-wide",
+  "caption": "Across Spartanburg County on New Year's Day afternoon: 6 more bookings. Swipe to see who. Share this in your Spartanburg community board group."
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "pm-reel",
+  "q": "Send it to your Upstate football-watching crew.",
+  "style": "headline",
+  "caption": "SPARTANBURG BOOKINGS, JAN 1 AFTERNOON: 6 more. Send it to your Upstate football-watching crew."
  }
 ]
