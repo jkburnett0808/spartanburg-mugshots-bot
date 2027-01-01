@@ -69,6 +69,17 @@ class Instagram:
             raise InstagramError(f"GET {path} failed: {j.get('error', r.text)}")
         return j
 
+    def _publish(self, creation_id: str) -> dict:
+        """media_publish, retrying while Instagram says the container isn't ready yet (code 9007)."""
+        for attempt in range(6):
+            try:
+                return self._post(f"{self.user_id}/media_publish", creation_id=creation_id)
+            except InstagramError as e:
+                if "9007" not in str(e) or attempt == 5:
+                    raise
+                print(f"instagram: media not ready yet, retrying publish in 15s ({attempt + 1}/5)", flush=True)
+                time.sleep(15)
+
     def _wait_ready(self, container_id: str, timeout: int = 120):
         deadline = time.time() + timeout
         while time.time() < deadline:
@@ -93,7 +104,7 @@ class Instagram:
     def post_image(self, image_url: str, caption: str) -> str:
         c = self._create(image_url=image_url, caption=caption)
         self._wait_ready(c["id"])
-        return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
+        return self._publish(c["id"])["id"]
 
     def post_reel(self, video_url: str, caption: str, cover_url: str | None = None,
                   trial: bool = False) -> str:
@@ -113,7 +124,7 @@ class Instagram:
         if c is None:
             c = self._create(**data)
         self._wait_ready(c["id"], timeout=600)  # video processing takes longer
-        return self._post(f"{self.user_id}/media_publish", creation_id=c["id"])["id"]
+        return self._publish(c["id"])["id"]
 
     def post_carousel(self, image_urls: list[str], caption: str) -> str:
         if len(image_urls) == 1:
@@ -126,7 +137,7 @@ class Instagram:
             self._wait_ready(cid)
         parent = self._create(media_type="CAROUSEL", children=",".join(children), caption=caption)
         self._wait_ready(parent["id"])
-        return self._post(f"{self.user_id}/media_publish", creation_id=parent["id"])["id"]
+        return self._publish(parent["id"])["id"]
 
 
 def refresh_long_lived_token(token: str) -> dict:
