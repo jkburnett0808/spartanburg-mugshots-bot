@@ -454,6 +454,19 @@ def main(argv=None):
     elif cmd in ("tiktok-check", "tiktok-post-latest"):
         from .tiktok import main as tiktok_main
         tiktok_main([cmd.removeprefix("tiktok-"), *os.environ.get("TIKTOK_IDS", "").split()])
+    elif cmd == "ig-check":  # read-only: is the Instagram token/app still allowed? (no posting)
+        from .instagram import Instagram, InstagramError
+        ig = Instagram(env("IG_USER_ID", ""), env("IG_ACCESS_TOKEN", ""), env("IG_GRAPH_HOST", ""))
+        print("host:", ig.base, "| token type:", "Instagram-login" if ig.token.startswith("IG") else "Facebook-login")
+        for path, params in [("me", {"fields": "user_id,username,account_type"}),
+                             (ig.user_id or "me", {"fields": "username,followers_count,media_count"}),
+                             (f"{ig.user_id}/content_publishing_limit", {"fields": "quota_usage,config"}),
+                             (f"{ig.user_id}/media", {"fields": "id,timestamp", "limit": 2}),
+                             ("me/permissions", {})]:
+            try:
+                print("OK  ", path, ig._get(path, **params))
+            except InstagramError as e:
+                print("FAIL", path, e)
     elif cmd == "fb-check":
         from .facebook import check
         check()

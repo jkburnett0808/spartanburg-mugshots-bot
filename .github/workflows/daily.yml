@@ -8,7 +8,7 @@ on:
       step:
         description: "What to run"
         type: choice
-        options: [run, prepare, publish, reel, mark-existing, fb-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search, tiktok-check, tiktok-post-latest, tiktok-video]
+        options: [run, prepare, publish, reel, mark-existing, fb-check, ig-check, fb-copy-today, fb-retag, special, fb-reels, fb-place-search, tiktok-check, tiktok-post-latest, tiktok-video]
         default: run
       ids:
         description: "fb-copy-today only: Instagram media ids to copy (space-separated); empty = all of today's"
@@ -71,6 +71,10 @@ jobs:
       - name: Check the Facebook Page token (no posting)
         if: github.event.inputs.step == 'fb-check'
         run: python -m mugbot.main fb-check
+
+      - name: Instagram read-only check
+        if: github.event.inputs.step == 'ig-check'
+        run: python -m mugbot.main ig-check
 
       - name: Copy today's Instagram posts to the Facebook Page
         if: github.event.inputs.step == 'fb-copy-today'
