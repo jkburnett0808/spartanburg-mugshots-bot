@@ -375,12 +375,37 @@ def _ampm_badge(img, t: dict, day_text: str, layout: str = "") -> None:
     img.paste(rot, (c[0] - rot.width // 2, c[1] - rot.height // 2), rot)
 
 
+def _no_swipe(s: str) -> str:
+    """Drop swipe cues and arrows from a line of cover text (for Reel openers)."""
+    import re
+    s = re.sub(r"(?i)\bswipe\b(\s+(to|for)\b[^·.?]*)?\.?", "", s)
+    s = re.sub(r"[➜→👉]", "", s)
+    s = re.sub(r"\s*·\s*(·\s*)+", " · ", s)
+    return re.sub(r"^[\s·]+|[\s·]+$", "", s).replace("  ", " ").strip()
+
+
 def render_cover(day_text: str, count: int | None = None, handle: str = "@spartanburg_mugshots",
                  part: int | None = None, parts: int | None = None, day: datetime | None = None,
                  theme: dict | None = None, cards: list | None = None,
-                 layout: str | None = None) -> bytes:
+                 layout: str | None = None, reel: bool = False) -> bytes:
     """First slide of a carousel: tells people to swipe. Design and colours change daily.
-    `cards` = paths of this carousel's booking cards (faces are cropped from them)."""
+    `cards` = paths of this carousel's booking cards (faces are cropped from them).
+    reel=True: the same cover for a Reel opener, with every "swipe" cue and arrow taken out
+    (Joey, Jan 1: "remove the swipe note on the reel its auto")."""
+    if reel:
+        from . import covers as _cv
+        orig_text, orig_arrow = ImageDraw.ImageDraw.text, _cv._arrow
+        def text(self, xy, txt, *a, **k):
+            if isinstance(txt, str):
+                txt = _no_swipe(txt)
+                if not txt:
+                    return
+            return orig_text(self, xy, txt, *a, **k)
+        ImageDraw.ImageDraw.text, _cv._arrow = text, (lambda *a, **k: None)
+        try:
+            return render_cover(day_text, count, handle, part, parts, day, theme, cards, layout)
+        finally:
+            ImageDraw.ImageDraw.text, _cv._arrow = orig_text, orig_arrow
     t = dict(theme or cover_theme(day))
     layout = layout or t.get("layout") or "poster"
     from .covers import LAYOUTS, load_faces, _save

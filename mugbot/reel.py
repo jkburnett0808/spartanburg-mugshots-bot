@@ -386,7 +386,7 @@ def _segments(fmt: str, t: dict, cards: list, card_paths: list, day: datetime, d
     from .render import render_cover
     label = day.strftime("%A · %b %-d") + (" · PM" if day.hour >= 12 else " · AM")
     cover = Image.open(io.BytesIO(render_cover(label, n, "@spartanburg_mugshots", 1, 1, day=day,
-                                               cards=card_paths))).convert("RGB")
+                                               cards=card_paths, reel=True))).convert("RGB")
     segs.append((1.6, _lineup_intro(t, cover, n, day_text, q)))
     if fmt == "lineup":  # then each card with a slow push-in
         per = max(0.7, min(1.2, 12.0 / max(1, n)))
