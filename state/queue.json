@@ -35,7 +35,9 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00019.jpg"
+  "card": "cards/27-00019.jpg",
+  "approved": true,
+  "carousel_caption": "Across Spartanburg County on New Year's Day afternoon: 6 more bookings. Swipe to see who. Share this in your Spartanburg community board group."
  },
  {
   "booking_number": "27-00020",
@@ -59,7 +61,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00020.jpg"
+  "card": "cards/27-00020.jpg",
+  "approved": true
  },
  {
   "booking_number": "27-00021",
@@ -90,7 +93,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00021.jpg"
+  "card": "cards/27-00021.jpg",
+  "approved": true
  },
  {
   "booking_number": "27-00022",
@@ -114,7 +118,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00022.jpg"
+  "card": "cards/27-00022.jpg",
+  "approved": true
  },
  {
   "booking_number": "27-00024",
@@ -138,7 +143,8 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00024.jpg"
+  "card": "cards/27-00024.jpg",
+  "approved": true
  },
  {
   "booking_number": "27-00025",
@@ -162,6 +168,7 @@
     "bond": "0.00"
    }
   ],
-  "card": "cards/27-00025.jpg"
+  "card": "cards/27-00025.jpg",
+  "approved": true
  }
 ]
