@@ -23,7 +23,8 @@ class InstagramError(RuntimeError):
 class Instagram:
     def __init__(self, user_id: str, token: str, host: str = "", version: str = API_VERSION):
         self.user_id = user_id
-        self.token = token
+        self.token = (token or "").strip()
+        token = self.token
         # Instagram Login tokens start with "IG"; Facebook/Unified Login tokens with "EA".
         host = host or ("graph.instagram.com" if token.startswith("IG") else "graph.facebook.com")
         self.base = f"https://{host}/{version}"

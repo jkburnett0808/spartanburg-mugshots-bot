@@ -458,6 +458,13 @@ def main(argv=None):
         from .instagram import Instagram, InstagramError
         ig = Instagram(env("IG_USER_ID", ""), env("IG_ACCESS_TOKEN", ""), env("IG_GRAPH_HOST", ""))
         print("host:", ig.base, "| token type:", "Instagram-login" if ig.token.startswith("IG") else "Facebook-login")
+        raw = os.environ.get("IG_ACCESS_TOKEN", "")
+        print("token starts with:", repr(ig.token[:2]), "| length:", len(ig.token), "| had spaces/newlines around it:", raw != raw.strip(),
+              "| IG_GRAPH_HOST var:", repr(env("IG_GRAPH_HOST", "")))
+        import requests as _rq
+        for h in ("graph.instagram.com", "graph.facebook.com"):
+            r = _rq.get(f"https://{h}/v26.0/me", params={"fields": "id", "access_token": ig.token}, timeout=30)
+            print("probe", h, r.status_code, (r.json().get("error") or {}).get("message", "ok"))
         for path, params in [("me", {"fields": "user_id,username,account_type"}),
                              (ig.user_id or "me", {"fields": "username,followers_count,media_count"}),
                              (f"{ig.user_id}/content_publishing_limit", {"fields": "quota_usage,config"}),
