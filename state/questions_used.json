@@ -539,5 +539,19 @@
   "q": "Send it to your Upstate football-watching crew.",
   "style": "headline",
   "caption": "SPARTANBURG BOOKINGS, JAN 1 AFTERNOON: 6 more. Send it to your Upstate football-watching crew."
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "am-carousel",
+  "q": "Pass this to your Spartanburg Saturday morning coffee group.",
+  "style": "joke first",
+  "caption": "The first weekend of 2027 got off to a busy start in Spartanburg. 18 booked overnight. Swipe to see who. Pass this to your Spartanburg Saturday morning coffee group."
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "am-reel",
+  "q": "Share it with your Upstate weekend group chat.",
+  "style": "number first",
+  "caption": "18. That's how many got booked across Spartanburg overnight into Saturday. Share it with your Upstate weekend group chat."
  }
 ]
