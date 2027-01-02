@@ -1,1 +1,497 @@
-[]
+[
+ {
+  "booking_number": "27-00023",
+  "name": "Dagoberto Avila-manzanares",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00023.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/38/572738/27010117112900.jpeg",
+  "inmate_number": "572738",
+  "dob": "11/28/01",
+  "race_gender": "Male",
+  "height": "5'07\"",
+  "weight": "160",
+  "arrested": "01/01/2027 12:01",
+  "released": "01/02/2027 05:23",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202052",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00023.jpg"
+ },
+ {
+  "booking_number": "27-00026",
+  "name": "Larry Dornell Howell",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00026.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/70/404870/27010116341200.jpeg",
+  "inmate_number": "404870",
+  "dob": "06/07/89",
+  "race_gender": "Black / Male",
+  "height": "5'07\"",
+  "weight": "174",
+  "arrested": "01/01/2027 14:02",
+  "released": "01/01/2027 21:30",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0180 3425",
+    "offense": "REC STOLEN GOODS =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272571200114",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00026.jpg"
+ },
+ {
+  "booking_number": "27-00027",
+  "name": "Jody Lynn Hawes",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00027.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/30/19330/27010116491100.jpeg",
+  "inmate_number": "19330",
+  "dob": "08/18/68",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "170",
+  "arrested": "01/01/2027 14:43",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-13-0110(A) 0528",
+    "offense": "SHOPLIFTING =<$2000",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "2026A4210203652",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00027.jpg"
+ },
+ {
+  "booking_number": "27-00028",
+  "name": "Juan Francisco Romero Mendoza",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00028.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/55/572755/27010118383400.jpeg",
+  "inmate_number": "572755",
+  "dob": "08/05/93",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "185",
+  "arrested": "01/01/2027 15:08",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202591",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-0020 0094",
+    "offense": "TRAFFIC / DRIVING WITHOUT A LICENSE - 3RD OR SUB. OFFENSE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202593",
+    "bond": "0.00"
+   },
+   {
+    "statute": "44-53-0370 0659",
+    "offense": "Drugs / Poss. of 28g (1 oz) or less of marijuana or 10g or less of hash - 1st offense",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202592",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00028.jpg"
+ },
+ {
+  "booking_number": "27-00029",
+  "name": "Ezequiel Lopez Velazquez",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00029.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/69/572769/27010117332700.jpeg",
+  "inmate_number": "572769",
+  "dob": "01/18/06",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "150",
+  "arrested": "01/01/2027 16:45",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202278",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-1250 2798",
+    "offense": "HITTING FIXTURES - FAIL TO RPT",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202279",
+    "bond": "0.00"
+   },
+   {
+    "statute": "61-04-0110 0660",
+    "offense": "OPEN CONT BEER/WINE IN VEHICLE",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202280",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-05-2930 (1)",
+    "offense": "DUI 1st / Refused Test",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202464",
+    "bond": "0.00"
+   },
+   {
+    "statute": "63-19-2450 2460",
+    "offense": "PUR/POSS LIQUOR BY MINOR",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202547",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00029.jpg"
+ },
+ {
+  "booking_number": "27-00030",
+  "name": "Jonathan Dee Owens",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00030.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/93/526493/27010118051700.jpeg",
+  "inmate_number": "526493",
+  "dob": "09/19/87",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "200",
+  "arrested": "01/01/2027 17:15",
+  "released": "01/01/2027 23:38",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(A)",
+    "offense": "DUS FOR DUI 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202434",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00030.jpg"
+ },
+ {
+  "booking_number": "27-00031",
+  "name": "Jorge Armondo Castillo-garcia",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00031.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/73/572773/27010119595200.jpeg",
+  "inmate_number": "572773",
+  "dob": "05/29/00",
+  "race_gender": "White / Male",
+  "height": "5'07\"",
+  "weight": "170",
+  "arrested": "01/01/2027 19:47",
+  "released": "01/02/2027 05:27",
+  "agency": "",
+  "charges": [
+   {
+    "statute": "56-01-0020",
+    "offense": "DRIVING W/OUT LICENSE 1ST",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371202550",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00031.jpg"
+ },
+ {
+  "booking_number": "27-00032",
+  "name": "William Tryone Garrett",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00032.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/56/409656/27010123192500.jpeg",
+  "inmate_number": "409656",
+  "dob": "10/18/94",
+  "race_gender": "Black / Male",
+  "height": "5'07\"",
+  "weight": "215",
+  "arrested": "01/01/2027 23:23",
+  "released": "01/02/2027 05:20",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-0460 (A)(1)(B)",
+    "offense": "DUS 2D OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272581200284",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00032.jpg"
+ },
+ {
+  "booking_number": "27-00033",
+  "name": "Joshua Demario Turner",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00033.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/16/383616/27010123430000.jpeg",
+  "inmate_number": "383616",
+  "dob": "01/10/94",
+  "race_gender": "Black / Male",
+  "height": "6'01\"",
+  "weight": "160",
+  "arrested": "01/01/2027 23:43",
+  "released": "01/02/2027 05:25",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371203148",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00033.jpg"
+ },
+ {
+  "booking_number": "27-00034",
+  "name": "Jade Mariana Jones",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00034.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/68/441668/27010203335700.jpeg",
+  "inmate_number": "441668",
+  "dob": "04/23/01",
+  "race_gender": "Black / Female",
+  "height": "5'03\"",
+  "weight": "165",
+  "arrested": "01/01/2027 23:55",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371203113",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00034.jpg"
+ },
+ {
+  "booking_number": "27-00035",
+  "name": "Abraham G Ocampo",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00035.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/07/321607/27010200204400.jpeg",
+  "inmate_number": "321607",
+  "dob": "11/23/99",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "190",
+  "arrested": "01/02/2027 00:27",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "56-01-1100 0057",
+    "offense": "HABITUAL TRAFFIC OFFENDER",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2027A4210200007",
+    "bond": "5000.00"
+   },
+   {
+    "statute": "56-01-0460 (A)(1)(C)",
+    "offense": "DUS 3D/SUB OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371203159",
+    "bond": "2100.00"
+   },
+   {
+    "statute": "SPMA BW",
+    "offense": "SPTBG MAG CT B/W",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "BW20262581107662",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00035.jpg"
+ },
+ {
+  "booking_number": "27-00036",
+  "name": "Amanda Nicole Ballard",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00036.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/20/6820/27010200420700.jpeg",
+  "inmate_number": "6820",
+  "dob": "09/08/81",
+  "race_gender": "White / Female",
+  "height": "5'02\"",
+  "weight": "130",
+  "arrested": "01/02/2027 00:42",
+  "released": "In custody",
+  "agency": "Spartanburg County S.O.",
+  "charges": [
+   {
+    "statute": "44-53-0375 3009",
+    "offense": "POSS METH/COCAINE BASE<1GM 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2027A4210200008",
+    "bond": "3000.00"
+   }
+  ],
+  "card": "cards/27-00036.jpg"
+ },
+ {
+  "booking_number": "27-00037",
+  "name": "Colton Toy Richard Bell",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00037.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/57/227557/27010202022500.jpeg",
+  "inmate_number": "227557",
+  "dob": "05/22/96",
+  "race_gender": "White / Male",
+  "height": "5'11\"",
+  "weight": "190",
+  "arrested": "01/02/2027 02:08",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460 (A)(1)(C)",
+    "offense": "DUS 3D/SUB OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371203177",
+    "bond": "0.00"
+   },
+   {
+    "statute": "56-01-1100 0057",
+    "offense": "HABITUAL TRAFFIC OFFENDER",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "207A421020009",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00037.jpg"
+ },
+ {
+  "booking_number": "27-00038",
+  "name": "Jazmine Andrea Mccollum",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00038.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/89/171889/27010203194500.jpeg",
+  "inmate_number": "171889",
+  "dob": "07/13/92",
+  "race_gender": "Black / Female",
+  "height": "5'05\"",
+  "weight": "145",
+  "arrested": "01/02/2027 03:25",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-01-0460(A)(2)(a) 2054",
+    "offense": "DUS 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "20272371203199",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00038.jpg"
+ },
+ {
+  "booking_number": "27-00039",
+  "name": "Juan J Tovar-bolanos",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00039.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/84/572784/27010205350300.jpeg",
+  "inmate_number": "572784",
+  "dob": "10/23/07",
+  "race_gender": "White / Male",
+  "height": "5'10\"",
+  "weight": "149",
+  "arrested": "01/02/2027 04:00",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "56-05-2930(A) 3353",
+    "offense": "DUI <.10 1ST OFF",
+    "court": "SPARTANBURG MAGISTRATE COURT",
+    "warrant": "520272371203202",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00039.jpg"
+ },
+ {
+  "booking_number": "27-00040",
+  "name": "Johandry Roberto Martinez",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00040.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/48/503648/27010205110600.jpeg",
+  "inmate_number": "503648",
+  "dob": "01/19/97",
+  "race_gender": "White / Male",
+  "height": "5'08\"",
+  "weight": "200",
+  "arrested": "01/02/2027 05:09",
+  "released": "In custody",
+  "agency": "Spartanburg Police Department",
+  "charges": [
+   {
+    "statute": "16-03-0600 (E)(1) 3414",
+    "offense": "ASSAULT & BATTERY 3RD DEG",
+    "court": "SPARTANBURG MUNICIPAL COURT",
+    "warrant": "20272571200168",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00040.jpg"
+ },
+ {
+  "booking_number": "27-00041",
+  "name": "Prescott Tydell Lindsey",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00041.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/86/572786/27010205490200.jpeg",
+  "inmate_number": "572786",
+  "dob": "12/15/03",
+  "race_gender": "Black / Male",
+  "height": "5'10\"",
+  "weight": "145",
+  "arrested": "01/02/2027 05:19",
+  "released": "In custody",
+  "agency": "Duncan Police Department",
+  "charges": [
+   {
+    "statute": "44-53-0370 0186",
+    "offense": "MDP OTHER IN SCH I,II,III 1ST",
+    "court": "GENERAL SESSIONS COURT",
+    "warrant": "2027A4210200010",
+    "bond": "0.00"
+   }
+  ],
+  "card": "cards/27-00041.jpg"
+ },
+ {
+  "booking_number": "27-00042",
+  "name": "Francisco Ramos",
+  "detail_url": "https://mugshots.spartanburgsheriff.org/bookings/27-00042.html",
+  "photo_url": "https://mugshots.spartanburgsheriff.org/MugShots/52/200752/27010205593100.jpeg",
+  "inmate_number": "200752",
+  "dob": "07/31/95",
+  "race_gender": "White / Male",
+  "height": "5'05\"",
+  "weight": "165",
+  "arrested": "01/02/2027 06:20",
+  "released": "In custody",
+  "agency": "Highway Patrol",
+  "charges": [
+   {
+    "statute": "",
+    "offense": "",
+    "court": "",
+    "warrant": "",
+    "bond": ""
+   }
+  ],
+  "card": "cards/27-00042.jpg"
+ }
+]
